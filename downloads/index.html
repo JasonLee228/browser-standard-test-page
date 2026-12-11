@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>샘플 다운로드 파일 목록</title>
+    <style>
+      body { font-family: sans-serif; margin: 2em; }
+      li { margin: 0.2em 0; }
+      small { color: #666; }
+    </style>
+  </head>
+  <body>
+    <!-- GitHub Pages 는 서버 디렉터리 목록(autoindex)을 제공하지 않으므로
+         정적 목록 페이지로 대신한다. -->
+    <h1>샘플 다운로드 파일 목록</h1>
+    <p>
+      정적 호스팅(GitHub Pages)에는 서버 디렉터리 목록(autoindex)이 없어 이 정적
+      목록 페이지로 대신합니다. 파일명을 누르면 해당 파일이 열리거나 저장됩니다.
+      <a href="manifest.json">manifest.json</a>
+    </p>
+    <ul>
+        <li><a href="sample.txt">sample.txt</a> <small>기본 (ASCII 대조군)</small></li>
+        <li><a href="sample.pdf">sample.pdf</a> <small>기본 PDF (공개 정적 빌드에서 추가)</small></li>
+        <li><a href="empty.txt">empty.txt</a> <small>0바이트 파일</small></li>
+        <li><a href="sample.bin">sample.bin</a> <small>1MB 임의 바이너리, 속도 제한 경로용</small></li>
+        <li><a href="%ED%95%9C%EA%B8%80%20%ED%8C%8C%EC%9D%BC%EB%AA%85%20%ED%85%8C%EC%8A%A4%ED%8A%B8.csv">한글 파일명 테스트.csv</a> <small>한글 + 공백</small></li>
+        <li><a href="%EC%95%B0%ED%8D%BC%EC%83%8C%EB%93%9C%20%26%20%ED%95%B4%EC%8B%9C%20%23%20%EB%AC%BC%EA%B2%B0%20~%20%EA%B4%84%ED%98%B8%20%28%29.json">앰퍼샌드 &amp; 해시 # 물결 ~ 괄호 ().json</a> <small>&amp; # ~ ( ) — URL 구분자</small></li>
+        <li><a href="%ED%8A%B9%EC%88%98%EB%AC%B8%EC%9E%90%20%21%40%23%24%26%28%29%2B%3D%5B%5D%7B%7D%3B%27.xml">특수문자 !@#$&amp;()+=[]{};&#x27;.xml</a> <small>특수문자 다수</small></li>
+        <li><a href="%E6%B7%B7%E5%90%88-mixed-%ED%95%9C%EA%B8%80-English-123.svg">混合-mixed-한글-English-123.svg</a> <small>CJK + 라틴 혼합</small></li>
+        <li><a href="%EC%9D%B4%EB%AA%A8%EC%A7%80%20%F0%9F%98%80%20%ED%8F%AC%ED%95%A8%20%ED%8C%8C%EC%9D%BC.html">이모지 😀 포함 파일.html</a> <small>이모지 (4바이트 UTF-8)</small></li>
+        <li><a href="no-extension">no-extension</a> <small>확장자 없음</small></li>
+        <li><a href="%EC%95%95%EC%B6%95%20%ED%8C%8C%EC%9D%BC%20%28%ED%95%9C%EA%B8%80%29.zip">압축 파일 (한글).zip</a> <small>한글 + 공백 + 괄호</small></li>
+        <li><a href="file.name.with.many.dots.docx">file.name.with.many.dots.docx</a> <small>다단 점, 정상 열림</small></li>
+        <li><a href=".hidden-%EB%B3%B4%EA%B3%A0%EC%84%9C.xlsx">.hidden-보고서.xlsx</a> <small>점으로 시작, 정상 열림</small></li>
+        <li><a href="UPPERCASE-FILENAME.PDF">UPPERCASE-FILENAME.PDF</a> <small>대문자 확장자</small></li>
+        <li><a href="100%25%20%EC%99%84%EB%A3%8C%EB%90%9C%20%EB%B0%B0%EA%B2%BD%EC%9D%8C%EC%95%85.mp3">100% 완료된 배경음악.mp3</a> <small>퍼센트 기호 — 인코딩 주의</small></li>
+        <li><a href="%EA%B3%B5%EB%B0%B1%20%20%20%EC%9D%B4%20%20%20%EC%97%AC%EB%9F%AC%20%20%20%EA%B3%B3.jpg">공백   이   여러   곳.jpg</a> <small>연속 공백</small></li>
+        <li><a href="long-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-end.exe">long-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-end.exe</a> <small>긴 파일명(약 120자) [공개 정적 빌드: 실제 실행 파일이 아닌 텍스트 더미]</small></li>
+        <li><a href="%EC%84%A4%EC%B9%98%20%ED%8C%8C%EC%9D%BC%20%28v1.0%29.msi">설치 파일 (v1.0).msi</a> <small>한글 + 공백 + 괄호 [공개 정적 빌드: 실제 실행 파일이 아닌 텍스트 더미]</small></li>
+        <li><a href="%ED%95%9C%EA%B8%80%20%EB%AC%B8%EC%84%9C.hwp">한글 문서.hwp</a> <small>한글 + 공백 [공개 정적 빌드: 텍스트 더미]</small></li>
+    </ul>
+    <p><a href="../index.html#bst__download">테스트 페이지로 돌아가기</a></p>
+  </body>
+</html>

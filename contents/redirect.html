@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>클라이언트 리다이렉트</title>
+    <script>
+      // 이동 대상은 mode 별 고정값이다. 주소를 요청으로 받지 않는다
+      // (오픈 리다이렉트 방지).
+      const mode = new URLSearchParams(location.search).get("mode");
+      if (mode === "meta") {
+        document.write(
+          '<meta http-equiv="refresh" content="1;url=popup-target.html?from=meta-refresh">'
+        );
+      } else if (mode === "replace") {
+        location.replace("popup-target.html?from=location.replace");
+      } else if (mode === "external") {
+        location.href = "https://mainmethod0126.github.io/";
+      }
+    </script>
+  </head>
+  <body>
+    <h1>클라이언트 리다이렉트</h1>
+    <p>
+      mode 값에 따라 이동합니다: <code>meta</code> (meta refresh, 1초 후),
+      <code>replace</code> (location.replace), <code>external</code>
+      (location.href 로 다른 도메인). 이 화면이 계속 보이면 이동이 막힌
+      것입니다.
+    </p>
+    <p>
+      location.replace 기대 결과: 도착한 뒤 뒤로 가기를 누르면 이 페이지가
+      아니라 테스트 페이지로 돌아갑니다.
+    </p>
+  </body>
+</html>

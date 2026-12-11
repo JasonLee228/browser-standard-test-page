@@ -1,0 +1,78 @@
+[
+  {
+    "name": "sample.txt",
+    "note": "기본 (ASCII 대조군)"
+  },
+  {
+    "name": "sample.pdf",
+    "note": "기본 PDF (공개 정적 빌드에서 추가)"
+  },
+  {
+    "name": "empty.txt",
+    "note": "0바이트 파일"
+  },
+  {
+    "name": "sample.bin",
+    "note": "1MB 임의 바이너리, 속도 제한 경로용"
+  },
+  {
+    "name": "한글 파일명 테스트.csv",
+    "note": "한글 + 공백"
+  },
+  {
+    "name": "앰퍼샌드 & 해시 # 물결 ~ 괄호 ().json",
+    "note": "& # ~ ( ) — URL 구분자"
+  },
+  {
+    "name": "특수문자 !@#$&()+=[]{};'.xml",
+    "note": "특수문자 다수"
+  },
+  {
+    "name": "混合-mixed-한글-English-123.svg",
+    "note": "CJK + 라틴 혼합"
+  },
+  {
+    "name": "이모지 😀 포함 파일.html",
+    "note": "이모지 (4바이트 UTF-8)"
+  },
+  {
+    "name": "no-extension",
+    "note": "확장자 없음"
+  },
+  {
+    "name": "압축 파일 (한글).zip",
+    "note": "한글 + 공백 + 괄호"
+  },
+  {
+    "name": "file.name.with.many.dots.docx",
+    "note": "다단 점, 정상 열림"
+  },
+  {
+    "name": ".hidden-보고서.xlsx",
+    "note": "점으로 시작, 정상 열림"
+  },
+  {
+    "name": "UPPERCASE-FILENAME.PDF",
+    "note": "대문자 확장자"
+  },
+  {
+    "name": "100% 완료된 배경음악.mp3",
+    "note": "퍼센트 기호 — 인코딩 주의"
+  },
+  {
+    "name": "공백   이   여러   곳.jpg",
+    "note": "연속 공백"
+  },
+  {
+    "name": "long-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-name-end.exe",
+    "note": "긴 파일명(약 120자) [공개 정적 빌드: 실제 실행 파일이 아닌 텍스트 더미]"
+  },
+  {
+    "name": "설치 파일 (v1.0).msi",
+    "note": "한글 + 공백 + 괄호 [공개 정적 빌드: 실제 실행 파일이 아닌 텍스트 더미]"
+  },
+  {
+    "name": "한글 문서.hwp",
+    "note": "한글 + 공백 [공개 정적 빌드: 텍스트 더미]"
+  }
+]

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>새 탭 대상 페이지</title>
+  </head>
+  <body>
+    <!-- 테스트 페이지의 새 창·iframe·리다이렉트가 여는 가벼운 대상 페이지다.
+         rel 속성과 이동 방식에 따라 opener, referrer, 주소가 어떻게 전달되는지
+         보여 준다. -->
+    <h1>새 탭 대상 페이지</h1>
+    <p>window.opener: <strong id="opener"></strong></p>
+    <p>document.referrer: <strong id="referrer"></strong></p>
+    <p>현재 주소: <strong id="href"></strong></p>
+    <p>도착 경로(from): <strong id="from"></strong></p>
+    <script>
+      document.getElementById("opener").textContent = window.opener
+        ? "있음"
+        : "없음 (null)";
+      document.getElementById("referrer").textContent =
+        document.referrer || "(없음)";
+      document.getElementById("href").textContent = location.href;
+      document.getElementById("from").textContent =
+        new URLSearchParams(location.search).get("from") || "(직접 열기)";
+    </script>
+  </body>
+</html>
