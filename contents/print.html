@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>프린트 테스트 페이지</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2em;
+      }
+      .log {
+        background: #111;
+        color: #b6f7b0;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        padding: 0.5em;
+        height: 8em;
+        overflow-y: auto;
+        white-space: pre-wrap;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        border: 1px solid #888;
+        padding: 0.2em 0.6em;
+      }
+      .print-only {
+        display: none;
+      }
+      @page {
+        margin: 15mm;
+      }
+      @media print {
+        .screen-only {
+          display: none;
+        }
+        .print-only {
+          display: block;
+          color: #c00;
+          font-weight: bold;
+        }
+        .page-break {
+          break-before: page;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PDF·영상·iframe 이 없는 인쇄 전용 페이지다. 본 테스트 페이지는 PDF 를
+         삽입하면 Chromium 이 window.print() 를 무시하므로 여기서 따로 확인한다. -->
+    <h1>프린트 테스트 페이지</h1>
+
+    <div class="screen-only">
+      <p>
+        <button type="button" id="btnPrint">window.print()</button>
+        <button type="button" id="btnPrintFrame">iframe 안에서 print()</button>
+        Ctrl+P 도 눌러 보세요.
+      </p>
+      <h2>확인 항목과 기대 결과</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>기대(허용)</th>
+            <th>기대(인쇄 차단·워터마크 정책)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>window.print() / Ctrl+P</td>
+            <td>인쇄 미리보기가 사용자 화면에 열림. 로그에 beforeprint, afterprint</td>
+            <td>차단 정책: 미리보기가 열리지 않고 차단 안내 표시</td>
+          </tr>
+          <tr>
+            <td>iframe 안에서 print()</td>
+            <td>iframe 내용만 미리보기에 나옴</td>
+            <td>차단 정책: 본문 인쇄와 같은 방식으로 차단</td>
+          </tr>
+          <tr>
+            <td>@media print</td>
+            <td>
+              미리보기에 이 표와 버튼이 없고, 빨간 "인쇄 전용 문구" 가 보임
+            </td>
+            <td>같음</td>
+          </tr>
+          <tr>
+            <td>페이지 나눔</td>
+            <td>"2쪽 시작" 제목이 새 쪽에서 시작함</td>
+            <td>같음</td>
+          </tr>
+          <tr>
+            <td>워터마크</td>
+            <td>워터마크 없음</td>
+            <td>워터마크 정책: 모든 쪽에 정책 워터마크(대각선 마킹 등)가 보임</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="log" id="printLog"></div>
+    </div>
+
+    <p class="print-only">인쇄 전용 문구: 이 줄은 인쇄 미리보기에만 보여야 합니다.</p>
+
+    <h2>1쪽 본문</h2>
+    <p>
+      한글 인쇄 확인 문장입니다. 가나다라마바사 아자차카타파하. English 0123456789.
+      이모지 😀 와 한자 漢字 도 깨지지 않아야 합니다.
+    </p>
+
+    <h2 class="page-break">2쪽 시작</h2>
+    <p>이 제목은 인쇄 시 새 쪽에서 시작해야 합니다.</p>
+
+    <iframe
+      id="printFrame"
+      class="screen-only"
+      src="popup-target.html?from=print-iframe"
+      width="500"
+      height="160"
+      title="iframe 인쇄 테스트"
+    ></iframe>
+
+    <script>
+      function log(m) {
+        const box = document.getElementById("printLog");
+        box.textContent +=
+          "[" + new Date().toLocaleTimeString("ko-KR", { hour12: false }) + "] " + m + "\n";
+        box.scrollTop = box.scrollHeight;
+      }
+      window.addEventListener("beforeprint", () => log("beforeprint 발생"));
+      window.addEventListener("afterprint", () => log("afterprint 발생"));
+      document.getElementById("btnPrint").addEventListener("click", () => {
+        log("window.print() 호출");
+        window.print();
+      });
+      document.getElementById("btnPrintFrame").addEventListener("click", () => {
+        log("iframe contentWindow.print() 호출");
+        try {
+          document.getElementById("printFrame").contentWindow.print();
+        } catch (e) {
+          log("iframe print 실패: " + e.name + " - " + e.message);
+        }
+      });
+    </script>
+  </body>
+</html>

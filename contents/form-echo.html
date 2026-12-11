@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>폼 제출 결과 (echo)</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2em;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        border: 1px solid #888;
+        padding: 0.2em 0.6em;
+        text-align: left;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 테스트 페이지의 폼(method=get)이 이 페이지로 제출된다. 서버 로직 없이
+         주소의 쿼리 문자열을 그대로 표로 보여 준다. -->
+    <h1>폼 제출 결과 (echo)</h1>
+    <p>
+      PASS 기준: 입력한 값이 이름별로 모두 보이고, 한글·공백·특수문자가 입력한
+      그대로입니다. 비밀번호·파일 입력은 이름(name)이 없어 보내지 않습니다.
+    </p>
+    <table>
+      <thead>
+        <tr><th>이름(name)</th><th>값</th><th>길이</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p><a href="../index.html#forms__action">테스트 페이지로 돌아가기</a></p>
+    <script>
+      const rows = document.getElementById("rows");
+      const params = [...new URLSearchParams(location.search)];
+      if (!params.length) {
+        rows.innerHTML = '<tr><td colspan="3">받은 값이 없습니다</td></tr>';
+      }
+      for (const [name, value] of params) {
+        const tr = rows.insertRow();
+        tr.insertCell().textContent = name;
+        tr.insertCell().textContent = value;
+        tr.insertCell().textContent = value.length;
+      }
+    </script>
+  </body>
+</html>

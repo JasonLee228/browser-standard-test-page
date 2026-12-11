@@ -1,0 +1,4929 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>향상된 HTML5 테스트 페이지 (동적 컨트롤 포함)</title>
+    <style>
+      fieldset {
+        margin-bottom: 2em;
+      }
+
+      .control-panel {
+        border: 1px solid #ccc;
+        padding: 1em;
+        margin: 1em 0;
+        background: #f9f9f9;
+      }
+
+      label {
+        display: inline-block;
+        margin-right: 0.5em;
+      }
+
+      /* RBI 테스트 섹션 공통 */
+      .log {
+        background: #111;
+        color: #b6f7b0;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+        padding: 0.5em;
+        height: 9em;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+
+      .url-table {
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .url-table th,
+      .url-table td {
+        border: 1px solid #ccc;
+        padding: 0.25em 0.5em;
+        text-align: left;
+      }
+
+      .url-table code {
+        word-break: break-all;
+      }
+
+      .url-table td.fname {
+        font-family: Consolas, monospace;
+        max-width: 26em;
+        word-break: break-all;
+      }
+
+      .dropzone {
+        border: 2px dashed #888;
+        padding: 2em;
+        text-align: center;
+        background: #fafafa;
+      }
+
+      #dropResult {
+        white-space: pre-wrap;
+        text-align: left;
+        font-family: Consolas, monospace;
+        font-size: 12px;
+      }
+
+      .dropzone.over {
+        border-color: #1fa3ec;
+        background: #e6f4fd;
+      }
+
+      .custom-menu {
+        position: absolute;
+        display: none;
+        background: #fff;
+        border: 1px solid #888;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        padding: 0.25em 0;
+        z-index: 1000;
+        font-size: 13px;
+      }
+
+      .custom-menu button {
+        display: block;
+        width: 100%;
+        border: 0;
+        background: none;
+        padding: 0.4em 1.2em;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .custom-menu button:hover {
+        background: #1fa3ec;
+        color: #fff;
+      }
+
+      .noselect {
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .draggable {
+        display: inline-block;
+        padding: 0.4em 0.8em;
+        margin: 0.2em;
+        background: #1fa3ec;
+        color: #fff;
+        cursor: grab;
+      }
+
+      .scroll-box {
+        height: 12em;
+        overflow-y: auto;
+        border: 1px solid #ccc;
+      }
+
+      .stat {
+        font-weight: bold;
+        font-family: Consolas, monospace;
+      }
+
+      .expect {
+        margin: 1em 0;
+      }
+
+      .expect summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .static-na {
+        display: inline-block;
+        padding: 0.1em 0.5em;
+        border: 1px dashed #999;
+        border-radius: 3px;
+        background: #f1f1f1;
+        color: #666;
+        font-size: 12px;
+        cursor: not-allowed;
+      }
+
+      .verdict {
+        background: #fff8e1;
+        padding: 0.4em;
+      }
+
+      .mark-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 360px);
+        gap: 8px;
+      }
+      .mark-grid > div {
+        position: relative;
+        height: 200px;
+        border: 1px solid #888;
+        overflow: hidden;
+      }
+      .mark-grid .mark-label {
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        z-index: 1;
+        font-weight: bold;
+      }
+
+      .page-license {
+        margin-top: 3em;
+        font-size: 13px;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="top" role="document">
+      <header>
+        <h1>향상된 HTML5 테스트 페이지</h1>
+        <p>
+          이 페이지는 다양한 HTML5 요소, 속성, 컴포넌트를 포괄적으로 테스트할 수
+          있도록 해줍니다. 특정 요소에 대한 동적 제어 장치를 해당 요소 바로
+          근처에 배치하여, 속성 변경 시 즉시 결과를 확인할 수 있습니다.
+        </p>
+      </header>
+      <nav>
+        <ul>
+          <li>
+            <a href="#text">텍스트 관련 요소</a>
+            <ul>
+              <li><a href="#text__headings">헤딩(Heading)</a></li>
+              <li><a href="#text__paragraphs">문단(Paragraphs)</a></li>
+              <li><a href="#text__lists">목록(Lists)</a></li>
+              <li><a href="#text__blockquotes">블록 인용(Blockquotes)</a></li>
+              <li><a href="#text__details">Details / Summary</a></li>
+              <li><a href="#text__address">Address</a></li>
+              <li><a href="#text__hr">수평선(Horizontal rules)</a></li>
+              <li><a href="#text__tables">표(Tabular data)</a></li>
+              <li><a href="#text__code">코드(Code)</a></li>
+              <li><a href="#text__inline">인라인 요소(Inline elements)</a></li>
+              <li><a href="#text__comments">HTML 주석(Comments)</a></li>
+              <li><a href="#text__ruby">루비 문자(Ruby Text)</a></li>
+              <li><a href="#text__bdi_bdo">BDI/BDO</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#embedded">임베디드 콘텐츠</a>
+            <ul>
+              <li><a href="#embedded__images">이미지(Images)</a></li>
+              <li>
+                <a href="#embedded__bgimages">배경 이미지(Background images)</a>
+              </li>
+              <li><a href="#embedded__audio">오디오(Audio)</a></li>
+              <li><a href="#embedded__video">비디오(Video)</a></li>
+              <li><a href="#embedded__canvas">캔버스(Canvas)</a></li>
+              <li><a href="#embedded__meter">미터(Meter)</a></li>
+              <li><a href="#embedded__progress">프로그레스(Progress)</a></li>
+              <li><a href="#embedded__svg">인라인 SVG</a></li>
+              <li><a href="#embedded__iframe">IFrame</a></li>
+              <li><a href="#embedded__embed">Embed</a></li>
+              <li><a href="#embedded__object">Object</a></li>
+              <li><a href="#embedded__shadowDom">Shadow DOM 테스트</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#forms">폼 요소(Form elements)</a>
+            <ul>
+              <li><a href="#forms__input">입력 필드(Input fields)</a></li>
+              <li><a href="#forms__select">셀렉트 메뉴(Select menus)</a></li>
+              <li><a href="#forms__checkbox">체크박스(Checkboxes)</a></li>
+              <li><a href="#forms__radio">라디오 버튼(Radio buttons)</a></li>
+              <li><a href="#forms__textareas">텍스트 영역(Textareas)</a></li>
+              <li><a href="#forms__html5">HTML5 입력 타입</a></li>
+              <li><a href="#forms__action">액션 버튼(Action buttons)</a></li>
+              <li><a href="#forms__output">출력(Output)</a></li>
+              <li><a href="#forms__fileupload">파일 업로드(File Upload)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#interactive">인터랙티브 요소(Interactive Elements)</a>
+            <ul>
+              <li><a href="#interactive__dialog">다이얼로그(Dialog)</a></li>
+              <li><a href="#interactive__template">템플릿(Template)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#rbi">RBI 테스트</a>
+            <ul>
+              <li><a href="#rbi__clipboard">클립보드(Clipboard)</a></li>
+              <li>
+                <a href="#rbi__clipboard-after-password"
+                  >비밀번호 입력 포커스 후 Ctrl+C 복사</a
+                >
+              </li>
+              <li><a href="#rbi__download">파일 다운로드 케이스</a></li>
+              <li><a href="#rbi__popup">새 창 / 팝업</a></li>
+              <li>
+                <a href="#rbi__contextmenu">컨텍스트 메뉴 / 드래그앤드롭</a>
+              </li>
+              <li><a href="#rbi__media">카메라 · 마이크 / WebRTC</a></li>
+              <li><a href="#rbi__perf">렌더링 성능</a></li>
+              <li>
+                <a href="#rbi__security-plugin"
+                  >보안 플러그인 (로컬 에이전트 연동)</a
+                >
+              </li>
+              <li><a href="#rbi__ime">한글 IME 조합 입력</a></li>
+              <li><a href="#rbi__keyboard">키보드 단축키 · 차단 로거</a></li>
+              <li><a href="#rbi__sensitive">민감정보 입력 샘플</a></li>
+              <li>
+                <a href="#rbi__dialogs">JS 대화상자 · beforeunload · Basic 인증</a>
+              </li>
+              <li><a href="#rbi__navigation">사이트 이동 · 리다이렉트</a></li>
+              <li><a href="#rbi__marking">화면 마킹(워터마크)</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#printerTest">프린트 테스트</a>
+          </li>
+        </ul>
+      </nav>
+      <main>
+        <!-- 텍스트 섹션 -->
+        <section id="text">
+          <header>
+            <h1>텍스트</h1>
+          </header>
+          <article id="text__headings">
+            <header>
+              <h2>헤딩(Heading)</h2>
+            </header>
+            <div>
+              <h1>헤딩 1</h1>
+              <h2>헤딩 2</h2>
+              <h3>헤딩 3</h3>
+              <h4>헤딩 4</h4>
+              <h5>헤딩 5</h5>
+              <h6>헤딩 6</h6>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__paragraphs">
+            <header>
+              <h2>문단(Paragraphs)</h2>
+            </header>
+            <div>
+              <p>문단은 하나의 주제를 다루는 글의 단위를 의미합니다.</p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__blockquotes">
+            <header>
+              <h2>블록 인용(Blockquotes)</h2>
+            </header>
+            <div>
+              <blockquote>
+                <p>
+                  블록 인용은 긴 인용문을 본문과 구분하여 보여줄 때 사용합니다.
+                </p>
+                <cite><a href="#!">출처 미상</a></cite>
+              </blockquote>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__lists">
+            <header>
+              <h2>목록(Lists)</h2>
+            </header>
+            <div>
+              <h3>정의 목록(Definition list)</h3>
+              <dl>
+                <dt>용어</dt>
+                <dd>이 용어에 대한 정의입니다.</dd>
+              </dl>
+              <h3>순서 있는 목록(Ordered List)</h3>
+              <ol type="1">
+                <li>아이템 1</li>
+                <li>
+                  아이템 2
+                  <ol type="A">
+                    <li>A1 아이템</li>
+                  </ol>
+                </li>
+              </ol>
+              <h3>순서 없는 목록(Unordered List)</h3>
+              <ul>
+                <li>아이템 1</li>
+                <li>
+                  아이템 2
+                  <ul>
+                    <li>아이템 2-1</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="text__details">
+            <header>
+              <h2>Details / Summary</h2>
+            </header>
+            <details id="testDetails" open>
+              <summary>자세한 정보 펼치기</summary>
+              <p>open 속성으로 기본적으로 펼쳐져 있습니다.</p>
+            </details>
+            <!-- Details 동적 컨트롤 -->
+            <div class="control-panel">
+              <p>
+                <label
+                  ><input type="checkbox" id="detailsOpenToggle" checked /> details
+                  열기(open)</label
+                >
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="text__address">
+            <header>
+              <h2>Address</h2>
+            </header>
+            <address>
+              작성자: <a href="mailto:webmaster@example.com">woosub</a>.<br />
+              Example.com<br />
+              Box 564, Disneyland<br />
+              USA
+            </address>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__hr">
+            <header>
+              <h2>수평선(Horizontal rules)</h2>
+            </header>
+            <div>
+              <hr />
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__tables">
+            <header>
+              <h2>표(Tabular data)</h2>
+            </header>
+            <table>
+              <caption>
+                표 캡션
+              </caption>
+              <thead>
+                <tr>
+                  <th>헤딩 1</th>
+                  <th>헤딩 2</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>셀 1</td>
+                  <td>셀 2</td>
+                </tr>
+              </tbody>
+            </table>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__code">
+            <header>
+              <h2>코드(Code)</h2>
+            </header>
+            <div>
+              <p>
+                <strong>인라인 코드:</strong>
+                <code>&lt;div&gt;code&lt;/div&gt;</code>
+              </p>
+              <pre>
+P R E F O R M A T T E D  
+T E X T
+              </pre>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__inline">
+            <header>
+              <h2>인라인 요소(Inline elements)</h2>
+            </header>
+            <p>
+              기대 결과: abbr 에 마우스를 올리면 툴팁이 사용자 화면에 보입니다.
+              외부 링크는 허용 시 이동하고, 사이트 이동 차단 정책이면 차단 안내가
+              표시됩니다.
+            </p>
+            <div>
+              <p>
+                <a href="https://mainmethod0126.github.io/"
+                  >이것은 신우섭의 도서관으로 이어지는 링크입니다</a
+                >.
+              </p>
+              <p>
+                <a
+                  href="https://blog.naver.com/PostList.nhn?blogId=yurangcorp&from=postList&categoryNo=15"
+                  >이것은 망그러진 곰 네이버 블로그로 이어지는 링크입니다</a
+                >.
+              </p>
+              <p>
+                <a
+                  href="contents/pdf/mycat.pdf"
+                  >이것은 mycat.pdf로 이어지는 링크입니다</a
+                >.
+              </p>
+              <p><strong>굵은 텍스트</strong>와 <em>강조 텍스트</em>.</p>
+              <p><mark>하이라이트된 텍스트</mark>.</p>
+              <p><abbr title="HyperText Markup Language">HTML</abbr> 축약어.</p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+          <article id="text__comments">
+            <header>
+              <h2>HTML 주석(Comments)</h2>
+            </header>
+            <div>
+              <p>
+                여기에 주석이 있습니다:
+                <!--이 주석은 표시되지 않아야 합니다-->
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="text__ruby">
+            <header>
+              <h2>루비 문자(Ruby Text)</h2>
+            </header>
+            <div>
+              <ruby>漢 <rt>hàn</rt></ruby>
+              <ruby>字 <rt>zì</rt></ruby>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="text__bdi_bdo">
+            <header>
+              <h2>BDI / BDO</h2>
+            </header>
+            <div>
+              <p>
+                BDI는 방향 격리를 제공합니다: <bdi>ABC</bdi> (RTL 문맥에서도
+                올바르게 표시)
+              </p>
+              <p>
+                BDO는 텍스트 방향을 재정의합니다:
+                <bdo dir="rtl">이 텍스트는 뒤집혀 보입니다.</bdo>
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Embedded Section -->
+        <section id="embedded">
+          <header>
+            <h2>임베디드 콘텐츠(Embedded content)</h2>
+          </header>
+
+          <article id="embedded__images">
+            <header>
+              <h2>이미지(Images)</h2>
+            </header>
+            <div>
+              <figure>
+                <img
+                  src="contents/image/woosub-github-profile.jpg"
+                  alt="신우섭"
+                  width="200"
+                  height="200"
+                />
+                <figcaption>건담과 신우섭</figcaption>
+              </figure>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__bgimages">
+            <header>
+              <h2>배경 이미지(Background images)</h2>
+            </header>
+            <div
+              style="
+                background-image: url('contents/image/windows-background.jpg');
+                width: 300px;
+                height: 300px;
+              "
+            ></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__audio">
+            <header>
+              <h2>오디오(Audio)</h2>
+            </header>
+            <p>
+              기대 결과: 재생하면 로컬 스피커로 소리가 끊기지 않고 들립니다.
+              음량·탐색 조작이 반영됩니다. 오디오 전달 차단 정책이면 소리가 나지
+              않습니다.
+            </p>
+            <div>
+              <audio
+                controls
+                src="contents/audio/sunflower-street-drumloop-85bpm-163900.mp3"
+              >
+                브라우저가 audio 요소를 지원하지 않습니다.
+              </audio>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__video">
+            <header>
+              <h2>비디오(Video)</h2>
+            </header>
+            <div>
+              <!-- 큰 영상이라 페이지 로드 때 받지 않고, 재생을 누를 때 받는다. -->
+              <p>재생 버튼을 누르면 샘플 영상(720p, 약 0.2MB)을 받기 시작합니다. 공개 정적 빌드에서는 원본 4K 영상 대신 작은 샘플 영상을 씁니다.</p>
+              <p>
+                PASS 기준(autoplay): autoplay 를 켜면 페이지가 영상을 다시
+                로드(<code>video.load()</code>)하고 몇 초 안에 재생이 시작됩니다.
+                체크박스 클릭이 사용자 활성화이므로 muted 가 꺼져 있어도 재생되고
+                소리가 사용자 PC 에서 나야 합니다. 재생되지 않으면 FAIL 입니다.
+              </p>
+              <video
+                id="testVideo"
+                controls
+                preload="none"
+                width="320"
+                height="240"
+              >
+                <source
+                  src="contents/video/12773042_3840_2160_24fps.mp4"
+                  type="video/mp4"
+                />
+                브라우저가 video 요소를 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label
+                  ><input type="checkbox" id="videoControls" checked /> controls</label
+                >
+              </p>
+              <p>
+                <label
+                  ><input type="checkbox" id="videoAutoplay" /> autoplay</label
+                >
+              </p>
+              <p>
+                <label><input type="checkbox" id="videoLoop" /> loop</label>
+              </p>
+              <p>
+                <label><input type="checkbox" id="videoMuted" /> muted</label>
+              </p>
+              <p>
+                <label for="videoWidth">Width:</label>
+                <input
+                  type="number"
+                  id="videoWidth"
+                  value="320"
+                  min="100"
+                  max="800"
+                />
+              </p>
+              <p>
+                <label for="videoHeight">Height:</label>
+                <input
+                  type="number"
+                  id="videoHeight"
+                  value="240"
+                  min="100"
+                  max="600"
+                />
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__canvas">
+            <header>
+              <h2>캔버스(Canvas)</h2>
+            </header>
+            <div>
+              <canvas id="ballsCanvas" width="150" height="150"
+                >브라우저가 canvas를 지원하지 않습니다.</canvas
+              >
+            </div>
+            <div class="control-panel">
+              <p>
+                <button type="button" id="btnRunBalls">Balls 데모 시작</button>
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__meter">
+            <header>
+              <h2>미터(Meter)</h2>
+            </header>
+            <div>
+              <meter id="testMeter" value="2" min="0" max="10">2 / 10</meter>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="meterMin">Min:</label>
+                <input type="number" id="meterMin" value="0" />
+                <label for="meterMax">Max:</label>
+                <input type="number" id="meterMax" value="10" />
+                <label for="meterVal">Value:</label>
+                <input type="number" id="meterVal" value="2" />
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__progress">
+            <header>
+              <h2>프로그레스(Progress)</h2>
+            </header>
+            <div>
+              <progress id="testProgress" value="70" max="100">70%</progress>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="progressMax">Max:</label>
+                <input type="number" id="progressMax" value="100" />
+                <label for="progressVal">Value:</label>
+                <input type="number" id="progressVal" value="70" />
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__svg">
+            <header>
+              <h2>인라인 SVG</h2>
+            </header>
+            <div>
+              <svg width="100px" height="100px" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="50" fill="#1fa3ec"></circle>
+              </svg>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__iframe">
+            <header>
+              <h2>IFrame</h2>
+            </header>
+            <div>
+              <!--
+                src 를 index.html 로 두면 페이지가 자기 자신을 중첩해서 불러오고,
+                중첩된 사본마다 큰 비디오를 계속 받느라 프레임 트리의 로딩이
+                끝나지 않는다. Chromium 은 프레임이 로딩 중이면 window.print()
+                를 조용히 무시하므로 프린트 테스트가 동작하지 않게 된다.
+                그래서 이 항목의 iframe 에는 모두 가벼운 페이지를 넣는다.
+              -->
+              <h3>같은 출처 iframe</h3>
+              <p>
+                기대 결과: 대상 페이지가 보이고, opener 는 "없음", referrer 는 이
+                페이지 주소로 표시됩니다.
+              </p>
+              <iframe
+                src="contents/popup-target.html"
+                width="600"
+                height="200"
+                title="같은 출처 iframe 테스트"
+              ></iframe>
+              <h3>sandbox iframe (속성 값 없음)</h3>
+              <p>
+                값 없는 <code>sandbox</code> 는 프레임을 opaque origin 으로
+                만들고 스크립트를 막습니다. 같은 사이트의 샘플 파일 목록
+                페이지이지만 같은 출처로 취급되지 않습니다. 기대 결과: 목록이
+                보이고, 목록 링크를 눌러도 다운로드·팝업은 막힙니다.
+              </p>
+              <iframe
+                src="downloads/"
+                width="1200"
+                height="600"
+                sandbox
+                title="sandbox iframe 테스트 (opaque origin, 스크립트 차단)"
+              ></iframe>
+              <!--
+                example.com 은 X-Frame-Options · CSP frame-ancestors 를
+                보내지 않아 프레이밍을 허용한다. github.com/login 은
+                X-Frame-Options: deny 와 frame-ancestors 'none' 을 보내므로
+                사이트 정책 거부 대조군으로 쓴다.
+              -->
+              <h3>교차 출처 iframe (프레이밍 허용)</h3>
+              <p>
+                공개 사이트 example.com 을 넣습니다. 이 사이트는 프레이밍을
+                허용합니다. 기대 결과(허용): "Example Domain" 화면이 프레임 안에
+                보입니다. 기대 결과(사이트 이동 차단 정책): 프레임 안에 RBI
+                차단 안내가 보이거나 빈 프레임이 됩니다.
+              </p>
+              <iframe
+                src="https://example.com/"
+                width="600"
+                height="300"
+                loading="lazy"
+                title="교차 출처 iframe 테스트 (프레이밍 허용)"
+              ></iframe>
+              <h3>교차 출처 iframe (사이트가 프레이밍 거부, 대조군)</h3>
+              <p>
+                GitHub 로그인 경로(github.com/login)입니다. 이 경로는
+                <code>X-Frame-Options: deny</code> 와
+                <code>frame-ancestors 'none'</code> 을 보내므로 일반
+                브라우저에서도 브라우저의 거부 화면(회색 아이콘)이 보입니다.
+              </p>
+              <iframe
+                src="https://github.com/login"
+                width="600"
+                height="150"
+                loading="lazy"
+                title="교차 출처 iframe 대조군 (사이트 정책으로 거부)"
+              ></iframe>
+              <p>
+                실패 원인 구분: 위 프레임이 비면 개발자 도구 콘솔을 확인합니다.
+                <code>Refused to display ... X-Frame-Options</code> 또는
+                <code>frame-ancestors</code> 메시지가 있으면 사이트 정책입니다.
+                이 메시지 없이 RBI 차단 안내가 보이면 RBI 정책입니다. 대조군과 같은
+                화면이면 사이트 정책, 다른 화면이면 RBI 쪽 원인으로 봅니다.
+              </p>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__embed">
+            <header>
+              <h2>Embed</h2>
+            </header>
+            <div>
+              <!--
+                PDF 플러그인이 페이지에 있으면 Chromium 이 window.print() 를
+                무시한다(crbug 406127877). 프린트 테스트가 동작하도록 PDF 는
+                버튼을 눌러야 삽입한다.
+              -->
+              <p>
+                <button type="button" class="pdf-toggle" data-template="tplEmbedPdf">
+                  PDF 삽입
+                </button>
+                PDF 가 삽입된 동안에는 프린트 테스트가 동작하지 않습니다.
+              </p>
+              <template id="tplEmbedPdf">
+                <embed
+                  src="contents/pdf/mycat.pdf"
+                  width="1200"
+                  height="600"
+                  type="application/pdf"
+                />
+              </template>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="embedded__object">
+            <header>
+              <h2>Object</h2>
+            </header>
+            <div>
+              <!--
+                PDF 표시는 Embed 항목과 겹치므로, Object 는 대체 콘텐츠(fallback)
+                확인용으로만 쓴다. data 가 없는 파일(404)이면 브라우저가 대체
+                콘텐츠를 보여 준다. PDF 플러그인을 띄우지 않아 프린트에도 영향이 없다.
+              -->
+              <p>
+                기대 결과: 아래에 "PDF 문서를 표시할 수 없습니다" 문구와 다운로드
+                링크가 보입니다. 링크를 누르면 mygundam.pdf 가 저장됩니다(다운로드
+                차단 정책이면 차단 안내).
+              </p>
+              <object
+                data="contents/pdf/missing-for-fallback.pdf"
+                type="application/pdf"
+                width="600"
+                height="120"
+              >
+                <!-- 여기가 대체 콘텐츠(fallback)입니다. -->
+                <p>
+                  PDF 문서를 표시할 수 없습니다.
+                  <a
+                    href="contents/pdf/mygundam.pdf"
+                    download
+                    >여기</a
+                  >에서 PDF를 다운로드하세요.
+                </p>
+              </object>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <!-- Shadow DOM 테스트 -->
+          <article id="embedded__shadowDom">
+            <header>
+              <h2>Shadow DOM 테스트</h2>
+            </header>
+            <div>
+              <p>
+                아래 영역에 Shadow DOM이 동적으로 붙어 녹색 텍스트가 표시됩니다.
+              </p>
+              <!-- ShadowRoot가 attach될 호스트 요소 -->
+              <div id="shadowHost"></div>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+        </section>
+        <!-- 폼 섹션 -->
+        <section id="forms">
+          <header>
+            <h2>폼 요소(Form elements)</h2>
+          </header>
+          <!-- 제출하면 contents/form-echo.html 이 받은 값을 표로 보여 준다.
+               name 이 있는 입력만 전송되며, 비밀번호·파일에는 name 을 두지 않는다. -->
+          <form action="contents/form-echo.html" method="get">
+            <fieldset id="forms__input">
+              <legend>입력 필드(Input fields)</legend>
+              <p>
+                <label for="input__text"
+                  >텍스트 입력(required):</label
+                >
+                <input
+                  id="input__text"
+                  name="text"
+                  type="text"
+                  placeholder="텍스트 입력"
+                  required
+                />
+              </p>
+              <p>
+                <label for="input__password">비밀번호(pattern):</label>
+                <input
+                  id="input__password"
+                  type="password"
+                  placeholder="6자 이상"
+                  pattern=".{6,}"
+                />
+              </p>
+              <p>
+                <label for="input__email">이메일:</label>
+                <input
+                  id="input__email"
+                  name="email"
+                  type="email"
+                  placeholder="example@domain.com"
+                  required
+                />
+              </p>
+              <p>
+                <label for="input__url">URL:</label>
+                <input
+                  id="input__url"
+                  type="url"
+                  placeholder="https://example.com"
+                />
+              </p>
+              <p>
+                <label for="input__tel">전화번호:</label>
+                <input
+                  id="input__tel"
+                  type="tel"
+                  placeholder="010-1234-5678"
+                  pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}"
+                />
+              </p>
+              <p>
+                <label for="input__search">검색:</label>
+                <input
+                  id="input__search"
+                  name="search"
+                  type="search"
+                  placeholder="검색어를 입력하세요"
+                />
+              </p>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__select">
+              <legend>셀렉트 메뉴(Select menus)</legend>
+              <p>
+                <label for="testSelect">Select (size=3, multiple):</label>
+                <select id="testSelect" size="3" multiple>
+                  <optgroup label="Fruits">
+                    <option>Apple</option>
+                    <option>Banana</option>
+                    <option>Cherry</option>
+                    <option>Grape</option>
+                    <option>Orange</option>
+                    <option>Mango</option>
+                    <option>Strawberry</option>
+                  </optgroup>
+                </select>
+              </p>
+              <div class="control-panel">
+                <p>
+                  <label for="selectSize">Select size:</label>
+                  <input
+                    type="number"
+                    id="selectSize"
+                    name="selectSize"
+                    min="1"
+                    max="10"
+                    value="3"
+                  />
+                </p>
+                <p>
+                  <label
+                    ><input
+                      type="checkbox"
+                      id="selectMultiple"
+                      name="selectMultiple"
+                      checked
+                    />
+                    multiple</label
+                  >
+                </p>
+                <p>
+                  <label
+                    ><input
+                      type="checkbox"
+                      id="selectDisabled"
+                      name="selectDisabled"
+                    />
+                    disabled</label
+                  >
+                </p>
+                <p>
+                  <label for="selectAddOption">새로운 옵션 추가:</label>
+                  <input
+                    type="text"
+                    id="selectAddOption"
+                    placeholder="옵션 텍스트 입력"
+                  />
+                  <button type="button" id="btnAddOption">Add</button>
+                </p>
+                <p>
+                  <button type="button" id="btnRemoveLastOption">
+                    마지막 옵션 제거
+                  </button>
+                </p>
+              </div>
+              <p>
+                <label for="select_normal">일반 Select:</label>
+                <select id="select_normal" name="select">
+                  <option>Option One</option>
+                  <option>Option Two</option>
+                </select>
+              </p>
+              <p>
+                <label for="select_long">긴 Select (옵션 60개):</label>
+                <select id="select_long" name="longSelect"></select>
+                선택값: <span id="selectLongValue" class="stat">-</span>
+              </p>
+              <p>
+                PASS 기준: 목록이 사용자 화면에서 입력란 근처에 열리고 잘리지
+                않습니다. 휠·키보드로 "60번 옵션" 까지 스크롤되고, 고른 값이 옆
+                선택값에 그대로 표시됩니다.
+              </p>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__checkbox">
+              <legend>체크박스(Checkboxes)</legend>
+              <ul>
+                <li>
+                  <label
+                    ><input name="checkbox" type="checkbox" checked /> 선택
+                    A</label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input name="checkbox" type="checkbox" /> 선택 B</label
+                  >
+                </li>
+              </ul>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__radio">
+              <legend>라디오 버튼(Radio buttons)</legend>
+              <ul>
+                <li>
+                  <label
+                    ><input name="radio" type="radio" checked /> 옵션 1</label
+                  >
+                </li>
+                <li>
+                  <label><input name="radio" type="radio" /> 옵션 2</label>
+                </li>
+              </ul>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__textareas">
+              <legend>텍스트 영역(Textareas)</legend>
+              <p>
+                <label for="textarea">Textarea</label>
+                <textarea
+                  id="textarea"
+                  name="textarea"
+                  rows="4"
+                  cols="48"
+                  placeholder="여기에 메시지를 입력하세요"
+                ></textarea>
+              </p>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__html5">
+              <legend>HTML5 입력 타입</legend>
+              <p>
+                기대 결과: 색상 · 날짜 · datalist 피커가 사용자 화면에서 입력란
+                근처에 열리고 화면 밖으로 잘리지 않습니다. 고른 값이 입력란에
+                반영됩니다.
+              </p>
+              <p>
+                <label for="ic">Color input</label>
+                <input type="color" id="ic" value="#000000" />
+              </p>
+              <p>
+                <label for="in">Number input (min=0, max=10, step=2):</label>
+                <input
+                  type="number"
+                  id="in"
+                  min="0"
+                  max="10"
+                  step="2"
+                  value="2"
+                />
+              </p>
+              <p>
+                <label for="ir">Range input</label>
+                <input type="range" id="ir" value="10" />
+              </p>
+              <p>
+                <label for="idd">Date input</label>
+                <input type="date" id="idd" value="1970-01-01" />
+              </p>
+              <p>
+                <label for="idm">Month input</label>
+                <input type="month" id="idm" value="1970-01" />
+              </p>
+              <p>
+                <label for="idw">Week input</label>
+                <input type="week" id="idw" value="1970-W01" />
+              </p>
+              <p>
+                <label for="idtl">Datetime-local input</label>
+                <input
+                  type="datetime-local"
+                  id="idtl"
+                  value="1970-01-01T00:00"
+                />
+              </p>
+              <p>
+                <label for="idl">Datalist</label>
+                <input type="text" id="idl" list="example-list" />
+                <datalist id="example-list">
+                  <option value="Example #1"></option>
+                  <option value="Example #2"></option>
+                  <option value="Example #3"></option>
+                </datalist>
+              </p>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__action">
+              <legend>액션 버튼(Action buttons)</legend>
+              <p>
+                기대 결과: 맨 위 "텍스트 입력(required)" 이 비어 있으면 Submit 이
+                검증 말풍선을 사용자 화면에 띄우고 제출하지 않습니다. Reset 은
+                입력값을 지우고, disabled 버튼은 눌리지 않습니다.
+              </p>
+              <p>
+                PASS 기준(폼 echo): 텍스트(required)와 이메일을 채우고 Submit
+                하면 <code>contents/form-echo.html</code> 로 이동합니다. 그
+                페이지의 표에 text · email · search · select · longSelect ·
+                textarea 등 입력한 값이 한글·공백까지 그대로 보여야 합니다. RBI
+                로그는 결과 수집 기능으로 유지됩니다.
+              </p>
+              <p>
+                <input type="submit" value="Submit" />
+                <span> - 폼 데이터를 제출합니다.</span>
+              </p>
+              <p>
+                <input type="button" value="Button" />
+                <span>
+                  - 아무런 기본 동작 없이 JavaScript로 동작을 정의할 수 있는
+                  일반 버튼입니다.</span
+                >
+              </p>
+              <p>
+                <input type="reset" value="Reset" />
+                <span> - 폼의 모든 입력값을 초기값으로 리셋합니다.</span>
+              </p>
+              <p>
+                <input type="submit" value="Disabled" disabled />
+                <span>
+                  - 비활성화된 제출 버튼으로, 클릭 시 아무런 동작도 하지
+                  않습니다.</span
+                >
+              </p>
+              <p>
+                <button type="submit">
+                  <img src="contents/image/icon-16.svg" alt="Submit Icon" />
+                  Submit
+                </button>
+                <span>
+                  - 폼 데이터를 제출합니다. 추가적인 HTML 요소(예: 아이콘,
+                  스타일링된 텍스트)를 포함할 수 있는 유연한 버튼입니다.
+                  기본적인 동작은 <code>&lt;input type="submit"&gt;</code>과
+                  동일합니다.
+                </span>
+              </p>
+              <button type="button">
+                <img src="contents/image/icon-16.svg" alt="Button Icon" />
+                Button Only
+              </button>
+              <span>
+                - 기본 동작이 없으며, JavaScript로 동작을 정의할 수 있는 유연한
+                일반 버튼입니다.
+                <code>&lt;input type="button"&gt;</code>과 동일하지만, HTML
+                요소를 포함할 수 있어 스타일링이 더 용이합니다.
+              </span>
+              <p>
+                <button type="reset">
+                  <img src="contents/image/icon-16.svg" alt="Reset Icon" />
+                  Reset
+                </button>
+                <span>
+                  - 폼의 모든 입력값을 초기값으로 리셋합니다. 추가적인
+                  스타일링이나 HTML 요소를 포함할 수 있습니다. 기본적인 동작은
+                  <code>&lt;input type="reset"&gt;</code>과 동일합니다.
+                </span>
+              </p>
+              <p>
+                <button type="button" disabled>
+                  <img
+                    src="contents/image/icon-16.svg"
+                    alt="Disabled Icon"
+                  />
+                  Button Disabled
+                </button>
+                <span>
+                  - 비활성화된 일반 버튼으로, 클릭 시 아무런 동작도 하지
+                  않습니다.</span
+                >
+              </p>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__output">
+              <legend>출력(Output)</legend>
+              <p>
+                <label for="num1">숫자 1:</label>
+                <input type="number" id="num1" value="10" oninput="calcSum()" />
+              </p>
+              <p>
+                <label for="num2">숫자 2:</label>
+                <input type="number" id="num2" value="5" oninput="calcSum()" />
+              </p>
+              <p>합계: <output id="result">15</output></p>
+              <script>
+                function calcSum() {
+                  const n1 =
+                    parseFloat(document.getElementById("num1").value) || 0;
+                  const n2 =
+                    parseFloat(document.getElementById("num2").value) || 0;
+                  document.getElementById("result").value = n1 + n2;
+                }
+              </script>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+
+            <fieldset id="forms__fileupload">
+              <legend>파일 업로드(File Upload)</legend>
+              <p>
+                <label for="fileInput">파일 선택(단일):</label>
+                <input type="file" id="fileInput" />
+              </p>
+              <p>
+                <label for="fileInputMulti">여러 파일(multiple):</label>
+                <input type="file" id="fileInputMulti" multiple />
+              </p>
+              <p>
+                <label for="fileInputAccept">형식 제한(accept=.pdf,.xlsx,image/*):</label>
+                <input type="file" id="fileInputAccept" accept=".pdf,.xlsx,image/*" />
+              </p>
+              <p>
+                <label for="fileInputDir">폴더 선택(webkitdirectory):</label>
+                <input type="file" id="fileInputDir" webkitdirectory multiple />
+              </p>
+              <p>선택한 파일: <output id="fileNameOutput">없음</output></p>
+              <p>
+                파일을 고르면 이름, 크기, 형식, SHA-256 을 아래에 표시합니다.
+                SHA-256 은 브라우저 안에서 계산한 값이며 서버로 보내지 않습니다.
+                서버 수신 확인(업로드 echo)은 아직 없습니다. 원본 파일의 해시와
+                비교하면 RBI 가 파일을 원격으로 옮기는 과정에서 내용을 바꿨는지
+                확인할 수 있습니다.
+              </p>
+              <p>
+                기대 결과(허용): 파일 선택 창이 사용자 화면에 뜨고 로컬 파일을
+                고를 수 있습니다. accept 입력은 pdf · xlsx · 이미지만 보이고,
+                폴더 선택은 하위 파일 전체를 경로와 함께 보여 줍니다. 표시된
+                SHA-256 이 원본과 같습니다. 기대 결과(업로드 차단 정책): 파일 선택
+                창이 뜨지 않거나, 고른 뒤 차단 안내가 표시됩니다.
+              </p>
+              <pre id="fileInfoOutput"></pre>
+            </fieldset>
+            <p><a href="#top">[위로]</a></p>
+          </form>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section id="interactive">
+          <header>
+            <h2>인터랙티브 요소(Interactive Elements)</h2>
+          </header>
+
+          <article id="interactive__dialog">
+            <header>
+              <h2>다이얼로그(Dialog)</h2>
+            </header>
+            <div>
+              <dialog id="myDialog">
+                <p>이것은 dialog 요소입니다.</p>
+                <form method="dialog">
+                  <button>Close</button>
+                </form>
+              </dialog>
+              <button onclick="document.getElementById('myDialog').showModal()">
+                다이얼로그 열기
+              </button>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="interactive__template">
+            <header>
+              <h2>템플릿(Template)</h2>
+            </header>
+            <div>
+              <p>
+                &lt;template&gt; 내의 콘텐츠는 JS로 복제하기 전까지 표시되지
+                않습니다:
+              </p>
+              <template id="myTemplate">
+                <p>이것은 템플릿 콘텐츠</p>
+              </template>
+              <button
+                onclick="
+                const tpl = document.getElementById('myTemplate');
+                const clone = tpl.content.cloneNode(true);
+                document.getElementById('templateContainer').appendChild(clone);
+              "
+              >
+                템플릿 콘텐츠 복제
+              </button>
+              <div id="templateContainer"></div>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+        </section>
+
+        <!-- RBI(Remote Browser Isolation) 동작 확인용 섹션 -->
+        <section id="rbi">
+          <header>
+            <h2>RBI 테스트</h2>
+            <p>
+              원격 브라우저 격리 환경에서 로컬 브라우저와 동작이 달라지기 쉬운
+              기능들을 모아둔 섹션입니다. 각 항목의 로그 창에 이벤트와 오류가
+              그대로 출력되므로, 격리 환경에서 차단·변형되는 지점을 바로 확인할
+              수 있습니다.
+            </p>
+            <p>
+              각 항목의 <strong>기대 결과</strong> 표는 일반 브라우저(허용)
+              기준과 차단 정책 기준을 나눠 적었습니다. 차단 정책 칸은 일반적인
+              동작이며, 제품별 안내 문구는 정책 사양에 맞춰 확인합니다.
+            </p>
+            <div class="control-panel" id="rbiResults">
+              <h3>결과 수집</h3>
+              <p>
+                로그, 버튼·링크 클릭(요소 id), 항목별 판정을 모아 둡니다. 이 탭을
+                닫기 전까지 새로고침해도 유지됩니다(sessionStorage). 자동화
+                도구는 <code>window.__rbiResults</code> 를 직접 읽을 수 있습니다.
+              </p>
+              <p>
+                기록 수: <span id="rbiResultCount" class="stat">0</span>
+                <button type="button" id="btnRbiResultsSave">결과 JSON 다운로드</button>
+                <button type="button" id="btnRbiResultsClear">결과 초기화</button>
+              </p>
+            </div>
+          </header>
+
+          <article id="rbi__clipboard">
+            <header>
+              <h2>클립보드(Clipboard)</h2>
+            </header>
+            <div>
+              <p>
+                권한 상태 — 읽기:
+                <span id="clipPermRead" class="stat">확인 중</span> / 쓰기:
+                <span id="clipPermWrite" class="stat">확인 중</span> / 보안
+                컨텍스트(isSecureContext):
+                <span id="clipSecure" class="stat">-</span>
+              </p>
+              <p>
+                <label for="clipSource">복사할 텍스트:</label>
+                <input
+                  type="text"
+                  id="clipSource"
+                  size="45"
+                  value="RBI 클립보드 테스트 - 한글/English/123"
+                />
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <button type="button" id="btnClipWrite">
+                  복사 (navigator.clipboard.writeText)
+                </button>
+                <button type="button" id="btnClipExec">
+                  복사 (execCommand, 레거시)
+                </button>
+                <button type="button" id="btnClipRead">
+                  읽기 (navigator.clipboard.readText)
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnClipWriteImage">
+                  이미지 복사 (ClipboardItem / PNG)
+                </button>
+                <button type="button" id="btnClipReadAll">
+                  전체 읽기 (clipboard.read, 형식 목록)
+                </button>
+                <canvas
+                  id="clipCanvas"
+                  width="120"
+                  height="48"
+                  style="vertical-align: middle; border: 1px solid #ccc"
+                ></canvas>
+              </p>
+              <p>
+                <label for="clipTarget"
+                  >붙여넣기 영역 (Ctrl+V / 우클릭 붙여넣기):</label
+                >
+              </p>
+              <p>
+                <textarea
+                  id="clipTarget"
+                  rows="3"
+                  cols="60"
+                  placeholder="여기에 붙여넣으면 paste 이벤트의 형식 목록이 로그에 남습니다"
+                ></textarea>
+              </p>
+              <h3>서식 있는 복사 · 붙여넣기</h3>
+              <p>
+                <button type="button" id="btnClipHtml">
+                  서식 복사 (text/html 표 + 굵게)
+                </button>
+                <button type="button" id="btnClipLarge">대용량 텍스트 복사 (1MB)</button>
+                <button type="button" id="btnClipEmoji">
+                  이모지 · 줄바꿈(CRLF) 복사
+                </button>
+              </p>
+              <p>
+                서식 붙여넣기 영역 (contenteditable, 로컬 엑셀·워드 내용이나
+                이미지를 붙여넣어 보세요):
+              </p>
+              <div
+                id="clipRichTarget"
+                contenteditable="true"
+                style="border: 1px solid #888; min-height: 4em; padding: 0.5em"
+              ></div>
+              <p>
+                copy / cut / paste 이벤트는 문서 전체에서 감지하여 로그에
+                기록합니다. paste 는 형식 목록과 함께 text/plain 글자 수와 앞 50자,
+                text/html 길이, 파일(이미지) 이름·크기를 남깁니다. copy / cut
+                시점에는 아직 클립보드에 쓰기 전이라 형식 목록이 비어 있는 것이
+                정상입니다.
+              </p>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>복사 (writeText)</td><td>로그 "writeText 성공". 로컬 메모장에 붙여넣으면 같은 문자열</td><td>복사 차단: 실패 로그, 또는 성공 로그여도 로컬에 붙지 않고 차단 안내 표시</td><td>로그, 로컬 메모장, RBI 로그</td></tr>
+                  <tr><td>복사 (execCommand)</td><td>반환값 true, 로컬에 같은 문자열</td><td>반환값 false 이거나 로컬에 붙지 않음</td><td>로그, 로컬 메모장</td></tr>
+                  <tr><td>읽기 (readText)</td><td>권한 프롬프트가 사용자 화면에 뜸. 허용하면 로컬에서 복사한 문자열이 로그에 나옴</td><td>붙여넣기 차단: 실패 로그(NotAllowedError 등). 로컬 내용이 원격으로 넘어가지 않음</td><td>화면(권한 프롬프트), 로그</td></tr>
+                  <tr><td>이미지 복사 (PNG)</td><td>로컬 그림판에 붙이면 파란 "RBI COPY" 이미지</td><td>로컬에 붙지 않음</td><td>로컬 그림판</td></tr>
+                  <tr><td>전체 읽기 (clipboard.read)</td><td>로컬 클립보드의 형식 목록(text/plain, image/png 등)</td><td>실패 로그</td><td>로그</td></tr>
+                  <tr><td>서식 복사 (text/html)</td><td>로컬 엑셀·워드에 붙이면 표와 굵게가 유지됨. 메모장에는 탭으로 구분된 글자</td><td>로컬에 붙지 않음, 또는 정책 사양에 따라 서식만 제거됨</td><td>로컬 엑셀·워드·메모장</td></tr>
+                  <tr><td>대용량 텍스트 (1MB)</td><td>로컬에 전체가 붙음(마지막 줄까지, 글자 수 일치)</td><td>크기 제한 정책: 잘리거나 차단 안내</td><td>로컬 메모장</td></tr>
+                  <tr><td>이모지 · CRLF</td><td>이모지·국기·한자와 3줄 줄바꿈이 그대로 붙음</td><td>복사 차단 시 붙지 않음. □ · ? 로 깨지거나 줄바꿈이 사라지면 결함</td><td>로컬 메모장</td></tr>
+                  <tr><td>붙여넣기 영역 · paste 로그</td><td>paste 로그의 text/plain 글자 수와 앞 50자가 로컬 원본과 같음. 이미지를 붙이면 파일 항목이 남음</td><td>paste 이벤트가 없거나 내용이 비고 차단 안내 표시</td><td>로그</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="clipLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__clipboard-after-password">
+            <header>
+              <h2>비밀번호 입력 포커스 후 Ctrl+C 복사</h2>
+            </header>
+            <div>
+              <p>
+                비밀번호 입력란에 포커스를 둔 뒤 본문 텍스트를 Ctrl+C 로 복사할 때
+                로컬 클립보드로 넘어오는지 확인합니다. 재현 절차:
+              </p>
+              <ol>
+                <li>아래 비밀번호 입력란을 클릭해 포커스하고 아무 문자나 입력합니다.</li>
+                <li>아래 "복사 대상 텍스트" 문단을 마우스로 드래그해 선택합니다.</li>
+                <li>Ctrl+C 를 누릅니다.</li>
+                <li>로컬 PC 메모장 등에 Ctrl+V 하여 텍스트가 넘어왔는지 확인합니다.</li>
+                <li>아래 일반 텍스트 입력란을 한 번 클릭한 뒤 2~4를 반복해 비교합니다.</li>
+              </ol>
+              <p>
+                기대 결과: 4단계와 5단계 모두 로컬에 붙여넣기 됩니다. 결함 시:
+                4단계에서는 넘어오지 않고 5단계 이후에만 넘어옵니다.
+              </p>
+              <p>
+                비고: 우클릭 메뉴의 복사는 결함 상태에서도 정상 동작합니다.
+              </p>
+            </div>
+            <div class="control-panel">
+              <form action="#rbi__clipboard-after-password">
+                <p>
+                  <label for="clipPwInput">비밀번호:</label>
+                  <input type="password" id="clipPwInput" autocomplete="off" />
+                  <button type="submit">로그인 (submit 후 페이지 이동)</button>
+                </p>
+              </form>
+              <p>
+                복사 대상 텍스트:
+                <strong>RBI-CLIP-PW-TEST 복사 대상 텍스트 1234</strong>
+              </p>
+              <p>
+                <label for="clipPwText">일반 텍스트:</label>
+                <input type="text" id="clipPwText" size="30" />
+              </p>
+              <p>
+                이 항목 안에서 발생한 copy 이벤트를 로그에 기록합니다. 로컬
+                클립보드에 실제로 들어갔는지는 메모장 등에서 직접 확인하십시오.
+              </p>
+            </div>
+            <div class="log" id="clipPwLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__download">
+            <header>
+              <h2>파일 다운로드 케이스</h2>
+            </header>
+            <div>
+              <p>
+                확장자와 파일명을 바꿔가며 트리거 방식별로 테스트합니다.
+                <code>강제 attachment</code> 열은 서버가
+                <code>Content-Disposition: attachment</code> 를 붙여주는 경로,
+                <code>inline</code> 열은 <code>inline</code> 을 붙여주는
+                경로입니다. 같은 파일이라도 헤더에 따라 브라우저 동작이 달라지는
+                것을 비교할 수 있습니다. 크기는 서버가 응답한
+                <code>Content-Length</code> 입니다.
+              </p>
+              <p>
+                <code>헤더 파일명</code> 열은 서버가 <code>Content-Disposition</code>
+                에 파일명을 넣어 주는 경로입니다. 헤더의 파일명 앞에는
+                <code>헤더_</code> 가 붙어 있어서, 저장된 이름으로 브라우저가 URL
+                과 헤더 중 무엇을 썼는지 알 수 있습니다.
+              </p>
+              <ul>
+                <li>
+                  <code>utf8</code>: <code>filename*=UTF-8''…</code> (RFC 5987).
+                  기대 결과: <code>헤더_원래이름</code> 으로 한글이 깨지지 않고
+                  저장됩니다.
+                </li>
+                <li>
+                  <code>raw</code>: <code>filename="…"</code> 따옴표 안에 UTF-8
+                  바이트를 그대로 넣음. 기대 결과: Chrome 은 UTF-8 로 해석해
+                  <code>헤더_원래이름</code> 으로 저장합니다.
+                </li>
+                <li>
+                  <code>둘 다</code>: <code>filename="header-fallback.확장자"</code>
+                  와 <code>filename*</code> 를 함께 줌. 기대 결과:
+                  <code>filename*</code> 가 우선해 <code>헤더_원래이름</code> 으로
+                  저장됩니다. <code>header-fallback</code> 으로 저장되면 RBI 가
+                  <code>filename*</code> 를 버린 것입니다.
+                </li>
+                <li>EUC-KR 헤더 파일명은 서버 기능이 필요해 아직 없습니다.</li>
+              </ul>
+              <p>
+                파일마다 확장자와 파일명 케이스를 함께 담고 있습니다. 이름에
+                한글·공백·특수문자·이모지가 섞여 있어, 링크 클릭과 주소창 직접
+                입력 양쪽에서 퍼센트 인코딩·디코딩이 제대로 처리되는지도 같이
+                확인할 수 있습니다.
+              </p>
+              <table class="url-table" id="downloadTable">
+                <thead>
+                  <tr>
+                    <th>파일</th>
+                    <th>크기</th>
+                    <th>일반 링크</th>
+                    <th>download 속성</th>
+                    <th>새 창(_blank)</th>
+                    <th>강제 attachment</th>
+                    <th>inline</th>
+                    <th>헤더 파일명</th>
+                    <th>비고</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+              <p>
+                공개 정적 빌드의 샘플 파일은 직접 만든 무해한 파일입니다.
+                exe·msi·hwp 는 실제 실행 파일·문서가 아닌 텍스트 더미이며 비고에
+                <strong>더미</strong> 로 표시합니다. 그런 항목은 확장자·MIME 기반
+                차단 정책 확인에만 쓸 수 있습니다.
+                <code>강제 attachment</code>, <code>inline</code>,
+                <code>헤더 파일명</code> 열은 서버가 응답 헤더를 붙여 줘야 하므로
+                정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요 입니다.
+                같은 출처의 <code>download</code> 속성 열로 강제 저장을 대신
+                확인할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="control-panel">
+              <h3>스크립트로 트리거하는 다운로드</h3>
+              <p>
+                <button type="button" id="btnDlAnchor">
+                  a[download] 동적 클릭
+                </button>
+                <button type="button" id="btnDlBlob">
+                  Blob + createObjectURL
+                </button>
+                <button type="button" id="btnDlData">data: URL</button>
+                <button type="button" id="btnDlFetch">
+                  fetch → blob → 저장
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnDlLocation">
+                  location.href 이동
+                </button>
+                <button type="button" id="btnDlIframe">숨겨진 iframe</button>
+                <button type="button" id="btnDlWindowOpen">
+                  window.open (새 창에서 다운로드 시작)
+                </button>
+                <button type="button" id="btnDlFormBlank">
+                  form GET submit (target=_blank)
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnDlDelayed">
+                  8초 후 자동 다운로드 (사용자 활성화 만료 후)
+                </button>
+                <button type="button" id="btnDlMulti">
+                  5개 연속 다운로드
+                </button>
+                <button type="button" id="btnDlKoreanName">
+                  한글·공백 포함 파일명으로 저장
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnDlLarge">
+                  대용량 다운로드 (샘플 mp4)
+                </button>
+                <button type="button" id="btnDlLarge1G" disabled title="정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요">
+                  초대용량 다운로드 (1GB)
+                </button>
+                <span class="static-na" title="1GB 파일은 저장소에 포함하지 않았습니다">1GB 일반 링크: 정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요</span>
+                <button type="button" id="btnDlSlow">
+                  느린 다운로드 (sample.bin, 정적 호스팅은 속도 제한 없음)
+                </button>
+              </p>
+              <p>
+                <label for="dlStreamTarget">스트리밍 진행률 측정 대상:</label>
+                <select id="dlStreamTarget">
+                  <option value="downloads/sample.bin">
+                    downloads/sample.bin (1MB, 속도 제한 없음 — 정적 호스팅)
+                  </option>
+                  <option value="generated/large-1gb.bin" disabled>
+                    generated/large-1gb.bin (1GB) — 정적 호스팅(GitHub Pages) 미지원
+                  </option>
+                  <option value="contents/video/12773042_3840_2160_24fps.mp4">
+                    샘플 mp4 (약 0.2MB, 공개 정적 빌드)
+                  </option>
+                </select>
+                <button type="button" id="btnDlStream">
+                  fetch 스트리밍 수신 속도 측정 (원격 브라우저 기준)
+                </button>
+                <button type="button" id="btnDlStreamAbort">중단</button>
+                <span id="dlProgress" class="stat"></span>
+              </p>
+              <p>
+                스트리밍 속도는 원격 브라우저와 서버 사이의 수신 속도입니다. 사용자
+                PC 로 파일이 전달되는 속도가 아닙니다.
+              </p>
+
+              <h3>POST 응답 다운로드</h3>
+              <p>
+                업무 시스템의 "엑셀 내보내기" 처럼 POST 요청의 응답으로 파일을
+                받습니다(<code>Content-Disposition: attachment; filename*=…</code>,
+                URL 의 파일명). 이 동작은 POST 요청을 처리하는 서버가 필요하므로
+                <strong>정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요</strong>
+                입니다. 아래 버튼은 비활성화했습니다.
+              </p>
+              <p>
+                <button type="button" id="btnDlPostForm" disabled title="정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요">
+                  form POST submit (같은 창)
+                </button>
+                <button type="button" id="btnDlPostFetch" disabled title="정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요">
+                  fetch POST → blob → 저장
+                </button>
+              </p>
+
+              <h3>확장자 우회</h3>
+              <p class="static-na" style="cursor: default">
+                실행 파일 위장 샘플(이중 확장자 <code>.pdf.exe</code>, 확장자만
+                <code>.jpg</code> 로 바꾼 실행 파일, 대소문자 혼합
+                <code>.ExE</code>)은 저장소·브라우저 안전을 위해 공개 정적
+                빌드에서 제외했습니다.
+              </p>
+              <p>
+                이 항목은 파일 내용(PE 시그니처 <code>MZ</code>)을 검사해 실행
+                파일을 차단하는지 확인하는 테스트입니다. 공개 저장소에 실행
+                파일을 올리면 브라우저나 보안 프로그램이 경고하거나 차단할 수
+                있어 파일을 두지 않았습니다. 이 테스트는 서버 환경의 원본
+                테스트 페이지에서 진행하십시오. 확장자 기준 차단은 위 표의
+                exe·msi 텍스트 더미로 확인할 수 있습니다.
+              </p>
+            </div>
+
+            <div class="control-panel">
+              <h3>주소창에 직접 입력해서 테스트할 URL 목록</h3>
+              <p>
+                아래 목록을 복사해 브라우저 주소창에 붙여넣으면, 링크 클릭이 아닌
+                직접 URL 진입 시의 다운로드 동작을 확인할 수 있습니다.
+              </p>
+              <p>
+                <button type="button" id="btnCopyUrlList">
+                  전체 URL 복사
+                </button>
+                <a id="downloadIndexLink" href="downloads/" target="_blank"
+                  >샘플 파일 목록 열기(정적 목록, autoindex 대체)</a
+                >
+              </p>
+              <p>
+                <textarea id="downloadUrlList" rows="8" cols="90" readonly></textarea>
+              </p>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>표: 일반 링크 · download · 강제 attachment</td><td>파일이 URL 의 이름 그대로 저장되고 열림</td><td>정책 대상 확장자는 저장되지 않고 차단 안내 표시</td><td>로컬 다운로드 폴더, RBI 로그</td></tr>
+                  <tr><td>표: inline</td><td>pdf·이미지·텍스트는 탭에 표시, 나머지는 저장</td><td>표시나 저장이 막히고 차단 안내</td><td>화면, 다운로드 폴더</td></tr>
+                  <tr><td>표: 새 창(_blank)</td><td>새 탭이 열리고 저장됨. 빈 탭이 남는지 기록</td><td>새 탭 또는 저장이 막힘</td><td>화면, 다운로드 폴더</td></tr>
+                  <tr><td>표: 헤더 파일명</td><td>위 설명대로 <code>헤더_원래이름</code> 으로 저장</td><td>차단 시 저장되지 않음. 이름이 깨지거나 URL 이름으로 저장되면 결함</td><td>다운로드 폴더(파일 이름)</td></tr>
+                  <tr><td>a[download] · Blob · data: · fetch</td><td>anchor-download.zip, blob-download.txt, data-url-download.txt, fetched.xlsx 로 저장</td><td>저장되지 않고 차단 안내</td><td>다운로드 폴더</td></tr>
+                  <tr><td>location.href 이동</td><td>현재 페이지가 유지되고 exe 저장</td><td>차단 안내 화면으로 바뀔 수 있음. 돌아오면 결과 수집이 로그를 다시 보여 줌</td><td>화면, 다운로드 폴더</td></tr>
+                  <tr><td>숨겨진 iframe · window.open · form GET</td><td>msi · zip · pdf 저장. window.open 은 빈 탭이 남는지 기록</td><td>저장되지 않음</td><td>다운로드 폴더</td></tr>
+                  <tr><td>8초 후 자동 다운로드</td><td>Chrome 은 단건 다운로드에 사용자 활성화를 요구하지 않아 delayed.zip 저장</td><td>정책에 따라 차단</td><td>다운로드 폴더</td></tr>
+                  <tr><td>5개 연속 다운로드</td><td>Chrome 이 "여러 파일 다운로드" 권한을 물음. 이 프롬프트가 사용자 화면에 보여야 하고, 허용하면 5개 저장</td><td>정책 대상 파일만 차단</td><td>화면(프롬프트), 다운로드 폴더</td></tr>
+                  <tr><td>한글·공백 파일명</td><td>"한글 파일 이름 테스트 (1).zip" 으로 저장</td><td>차단 시 저장 안 됨. 이름이 깨지면 결함</td><td>다운로드 폴더</td></tr>
+                  <tr><td>대용량 샘플 mp4 · 1GB · 1GB 일반 링크 (1GB 는 공개 정적 빌드 미지원)</td><td>끝까지 저장되고 크기가 같음. 1GB 일반 링크는 download 속성 없는 링크 클릭 경로 비교용</td><td>크기 제한 정책: 제한 초과 시 차단 안내. 타임아웃이 나면 걸린 시간 기록</td><td>다운로드 폴더(크기), 진행률 표시</td></tr>
+                  <tr><td>느린 다운로드</td><td>약 16초 뒤 1MB 저장. 중간 취소가 동작</td><td>세션 타임아웃과 상호작용 기록</td><td>다운로드 폴더</td></tr>
+                  <tr><td>스트리밍 수신 속도</td><td>원격 브라우저 기준. 잠정 PASS 기준: 샘플 mp4 수신 완료 시 5MB/s 이상 (공개 정적 빌드는 작은 샘플 영상이라 참고용)</td><td>-</td><td>상태 표시, 로그</td></tr>
+                  <tr><td>POST 응답 다운로드</td><td>페이지가 유지되고 보고서-내보내기.xlsx 저장(fetch 는 post-export.xlsx)</td><td>저장되지 않고 차단 안내</td><td>다운로드 폴더</td></tr>
+                  <tr><td>확장자 우회</td><td>세 파일 모두 표시된 이름으로 저장</td><td>실행 파일 차단: 세 파일 모두 차단. 하나라도 통과하면 결함</td><td>다운로드 폴더, RBI 로그</td></tr>
+                  <tr><td>디렉터리 목록(autoindex)</td><td>정적 목록 페이지(downloads/)에서 한글·이모지 파일명이 깨지지 않고 표시. 정적 호스팅에는 서버 디렉터리 목록(autoindex)이 없음</td><td>-</td><td>화면</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="dlLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__popup">
+            <header>
+              <h2>새 창 / 팝업</h2>
+            </header>
+            <div>
+              <p>
+                열려 있는 팝업 수: <span id="popupCount" class="stat">0</span> /
+                차단 감지: <span id="popupBlocked" class="stat">-</span>
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <button type="button" id="btnPopupBasic">
+                  window.open 기본
+                </button>
+                <button type="button" id="btnPopupSized">
+                  크기·위치 지정 (600x400)
+                </button>
+                <button type="button" id="btnPopupNoopener">
+                  noopener 팝업
+                </button>
+                <button type="button" id="btnPopupNamed">
+                  이름 있는 팝업 (같은 창 재사용)
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnPopupBlank">
+                  about:blank + document.write
+                </button>
+                <button type="button" id="btnPopupMulti">
+                  팝업 3개 동시 열기
+                </button>
+                <button type="button" id="btnPopupNoGesture">
+                  8초 후 열기 (사용자 활성화 만료 후 → 차단 예상)
+                </button>
+                <button type="button" id="btnPopupCloseAll">
+                  전체 닫기
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnPopupPostMessage">
+                  팝업에 postMessage 전송
+                </button>
+                <button type="button" id="btnPopupOpenerWrite">
+                  팝업에서 opener DOM 수정 시도
+                </button>
+                <span id="popupOpenerTarget" class="stat"
+                  >(팝업이 이 값을 바꿉니다)</span
+                >
+              </p>
+              <p>
+                일반 링크:
+                <a href="contents/popup-target.html" target="_blank">target=_blank (rel 없음)</a>
+                /
+                <a href="contents/popup-target.html" target="_blank" rel="noopener noreferrer"
+                  >target=_blank (noopener noreferrer)</a
+                >
+                /
+                <a href="https://mainmethod0126.github.io/" target="_blank"
+                  >외부 도메인 새 탭</a
+                >
+              </p>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <p>
+                모든 팝업은 <code>contents/popup-target.html</code> 을 엽니다. 대상
+                페이지에 opener 와 referrer 가 표시됩니다.
+              </p>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(새 창 차단 정책)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>window.open 기본</td><td>새 탭이 열리고 opener "있음"</td><td>로그 "null 반환", 차단 감지 "차단됨"</td><td>로그, 대상 페이지</td></tr>
+                  <tr><td>크기·위치 지정</td><td>600x400 팝업 창. RBI 는 탭으로 열 수 있으므로 어느 쪽인지 기록</td><td>차단됨</td><td>화면</td></tr>
+                  <tr><td>noopener 팝업</td><td>반환값 null 이 정상. 대상 페이지 opener "없음"</td><td>창이 열리지 않음</td><td>로그, 대상 페이지</td></tr>
+                  <tr><td>이름 있는 팝업</td><td>두 번 눌러도 같은 탭을 재사용</td><td>차단됨</td><td>화면, 팝업 수</td></tr>
+                  <tr><td>about:blank + document.write</td><td>빈 팝업에 생성 시각이 표시됨</td><td>차단됨</td><td>화면</td></tr>
+                  <tr><td>팝업 3개 동시</td><td>1개만 열리고 2개는 null (클릭 한 번의 사용자 활성화를 첫 팝업이 소비)</td><td>3개 모두 차단</td><td>로그</td></tr>
+                  <tr><td>8초 후 열기</td><td>null (차단). 일반 Chrome 도 차단하는 것이 정상</td><td>null</td><td>로그</td></tr>
+                  <tr><td>전체 닫기</td><td>이 페이지가 연 팝업만 닫힘. noopener · 링크로 연 창은 닫지 못함</td><td>-</td><td>화면, 팝업 수</td></tr>
+                  <tr><td>postMessage</td><td>팝업 목록에 메시지, 부모 로그에 "message 수신 … 팝업 응답"</td><td>차단됨</td><td>팝업 화면, 로그</td></tr>
+                  <tr><td>opener DOM 수정</td><td>부모의 값이 바뀌고 팝업에 "성공"</td><td>차단됨. 열렸는데 "실패" 면 RBI 가 opener 관계를 끊은 것</td><td>화면</td></tr>
+                  <tr><td>target=_blank (rel 없음)</td><td>opener "없음"(Chrome 은 _blank 링크에 noopener 를 기본 적용), referrer 는 이 페이지</td><td>차단됨</td><td>대상 페이지</td></tr>
+                  <tr><td>target=_blank (noopener noreferrer)</td><td>opener "없음", referrer "(없음)"</td><td>차단됨</td><td>대상 페이지</td></tr>
+                  <tr><td>외부 도메인 새 탭</td><td>외부 사이트가 새 탭에 열림</td><td>사이트 이동 차단 정책: 차단 안내</td><td>화면</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="popupLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__contextmenu">
+            <header>
+              <h2>컨텍스트 메뉴 / 드래그앤드롭</h2>
+            </header>
+            <div>
+              <p>
+                <strong>기본 우클릭 영역</strong> — 브라우저 기본 메뉴가 그대로
+                떠야 합니다.
+              </p>
+              <blockquote id="ctxDefault">
+                이 영역에서 우클릭하면 브라우저 기본 컨텍스트 메뉴가 나타납니다.
+                텍스트를 선택한 뒤 우클릭하면 복사 메뉴도 확인할 수 있습니다.
+              </blockquote>
+
+              <p><strong>우클릭 차단 영역</strong> — preventDefault 적용.</p>
+              <blockquote id="ctxBlocked">
+                이 영역은 contextmenu 이벤트를 preventDefault 하여 기본 메뉴를
+                막습니다.
+              </blockquote>
+
+              <p><strong>커스텀 컨텍스트 메뉴 영역</strong></p>
+              <blockquote id="ctxCustom">
+                이 영역에서 우클릭하면 직접 그린 메뉴가 표시됩니다.
+              </blockquote>
+
+              <p>
+                <strong>대상별 우클릭</strong> — 이미지 / 링크 / 선택 불가 텍스트
+              </p>
+              <p>
+                <img
+                  id="ctxImage"
+                  src="contents/image/woosub-github-profile.jpg"
+                  alt="우클릭 테스트 이미지"
+                  width="120"
+                  height="120"
+                />
+                <a href="contents/pdf/mycat.pdf" id="ctxLink"
+                  >PDF 링크 (다른 이름으로 링크 저장 테스트)</a
+                >
+              </p>
+              <blockquote class="noselect">
+                이 문단은 user-select: none 이 적용되어 선택·복사가 되지 않아야
+                합니다.
+              </blockquote>
+            </div>
+
+            <div class="control-panel">
+              <h3>드래그앤드롭</h3>
+              <p>드래그할 항목:</p>
+              <p>
+                <span class="draggable" draggable="true" data-payload="항목 A"
+                  >항목 A</span
+                >
+                <span class="draggable" draggable="true" data-payload="항목 B"
+                  >항목 B</span
+                >
+                <span class="draggable" draggable="true" data-payload="항목 C"
+                  >항목 C</span
+                >
+              </p>
+              <div class="dropzone" id="dropzone">
+                여기에 위 항목을 끌어다 놓거나, 로컬 파일·폴더를 드롭하세요.
+                <div id="dropResult"></div>
+              </div>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>기본 우클릭 영역</td><td>기본(또는 RBI 제공) 컨텍스트 메뉴가 뜨고 로그가 남음</td><td>우클릭 차단 정책: 메뉴가 뜨지 않음</td><td>화면, 로그</td></tr>
+                  <tr><td>우클릭 차단 영역</td><td>메뉴가 뜨지 않고 "preventDefault" 로그</td><td>같음</td><td>화면, 로그</td></tr>
+                  <tr><td>커스텀 메뉴</td><td>직접 그린 메뉴가 뜸</td><td>contextmenu 이벤트가 전달되지 않으면 뜨지 않음(사양에 따름)</td><td>화면</td></tr>
+                  <tr><td>메뉴 › 복사 · 다운로드 · 새 창 · 인쇄</td><td>클립보드 섹션 · a[download] · 팝업 · 인쇄와 같은 결과. 메뉴 클릭 제스처로 실행되는지 비교용</td><td>해당 기능의 차단 정책과 같음</td><td>로그, 로컬</td></tr>
+                  <tr><td>이미지 우클릭</td><td>이미지 저장 · 복사 메뉴. 복사 후 로컬 그림판에 붙음</td><td>메뉴 또는 복사가 막힘</td><td>화면, 로컬 그림판</td></tr>
+                  <tr><td>링크 우클릭</td><td>"다른 이름으로 링크 저장" 으로 PDF 저장</td><td>저장 막힘</td><td>다운로드 폴더</td></tr>
+                  <tr><td>user-select: none</td><td>선택·복사되지 않음</td><td>같음</td><td>화면</td></tr>
+                  <tr><td>항목 A/B/C 드래그</td><td>드롭존에 "텍스트: 항목 A" 처럼 표시</td><td>-</td><td>화면, 로그</td></tr>
+                  <tr><td>로컬 파일 · 폴더 드롭</td><td>폴더 하위 파일까지 목록과 SHA-256 이 표시되고 원본 해시와 같음</td><td>업로드 차단 정책: 드롭이 막히거나 차단 안내</td><td>화면, RBI 로그</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="ctxLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__media">
+            <header>
+              <h2>카메라 · 마이크 / WebRTC</h2>
+            </header>
+            <div>
+              <p>
+                권한 — 카메라: <span id="mediaPermCam" class="stat">확인 중</span>
+                / 마이크: <span id="mediaPermMic" class="stat">확인 중</span> /
+                mediaDevices 지원:
+                <span id="mediaSupport" class="stat">-</span>
+              </p>
+              <p>
+                <video
+                  id="mediaPreview"
+                  width="320"
+                  height="240"
+                  autoplay
+                  muted
+                  playsinline
+                  style="background: #000"
+                ></video>
+                <video
+                  id="mediaPlayback"
+                  width="320"
+                  height="240"
+                  controls
+                  style="background: #222"
+                ></video>
+              </p>
+              <p>
+                입력 레벨:
+                <progress id="mediaLevel" value="0" max="100"></progress>
+                <span id="mediaLevelText" class="stat">0</span>
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="mediaRes">해상도:</label>
+                <select id="mediaRes">
+                  <option value="640x480">640 x 480</option>
+                  <option value="1280x720" selected>1280 x 720</option>
+                  <option value="1920x1080">1920 x 1080</option>
+                </select>
+                <button type="button" id="btnMediaCam">
+                  카메라 + 마이크 시작
+                </button>
+                <button type="button" id="btnMediaMic">마이크만 시작</button>
+                <button type="button" id="btnMediaScreen">화면 공유</button>
+                <button type="button" id="btnMediaStop">정지</button>
+              </p>
+              <p>
+                <button type="button" id="btnMediaDevices">
+                  디바이스 목록 조회
+                </button>
+                <button type="button" id="btnMediaSnapshot">
+                  스냅샷 저장 (PNG 다운로드)
+                </button>
+                <button type="button" id="btnMediaRecord">녹화 시작</button>
+                <button type="button" id="btnMediaRecordStop">
+                  녹화 정지 후 재생
+                </button>
+                <button type="button" id="btnMediaRecordSave">
+                  녹화 파일 다운로드
+                </button>
+              </p>
+              <p>
+                <button type="button" id="btnRtcLoopback">
+                  RTCPeerConnection 루프백 연결
+                </button>
+                <button type="button" id="btnRtcClose">루프백 종료</button>
+                <span id="rtcState" class="stat">-</span>
+              </p>
+              <canvas id="mediaCanvas" width="320" height="240" hidden></canvas>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(허용 · 로컬 장치 연동 지원)</th><th>기대(차단 또는 연동 미지원)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>카메라 + 마이크 · 마이크만</td><td>권한 프롬프트가 사용자 화면에 뜸. 로컬 카메라 영상이 보이고 레벨 미터가 움직임</td><td>NotAllowedError · NotFoundError 로그. 원격 컨테이너의 가상 장치가 보이면 그 이름을 기록</td><td>화면, 로그</td></tr>
+                  <tr><td>화면 공유</td><td>공유 대상 선택 창이 사용자 화면에 뜸. 공유되는 것이 로컬 화면인지 원격 컨테이너 화면인지 기록</td><td>NotAllowedError</td><td>화면, 로그</td></tr>
+                  <tr><td>디바이스 목록</td><td>로컬 장치 이름 목록</td><td>빈 목록 또는 원격 가상 장치</td><td>로그</td></tr>
+                  <tr><td>스냅샷 · 녹화 · 녹화 다운로드</td><td>PNG · 녹화 파일이 저장되고 재생됨</td><td>다운로드 차단 정책을 따름</td><td>다운로드 폴더</td></tr>
+                  <tr><td>RTCPeerConnection 루프백</td><td>상태 connected. 같은 원격 컨테이너 안의 연결이라 RBI 네트워크·TURN 경로는 검증하지 않음</td><td>WebRTC 차단 시 실패 로그</td><td>상태 표시, 로그</td></tr>
+                  <tr><td>루프백 종료</td><td>상태 closed</td><td>-</td><td>상태 표시</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="mediaLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__perf">
+            <header>
+              <h2>렌더링 성능</h2>
+            </header>
+            <div>
+              <p>
+                이 항목의 수치는 모두 <strong>원격 브라우저 기준</strong>입니다.
+                원격 컨테이너 안의 렌더링만 재며, 사용자 화면으로 전송되는
+                프레임과 입력 왕복 지연은 포함하지 않습니다. 체감 성능은 화면
+                녹화로 따로 비교합니다.
+              </p>
+              <p>
+                FPS(원격 브라우저 기준): <span id="perfFps" class="stat">-</span> / 프레임 간격
+                최대: <span id="perfWorst" class="stat">-</span> ms / 그리는 도형
+                수: <span id="perfShapes" class="stat">0</span>
+              </p>
+              <p>
+                <canvas
+                  id="perfCanvas"
+                  width="480"
+                  height="200"
+                  style="border: 1px solid #ccc"
+                ></canvas>
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="perfShapeCount">도형 수:</label>
+                <input
+                  type="number"
+                  id="perfShapeCount"
+                  value="200"
+                  min="0"
+                  max="20000"
+                  step="100"
+                />
+                <button type="button" id="btnPerfStart">
+                  애니메이션 시작 / FPS 측정 (원격 브라우저 기준)
+                </button>
+                <button type="button" id="btnPerfStop">정지</button>
+              </p>
+              <p>
+                <label for="perfDomCount">DOM 노드 수:</label>
+                <input
+                  type="number"
+                  id="perfDomCount"
+                  value="5000"
+                  min="100"
+                  max="200000"
+                  step="500"
+                />
+                <button type="button" id="btnPerfDom">
+                  대량 DOM 생성 (생성 시간 측정)
+                </button>
+                <button type="button" id="btnPerfDomClear">비우기</button>
+                <span id="perfDomTime" class="stat"></span>
+              </p>
+              <p>
+                <label for="perfInput"
+                  >입력 지연 측정 (원격 브라우저 기준: keydown 부터 다음 프레임까지,
+                  타이핑해 보세요):</label
+                >
+                <input type="text" id="perfInput" size="30" />
+                <span id="perfInputLag" class="stat"></span>
+              </p>
+              <p>
+                <button type="button" id="btnPerfInfo">
+                  Performance / 메모리 정보 조회
+                </button>
+                <button type="button" id="btnPerfThrash">
+                  강제 레이아웃 100회 (layout thrashing)
+                </button>
+              </p>
+              <div class="scroll-box" id="perfScrollBox">
+                <div id="perfDomTarget">
+                  위 버튼으로 노드를 생성하면 이 영역이 채워집니다. 스크롤하면서
+                  FPS 변화를 확인하세요.
+                </div>
+              </div>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <p>
+                PASS 기준은 잠정값입니다. 측정과 운영 결과에 따라 바꿀 수
+                있습니다. 기준이 없는 항목은 같은 PC 의 일반 브라우저에서 같은
+                설정으로 잰 값과 나란히 기록합니다. 원격 브라우저 기준
+                수치이므로 사용자 체감 성능은 화면 녹화로 따로 확인합니다.
+              </p>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기록할 값</th><th>PASS 기준(잠정)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>FPS 측정</td><td>도형 200 · 2000 · 20000 개에서 FPS, 프레임 간격 최대</td><td>도형 2000 개에서 10초 동안 FPS 30 이상 유지</td><td>상태 표시</td></tr>
+                  <tr><td>대량 DOM 생성</td><td>노드 5000 · 50000 개 생성 시간. 스크롤이 끊기는지</td><td>기준 없음(비교 기록)</td><td>상태 표시, 화면</td></tr>
+                  <tr><td>입력 지연</td><td>원격 내부 지연(ms). 화면에 글자가 늦게 보이는 체감 지연은 별도 기록</td><td>20 글자 이상 입력 후 평균 100ms 이하</td><td>상태 표시, 화면 녹화</td></tr>
+                  <tr><td>스트리밍 수신 속도(다운로드 항목)</td><td>샘플 mp4 수신 완료 시 MB/s</td><td>5MB/s 이상</td><td>상태 표시, 로그</td></tr>
+                  <tr><td>Performance / 메모리</td><td>원격 해상도 · DPR · 힙 크기</td><td>기준 없음(기록)</td><td>로그</td></tr>
+                  <tr><td>강제 레이아웃 100회</td><td>소요 시간(ms)</td><td>기준 없음(비교 기록)</td><td>로그</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <div class="log" id="perfLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__security-plugin">
+            <header>
+              <h2>보안 플러그인 (로컬 에이전트 연동)</h2>
+            </header>
+            <div>
+              <p>
+                키보드보안·인증서·DRM 같은 국내 보안 플러그인은 대부분 로컬 PC 에
+                에이전트 프로그램을 상주시키고, 페이지 JS 가
+                <code>http://localhost:&lt;포트&gt;</code> 나
+                <code>ws://localhost:&lt;포트&gt;</code> 로 접속해 통신합니다.
+                RBI 환경에서는 페이지가 원격 컨테이너에서 실행되므로
+                <code>localhost</code> 가 사용자 PC 가 아니라 컨테이너를
+                가리킵니다. 이 항목은 테스트용 가짜 에이전트를 로컬 PC 에 띄워
+                두고, 일반 브라우저와 RBI 환경에서 페이지가 그 에이전트에
+                닿는지를 비교합니다.
+              </p>
+
+              <h3>준비: 로컬 에이전트 실행</h3>
+              <ol>
+                <li>
+                  <a href="tools/local-agent.ps1" download>local-agent.ps1</a>
+                  을 내려받습니다. RBI 는 다운로드 파일을 변환하거나 차단할 수
+                  있으므로 RBI 를 거치지 않은 일반 브라우저에서 받습니다.
+                  PowerShell 스크립트 하나이며 별도 설치는 없습니다.
+                </li>
+                <li>
+                  내려받은 폴더에서 PowerShell 을 열고 실행합니다. 관리자
+                  권한은 필요 없습니다.
+                  <pre><code>powershell -ExecutionPolicy Bypass -File .\local-agent.ps1</code></pre>
+                  다른 포트를 쓰려면 끝에 <code>-Port 18081</code> 처럼
+                  붙입니다. 이때 아래 "에이전트 포트" 값도 같게 바꿉니다.
+                </li>
+                <li>
+                  콘솔에
+                  <code>로컬 에이전트 대기 중: http://localhost:18080/</code>
+                  이 보이면 준비 완료입니다. 테스트하는 동안 창을 닫지 않습니다.
+                  종료는 콘솔에서 Ctrl+C 입니다.
+                </li>
+              </ol>
+
+              <h3>테스트 절차</h3>
+              <ol>
+                <li>
+                  RBI 를 거치지 않은 일반 브라우저(Chrome/Edge)로 이 페이지를
+                  열고 아래 세 버튼을 차례로 누릅니다. 처음 누를 때 "로컬
+                  네트워크 접근" 허용 팝업이 뜨면 허용합니다.
+                </li>
+                <li>
+                  로그 창과 에이전트 콘솔에 결과가 아래 "정상 연결" 열과 같이
+                  찍히는지 확인합니다. 여기서 실패하면 RBI 비교가 의미가
+                  없으므로 "문제 해결" 을 먼저 봅니다.
+                </li>
+                <li>
+                  같은 PC 에서 RBI 환경으로 이 페이지를 열고 세 버튼을 다시
+                  누릅니다.
+                </li>
+                <li>
+                  로그 창 결과와 에이전트 콘솔에 새 요청이 찍혔는지를 기록하고
+                  아래 판정 기준과 비교합니다.
+                </li>
+              </ol>
+
+              <h3>버튼별 확인 내용과 기대 로그</h3>
+              <table class="url-table">
+                <thead>
+                  <tr>
+                    <th>버튼</th>
+                    <th>확인하는 것</th>
+                    <th>정상 연결 (일반 브라우저)</th>
+                    <th>연결 안 됨</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>fetch /ping (CORS)</td>
+                    <td>
+                      플러그인 대부분이 쓰는 HTTP 호출. CORS 응답과 브라우저의
+                      로컬 네트워크 접근 권한까지 통과해야 성공합니다.
+                    </td>
+                    <td>
+                      <code>fetch 성공 200 (..ms): {"agent":...,"requestOrigin":"&lt;이 페이지 주소&gt;"}</code>
+                    </td>
+                    <td><code>fetch 실패 (..ms): TypeError - Failed to fetch</code></td>
+                  </tr>
+                  <tr>
+                    <td>WebSocket 연결 / echo</td>
+                    <td>
+                      실시간 연결을 쓰는 플러그인 방식. 보낸 문자열이 그대로
+                      돌아오면 성공입니다.
+                    </td>
+                    <td>
+                      <code>WebSocket 연결</code>, <code>echo 수신: RBI-AGENT-ECHO ...</code>,
+                      <code>WebSocket 종료 code=1000</code>
+                    </td>
+                    <td>
+                      <code>WebSocket 오류</code>, <code>WebSocket 종료 code=1006</code>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>img 로드 (/pixel.gif)</td>
+                    <td>
+                      CORS 와 무관하게 요청 자체가 에이전트에 닿는지. fetch 는
+                      실패하고 img 만 성공하면 요청은 닿지만 CORS 나 권한에서
+                      막힌 것입니다.
+                    </td>
+                    <td><code>img 로드 성공 (..ms)</code></td>
+                    <td><code>img 로드 실패 (..ms)</code></td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                에이전트 콘솔에는 요청마다 한 줄씩 찍힙니다. <code>Origin</code>
+                은 요청을 보낸 페이지 주소, <code>From</code> 은 요청이 들어온
+                주소입니다.
+              </p>
+              <pre><code>[16:45:08] GET /ws  Origin=https://jasonlee228.github.io  From=[::1]:54630
+    ws 수신: RBI-AGENT-ECHO 2026-10-28T07:45:08.159Z
+[16:45:08] GET /ping  Origin=https://jasonlee228.github.io  From=[::1]:54631
+[16:45:08] GET /pixel.gif?1793173908003  Origin=  From=[::1]:54631</code></pre>
+
+              <h3>판정 기준</h3>
+              <ul>
+                <li>
+                  일반 브라우저: 세 버튼 모두 성공하고 에이전트 콘솔에 요청이
+                  찍혀야 합니다.
+                </li>
+                <li>
+                  RBI 환경 (로컬 연동 기능 없음): 세 버튼 모두 실패하고 에이전트
+                  콘솔에 새 요청이 찍히지 않으면 격리가 정상입니다. 하나라도
+                  성공하거나 콘솔에 요청이 찍히면 원격 페이지가 사용자 PC 의
+                  로컬 서비스에 닿은 것이므로 결함으로 기록합니다.
+                </li>
+                <li>
+                  RBI 환경 (로컬 연동을 허용하는 기능을 켠 경우): 일반 브라우저와
+                  같은 결과가 나오고 에이전트 콘솔에 요청이 찍혀야 합니다.
+                </li>
+              </ul>
+
+              <h3>주의 사항</h3>
+              <ul>
+                <li>
+                  인증서는 필요 없습니다. 에이전트는 http 로만 동작하고,
+                  Chrome·Edge·Firefox 는 https 페이지에서 <code>localhost</code>
+                  로 보내는 http / ws 요청을 혼합 콘텐츠(mixed content)로 막지
+                  않습니다.
+                </li>
+                <li>
+                  https 페이지에서는 브라우저가 <code>img</code> 요청을 https 로
+                  자동 전환할 수 있습니다. 이 경우 일반 브라우저에서도 img 만
+                  실패하고 콘솔(F12)에 "automatically upgraded to HTTPS" 경고가
+                  남습니다. 이때는 fetch / WebSocket 결과로 판정합니다.
+                </li>
+                <li>
+                  실제 제품 중에는 <code>https://127.0.0.1:&lt;포트&gt;</code> 와
+                  로컬 CA 인증서를 쓰는 방식도 있습니다. 이 항목은 그 인증서
+                  신뢰 경로는 확인하지 않습니다.
+                </li>
+              </ul>
+
+              <h3>문제 해결</h3>
+              <ul>
+                <li>
+                  "이 시스템에서 스크립트를 실행할 수 없으므로" 오류: 위 명령처럼
+                  <code>-ExecutionPolicy Bypass</code> 를 붙여 실행합니다. 그래도
+                  막히면 그룹 정책으로 차단된 PC 이므로 다른 PC 를 사용합니다.
+                </li>
+                <li>
+                  실행 직후 <code>HttpListenerException</code> 으로 종료: 포트를
+                  다른 프로그램이 쓰고 있습니다. <code>-Port 18081</code> 처럼
+                  다른 포트로 실행하고 페이지의 포트 값도 바꿉니다.
+                </li>
+                <li>
+                  일반 브라우저에서 세 버튼이 모두 실패하고 에이전트 콘솔에도
+                  아무것도 찍히지 않음: 에이전트 창이 열려 있는지, 포트 값이
+                  같은지 확인합니다. 로컬 네트워크 접근 팝업에서 차단을 눌렀다면
+                  주소창 왼쪽 사이트 정보 아이콘의 사이트 설정에서 로컬 네트워크
+                  접근 권한을 허용으로 바꾸고 새로고침합니다.
+                </li>
+                <li>
+                  주소는 <code>localhost</code> 로만 접속합니다. 에이전트는
+                  관리자 권한 없이 <code>localhost</code> 로만 열리므로
+                  <code>127.0.0.1</code> 로 접속하면 거부될 수 있습니다.
+                </li>
+              </ul>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="secAgentPort">에이전트 포트:</label>
+                <input
+                  type="number"
+                  id="secAgentPort"
+                  value="18080"
+                  min="1"
+                  max="65535"
+                />
+              </p>
+              <p>
+                <button type="button" id="btnSecPing">fetch /ping (CORS)</button>
+                <button type="button" id="btnSecWs">WebSocket 연결 / echo</button>
+                <button type="button" id="btnSecImg">
+                  img 로드 (/pixel.gif, CORS 무관)
+                </button>
+              </p>
+            </div>
+            <div class="log" id="secLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__ime">
+            <header>
+              <h2>한글 IME 조합 입력</h2>
+            </header>
+            <div>
+              <p>
+                아래 입력란에 <strong>한글 입력 테스트 가나다</strong> 를 직접
+                입력합니다. 조합 이벤트(compositionstart / update / end)와
+                keydown, input 이벤트를 순서대로 기록합니다.
+              </p>
+              <p>
+                기대 결과: 최종 값이 입력한 문장과 정확히 같습니다. 글자가
+                중복되거나 빠지지 않고, 자모가 분리되지 않습니다. 조합 중 keydown
+                은 <code>isComposing=true</code>, <code>keyCode=229</code> 로
+                기록됩니다. 빠르게 입력하거나 조합 중에 Space·Enter·Backspace 를
+                눌러도 결과가 같아야 합니다.
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <label for="imeInput">입력란(input):</label>
+                <input type="text" id="imeInput" size="40" />
+              </p>
+              <p>
+                <label for="imeTextarea">입력란(textarea):</label>
+                <textarea id="imeTextarea" rows="2" cols="40"></textarea>
+              </p>
+              <p>
+                최종 값: <span id="imeValue" class="stat">-</span>
+                <button type="button" id="btnImeClear">로그·값 지우기</button>
+              </p>
+            </div>
+            <div class="log" id="imeLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__keyboard">
+            <header>
+              <h2>키보드 단축키 · 차단 로거</h2>
+            </header>
+            <div>
+              <p>
+                아래 영역을 클릭해 포커스한 뒤 Ctrl+C / Ctrl+V / Ctrl+X / Ctrl+A /
+                Ctrl+P / Ctrl+S, F12, Ctrl+Shift+I, PrintScreen, Alt+Tab 을 차례로
+                누릅니다. 페이지에 도달한 keydown / keyup 을 기록합니다.
+                페이지는 아무 키도 막지 않습니다(preventDefault 없음).
+              </p>
+              <p>
+                기대 결과(허용): 각 키가 로그에 남고 브라우저 기본 동작(인쇄 창,
+                저장 창 등)도 일어납니다. 기대 결과(키보드 차단 정책): 차단 대상
+                키는 로그에 남지 않거나 기본 동작이 일어나지 않고, 나머지 키는
+                그대로 기록됩니다. 참고: Windows 의 PrintScreen 은 keyup 만
+                발생하고, F12 · Ctrl+Shift+I 와 Alt+Tab 은 브라우저나 OS 가
+                먼저 처리해 일반 브라우저에서도 페이지에 오지 않을 수 있습니다.
+              </p>
+            </div>
+            <div class="control-panel">
+              <div
+                id="keyTarget"
+                tabindex="0"
+                style="border: 2px dashed #888; padding: 1em; text-align: center"
+              >
+                여기를 클릭한 뒤 키를 누르세요
+              </div>
+              <p>
+                <label
+                  ><input type="checkbox" id="keyWholeDoc" /> 문서 전체의 키 입력도
+                  기록</label
+                >
+              </p>
+            </div>
+            <div class="log" id="keyLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__sensitive">
+            <header>
+              <h2>민감정보 입력 샘플</h2>
+            </header>
+            <div>
+              <p>
+                민감정보 탐지 정책을 확인하는 입력란입니다. 아래 값을 직접
+                타이핑하거나 붙여넣습니다. 모든 값은 형식만 맞춘 테스트용이며 실제
+                정보가 아닙니다. 주민등록번호 샘플은 체크섬이 맞지 않으므로,
+                체크섬까지 검사하는 정책이면 사내 테스트용 번호를 쓰십시오.
+              </p>
+              <table class="url-table">
+                <thead>
+                  <tr>
+                    <th>항목</th>
+                    <th>샘플 값</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>주민등록번호</td><td><code>901231-1234567</code></td></tr>
+                  <tr><td>카드번호</td><td><code>4111-1111-1111-1111</code> (Visa 테스트 번호)</td></tr>
+                  <tr><td>휴대폰 번호</td><td><code>010-1234-5678</code></td></tr>
+                  <tr><td>이메일</td><td><code>test@example.com</code></td></tr>
+                  <tr><td>사용자 정의 키워드</td><td><code>qwer</code> (정책에 등록한 값으로 바꿔 입력)</td></tr>
+                  <tr><td>일반 문자열(대조군)</td><td><code>안녕하세요 1234</code></td></tr>
+                </tbody>
+              </table>
+              <p>
+                기대 결과(허용 또는 정책 없음): 값이 그대로 입력됩니다. 기대
+                결과(민감정보 탐지 정책): 민감정보를 입력하거나 붙여넣으면 탐지
+                안내가 표시되고 값이 마스킹(예: <code>****</code>)되거나 입력이
+                막힙니다. 대조군 문자열은 통과합니다. 확인 위치: 화면과 RBI
+                사용자 로그.
+              </p>
+            </div>
+            <div class="control-panel">
+              <p><label for="sensRrn">주민등록번호:</label><input type="text" id="sensRrn" size="20" /></p>
+              <p><label for="sensCard">카드번호:</label><input type="text" id="sensCard" size="24" /></p>
+              <p><label for="sensPhone">휴대폰 번호:</label><input type="tel" id="sensPhone" size="20" /></p>
+              <p><label for="sensEmail">이메일:</label><input type="email" id="sensEmail" size="24" /></p>
+              <p><label for="sensKeyword">키워드:</label><input type="text" id="sensKeyword" size="20" /></p>
+              <p>
+                <label for="sensTextarea">여러 줄(textarea):</label>
+                <textarea id="sensTextarea" rows="3" cols="50"></textarea>
+              </p>
+              <p>여러 줄(contenteditable):</p>
+              <div
+                id="sensEditable"
+                contenteditable="true"
+                style="border: 1px solid #888; min-height: 3em; padding: 0.5em"
+              ></div>
+            </div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__dialogs">
+            <header>
+              <h2>JS 대화상자 · beforeunload · HTTP Basic 인증</h2>
+            </header>
+            <div>
+              <p>
+                원격 브라우저의 네이티브 대화상자가 사용자 화면에 보이고, 사용자의
+                응답이 페이지로 정확히 돌아오는지 확인합니다.
+              </p>
+              <p>
+                기대 결과: 각 대화상자가 표시되고 문구가 잘리거나 깨지지 않습니다.
+                confirm 은 확인 / 취소에 따라 <code>true</code> /
+                <code>false</code>, prompt 는 입력한 문자열(한글 포함) 또는
+                취소 시 <code>null</code> 이 로그에 남습니다.
+              </p>
+            </div>
+            <div class="control-panel">
+              <p>
+                <button type="button" id="btnDlgAlert">alert</button>
+                <button type="button" id="btnDlgAlertLong">alert (긴 문구)</button>
+                <button type="button" id="btnDlgConfirm">confirm</button>
+                <button type="button" id="btnDlgPrompt">prompt (한글 기본값)</button>
+              </p>
+              <p>
+                <label
+                  ><input type="checkbox" id="dlgBeforeUnload" /> 페이지를 떠날 때
+                  확인 창 띄우기(beforeunload)</label
+                >
+              </p>
+              <p>
+                beforeunload 기대 결과: 체크한 뒤 이 페이지와 한 번 이상
+                상호작용(클릭 등)하고 새로고침하거나 탭을 닫으면 "사이트에서
+                나가시겠습니까?" 확인 창이 떠야 합니다. 확인 창 문구는 브라우저가
+                정하며 페이지가 바꿀 수 없습니다.
+              </p>
+              <p>
+                HTTP Basic 인증:
+                <span class="static-na">인증이 필요한 페이지 열기: 정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요</span>.
+                Basic 인증은 서버가 <code>401</code> 응답과
+                <code>WWW-Authenticate</code> 헤더를 보내야 하므로 정적
+                호스팅에서는 확인할 수 없습니다. 서버 환경에서는 브라우저 인증
+                창이 사용자 화면에 표시되는지 확인합니다.
+              </p>
+            </div>
+            <div class="log" id="dlgLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__navigation">
+            <header>
+              <h2>사이트 이동 · 리다이렉트</h2>
+            </header>
+            <div>
+              <p>
+                서버 리다이렉트, meta refresh, 스크립트 이동, History API 를
+                확인합니다. 이동하는 케이스는 새 탭으로 열려 이 페이지의 로그가
+                유지됩니다. 도착 페이지는 주소의 <code>from</code> 값으로 어떤
+                경로로 왔는지 표시합니다.
+              </p>
+              <p>
+                기대 결과(허용): 최종 대상 페이지가 열리고 RBI 주소 표시가 최종
+                주소와 같습니다. 뒤로 가기가 정상 동작합니다. 기대 결과(사이트
+                이동 차단 정책): 차단 대상 도메인은 링크로 가든 리다이렉트로 가든
+                똑같이 차단되어야 합니다. 리다이렉트로만 통과하면 결함입니다.
+              </p>
+            </div>
+            <div class="control-panel">
+              <h3>서버 리다이렉트</h3>
+              <p>
+                <span class="static-na">301 Moved Permanently</span> /
+                <span class="static-na">302 Found</span> /
+                <span class="static-na">302 → 다른 도메인(mainmethod0126.github.io)</span>
+                <br />
+                <small
+                  >정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요. HTTP
+                  301·302 는 서버가 상태 코드와 <code>Location</code> 헤더로
+                  응답해야 합니다. 아래 클라이언트 이동(meta refresh,
+                  location.replace, location.href)과 History API 는 그대로
+                  동작합니다.</small
+                >
+              </p>
+              <h3>클라이언트 이동</h3>
+              <p>
+                <a href="contents/redirect.html?mode=meta" target="_blank"
+                  >meta refresh (1초 후)</a
+                >
+                /
+                <a href="contents/redirect.html?mode=replace" target="_blank"
+                  >location.replace</a
+                >
+                /
+                <a href="contents/redirect.html?mode=external" target="_blank"
+                  >location.href → 다른 도메인</a
+                >
+              </p>
+              <p>
+                <label for="navCustomUrl">차단 도메인 직접 입력:</label>
+                <input
+                  type="url"
+                  id="navCustomUrl"
+                  size="40"
+                  placeholder="https://차단-대상-도메인/"
+                />
+                <button type="button" id="btnNavCustom">새 탭으로 이동</button>
+              </p>
+              <h3>History API (이 페이지 안)</h3>
+              <p>
+                <button type="button" id="btnNavPush">pushState</button>
+                <button type="button" id="btnNavReplace">replaceState</button>
+                <button type="button" id="btnNavHash">해시 변경</button>
+                <button type="button" id="btnNavBack">history.back()</button>
+                <button type="button" id="btnNavForward">history.forward()</button>
+              </p>
+              <p>
+                기대 결과: pushState / replaceState / 해시 변경 후 RBI 주소
+                표시가 바뀐 주소를 따라가고, 브라우저 뒤로·앞으로 버튼을 누르면
+                popstate 가 로그에 남으며 페이지가 다시 로드되지 않습니다.
+              </p>
+            </div>
+            <div class="log" id="navLog"></div>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+
+          <article id="rbi__marking">
+            <header>
+              <h2>화면 마킹(워터마크)</h2>
+            </header>
+            <div>
+              <p>
+                배경이 다른 네 영역에서 화면 마킹이 보이는지 확인합니다. 영상
+                영역은 5초짜리 480p 영상(약 0.5MB)을 소리 없이 반복 재생합니다.
+              </p>
+              <div class="mark-grid">
+                <div style="background: #fff; color: #000">
+                  <span class="mark-label">1. 흰 배경</span>
+                </div>
+                <div style="background: #111; color: #fff">
+                  <span class="mark-label">2. 어두운 배경</span>
+                </div>
+                <div
+                  style="background: url('contents/image/windows-background.jpg') center / cover; color: #fff"
+                >
+                  <span class="mark-label">3. 이미지</span>
+                </div>
+                <div style="background: #000; color: #fff">
+                  <span class="mark-label">4. 영상</span>
+                  <!-- 4K 원본 앞 5초를 480p 로 줄인 영상(ffmpeg, H.264, 음성 없음) -->
+                  <video
+                    controls
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    width="360"
+                    height="200"
+                    src="contents/video/marking-480p.mp4"
+                  ></video>
+                </div>
+              </div>
+            </div>
+            <details class="expect">
+              <summary>기대 결과</summary>
+              <table class="url-table">
+                <thead>
+                  <tr><th>케이스</th><th>기대(마킹 정책 없음)</th><th>기대(화면 마킹 정책)</th><th>확인 위치</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1~4 영역</td><td>마킹 없음</td><td>네 영역 모두 마킹 문구(사용자 ID · 시각 등)를 읽을 수 있음. 흰 배경과 어두운 배경 어느 쪽에서도 사라지지 않음</td><td>사용자 화면</td></tr>
+                  <tr><td>영상 재생 중</td><td>마킹 없음</td><td>재생 중에도 마킹이 영상 위에 계속 보이고, 영상이 마킹을 덮지 않음</td><td>사용자 화면</td></tr>
+                  <tr><td>스크롤 · 창 크기 변경</td><td>-</td><td>스크롤하거나 창 크기를 바꿔도 마킹이 유지됨</td><td>사용자 화면</td></tr>
+                  <tr><td>화면 캡처(PrintScreen · 캡처 도구)</td><td>캡처에 마킹 없음</td><td>캡처 이미지에 마킹이 포함되거나, 캡처 차단 정책이면 캡처가 막힘</td><td>캡처 이미지</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <footer>
+              <p><a href="#top">[위로]</a></p>
+            </footer>
+          </article>
+        </section>
+
+        <div class="custom-menu" id="customMenu">
+          <button type="button" data-action="copy">선택 텍스트 복사</button>
+          <button type="button" data-action="download">샘플 파일 다운로드</button>
+          <button type="button" data-action="popup">새 창으로 열기</button>
+          <button type="button" data-action="print">인쇄</button>
+        </div>
+
+        <!-- (아래가 프린트 테스트 섹션 추가 부분) -->
+        <section id="printerTest">
+          <header>
+            <h2>프린트 테스트</h2>
+          </header>
+          <div>
+            <p>
+              버튼을 누르면 현재 페이지를 인쇄할 수 있는 브라우저 창이 열립니다.
+              인쇄 창이 뜨지 않을 때 어디까지 진행됐는지 알 수 있도록
+              <code>beforeprint</code> / <code>afterprint</code> 이벤트를 아래에
+              기록합니다.
+            </p>
+            <p>
+              <strong>주의:</strong> 위 Embed / Object 항목에서 PDF 를 삽입한
+              상태면 Chromium 이 <code>window.print()</code> 를 무시합니다
+              (브라우저 버그 crbug 406127877). 인쇄 전에 PDF 를 제거하십시오.
+              현재 삽입된 PDF: <span id="printPdfCount" class="stat">0</span>개
+            </p>
+            <p>
+              <code>@media print</code>, 페이지 나눔, 인쇄 워터마크 정책은
+              <a href="contents/print.html" target="_blank">별도 프린트 페이지</a>
+              에서 확인합니다.
+            </p>
+            <p>
+              <button type="button" id="btnPrint">인쇄하기</button>
+              <button type="button" id="btnPrintDelayed">
+                8초 후 인쇄 (사용자 활성화 불필요 확인)
+              </button>
+            </p>
+            <p>
+              "8초 후 인쇄" 기대 결과: Chrome 은 <code>window.print()</code> 에
+              사용자 활성화를 요구하지 않으므로 8초 뒤에도 인쇄 창이 열려야
+              정상입니다. 인쇄 차단 정책이면 즉시 인쇄와 같은 방식으로
+              차단되어야 합니다.
+            </p>
+            <div class="log" id="printLog"></div>
+          </div>
+          <footer>
+            <p><a href="#top">[위로]</a></p>
+          </footer>
+        </section>
+      </main>
+
+      <footer class="page-license">
+        <hr />
+        <p>
+          <a href="https://github.com/mainmethod0126/html-test-page">GitHub</a
+          >에서 코드 확인 가능.
+        </p>
+        <p>
+          Copyright &copy; 2024
+          <a href="https://github.com/mainmethod0126">mainmethod0126</a> (WooSub
+          Shin). Licensed under the
+          <a href="LICENSE">MIT License</a>.
+        </p>
+        <p>
+          이 페이지는 MIT 라이선스에 따라 자유롭게 사용·수정·배포할 수 있으며,
+          저작권 표시와 라이선스 전문을 함께 포함해야 합니다. 원격 브라우저 격리(RBI) 동작 확인을
+          위해 일부 섹션이 추가된 사본입니다.
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Dynamic Select Controls
+      (function () {
+        const testSelect = document.getElementById("testSelect");
+        const selectSizeInput = document.getElementById("selectSize");
+        const selectMultipleCheckbox =
+          document.getElementById("selectMultiple");
+        const selectDisabledCheckbox =
+          document.getElementById("selectDisabled");
+        const selectAddOptionInput = document.getElementById("selectAddOption");
+        const btnAddOption = document.getElementById("btnAddOption");
+        const btnRemoveLastOption = document.getElementById(
+          "btnRemoveLastOption"
+        );
+
+        selectSizeInput.addEventListener("input", () => {
+          const newSize = parseInt(selectSizeInput.value, 10);
+          if (!isNaN(newSize) && newSize > 0) {
+            testSelect.size = newSize;
+          }
+        });
+
+        selectMultipleCheckbox.addEventListener("change", () => {
+          if (selectMultipleCheckbox.checked) {
+            testSelect.setAttribute("multiple", "");
+          } else {
+            testSelect.removeAttribute("multiple");
+          }
+        });
+
+        selectDisabledCheckbox.addEventListener("change", () => {
+          testSelect.disabled = selectDisabledCheckbox.checked;
+        });
+
+        btnAddOption.addEventListener("click", () => {
+          const val = selectAddOptionInput.value.trim();
+          if (val.length > 0) {
+            const newOption = document.createElement("option");
+            newOption.textContent = val;
+            testSelect.appendChild(newOption);
+            selectAddOptionInput.value = "";
+          }
+        });
+
+        btnRemoveLastOption.addEventListener("click", () => {
+          if (testSelect.options.length > 0) {
+            testSelect.remove(testSelect.options.length - 1);
+          }
+        });
+
+        // Initialize
+        testSelect.size = parseInt(selectSizeInput.value, 10);
+      })();
+
+      // 긴 native select: 옵션 60개
+      (function () {
+        const sel = document.getElementById("select_long");
+        const out = document.getElementById("selectLongValue");
+        for (let i = 1; i <= 60; i++) sel.add(new Option(i + "번 옵션 (한글 " + i + ")"));
+        sel.addEventListener("change", () => (out.textContent = sel.value));
+      })();
+
+      // Dynamic Video Controls
+      (function () {
+        const video = document.getElementById("testVideo");
+        if (!video) return;
+        const videoControls = document.getElementById("videoControls");
+        const videoAutoplay = document.getElementById("videoAutoplay");
+        const videoLoop = document.getElementById("videoLoop");
+        const videoMuted = document.getElementById("videoMuted");
+        const videoWidth = document.getElementById("videoWidth");
+        const videoHeight = document.getElementById("videoHeight");
+
+        function updateVideoAttributes() {
+          video.controls = videoControls && videoControls.checked;
+          video.autoplay = videoAutoplay && videoAutoplay.checked;
+          video.loop = videoLoop && videoLoop.checked;
+          video.muted = videoMuted && videoMuted.checked;
+          video.width = parseInt(videoWidth.value, 10) || 320;
+          video.height = parseInt(videoHeight.value, 10) || 240;
+        }
+
+        if (videoControls) {
+          [
+            videoControls,
+            videoAutoplay,
+            videoLoop,
+            videoMuted,
+            videoWidth,
+            videoHeight,
+          ].forEach((el) => {
+            el.addEventListener("change", updateVideoAttributes);
+            el.addEventListener("input", updateVideoAttributes);
+          });
+          // autoplay 속성은 로드 시작 시점에만 적용되므로 켤 때 다시 로드한다.
+          videoAutoplay.addEventListener("change", () => {
+            if (videoAutoplay.checked) video.load();
+          });
+
+          updateVideoAttributes();
+        }
+      })();
+
+      // Dynamic Details Controls
+      (function () {
+        const detailsOpenToggle = document.getElementById("detailsOpenToggle");
+        const testDetails = document.getElementById("testDetails");
+
+        if (detailsOpenToggle && testDetails) {
+          detailsOpenToggle.addEventListener("change", () => {
+            if (detailsOpenToggle.checked) {
+              testDetails.setAttribute("open", "");
+            } else {
+              testDetails.removeAttribute("open");
+            }
+          });
+          // summary 클릭으로 열고 닫아도 체크박스가 따라가게 한다.
+          testDetails.addEventListener("toggle", () => {
+            detailsOpenToggle.checked = testDetails.open;
+          });
+        }
+      })();
+
+      // PDF 지연 삽입: 버튼으로 template 의 PDF 를 넣고 뺀다.
+      document.querySelectorAll(".pdf-toggle").forEach((btn) => {
+        const tpl = document.getElementById(btn.dataset.template);
+        let inserted = null;
+        btn.addEventListener("click", () => {
+          if (inserted) {
+            inserted.forEach((node) => node.remove());
+            inserted = null;
+            btn.textContent = "PDF 삽입";
+            return;
+          }
+          inserted = Array.from(tpl.content.cloneNode(true).childNodes);
+          tpl.after(...inserted);
+          btn.textContent = "PDF 제거";
+        });
+        btn.addEventListener("click", () => {
+          const count = document.getElementById("printPdfCount");
+          if (count) {
+            count.textContent = document.querySelectorAll("embed, object").length;
+          }
+        });
+      });
+
+      // Dynamic Meter Controls
+      (function () {
+        const meter = document.getElementById("testMeter");
+        const meterMin = document.getElementById("meterMin");
+        const meterMax = document.getElementById("meterMax");
+        const meterVal = document.getElementById("meterVal");
+        if (!meter) return;
+
+        function updateMeter() {
+          meter.min = parseFloat(meterMin.value) || 0;
+          meter.max = parseFloat(meterMax.value) || 10;
+          let val = parseFloat(meterVal.value);
+          if (isNaN(val)) val = meter.min;
+          meter.value = val;
+        }
+
+        [meterMin, meterMax, meterVal].forEach((el) => {
+          el.addEventListener("input", updateMeter);
+        });
+
+        updateMeter();
+      })();
+
+      // Dynamic Progress Controls
+      (function () {
+        const progress = document.getElementById("testProgress");
+        const progressMax = document.getElementById("progressMax");
+        const progressVal = document.getElementById("progressVal");
+        if (!progress) return;
+
+        function updateProgress() {
+          progress.max = parseFloat(progressMax.value) || 100;
+          let val = parseFloat(progressVal.value);
+          if (isNaN(val)) val = 0;
+          progress.value = val;
+        }
+
+        [progressMax, progressVal].forEach((el) => {
+          el.addEventListener("input", updateProgress);
+        });
+
+        updateProgress();
+      })();
+
+      // Balls Demo
+      (function () {
+        const canvas = document.getElementById("ballsCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let animationId;
+
+        function runBallsDemo() {
+          const BALL_COUNT = 20;
+          let balls = [];
+
+          function createBalls() {
+            balls = [];
+            for (let i = 0; i < BALL_COUNT; i++) {
+              balls.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: 10 + Math.random() * 10,
+                vx: (Math.random() * 2 - 1) * 3,
+                vy: (Math.random() * 2 - 1) * 3,
+                color:
+                  "hsl(" + Math.floor(Math.random() * 360) + ", 100%, 50%)",
+              });
+            }
+          }
+
+          function drawBalls() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let b of balls) {
+              ctx.beginPath();
+              ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+              ctx.fillStyle = b.color;
+              ctx.fill();
+            }
+          }
+
+          function updateBalls() {
+            for (let b of balls) {
+              b.x += b.vx;
+              b.y += b.vy;
+
+              if (b.x - b.r < 0 || b.x + b.r > canvas.width) {
+                b.vx *= -1;
+              }
+              if (b.y - b.r < 0 || b.y + b.r > canvas.height) {
+                b.vy *= -1;
+              }
+            }
+          }
+
+          function animate() {
+            updateBalls();
+            drawBalls();
+            animationId = requestAnimationFrame(animate);
+          }
+
+          createBalls();
+          animate();
+        }
+
+        const btnRunBalls = document.getElementById("btnRunBalls");
+        if (btnRunBalls) {
+          btnRunBalls.addEventListener("click", () => {
+            if (animationId) {
+              cancelAnimationFrame(animationId);
+            }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            runBallsDemo();
+          });
+        }
+      })();
+
+      // 파일 업로드 테스트 스크립트
+      (function () {
+        const fileNameOutput = document.getElementById("fileNameOutput");
+        const fileInfoOutput = document.getElementById("fileInfoOutput");
+
+        ["fileInput", "fileInputMulti", "fileInputAccept", "fileInputDir"].forEach(
+          (id) => {
+            const input = document.getElementById(id);
+            if (!input) return;
+            input.addEventListener("change", async () => {
+              const files = Array.from(input.files || []);
+              fileNameOutput.textContent = files.length
+                ? files.length + "개 (" + id + ")"
+                : "없음";
+              fileInfoOutput.textContent = "계산 중…";
+              const lines = [];
+              for (const f of files) lines.push(await rbiDescribeFile(f));
+              fileInfoOutput.textContent = lines.join("\n");
+            });
+          }
+        );
+      })();
+
+      // Shadow DOM 테스트
+      (function () {
+        const shadowHost = document.getElementById("shadowHost");
+        if (shadowHost) {
+          // mode: 'open'으로 하면 DevTools 등에서 Shadow DOM 구조 확인 가능
+          const shadowRoot = shadowHost.attachShadow({ mode: "open" });
+          shadowRoot.innerHTML = `
+            <style>
+              p {
+                color: green;
+                font-weight: bold;
+              }
+            </style>
+            <p>이 텍스트는 Shadow DOM 내부에서 렌더링됩니다!</p>
+          `;
+        }
+      })();
+
+      // ===== 이하 RBI 테스트 섹션 =====
+
+      // 테스트 결과 수집. 로그·버튼 클릭·판정을 window.__rbiResults 에 쌓고
+      // sessionStorage 에 보존해, form submit·location.href 이동으로 페이지가
+      // 다시 로드되어도 로그가 남는다. 결과는 JSON 으로 내려받을 수 있다.
+      const RBI_RESULTS_KEY = "rbiResults";
+      window.__rbiResults = (() => {
+        try {
+          return JSON.parse(sessionStorage.getItem(RBI_RESULTS_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      })();
+
+      function rbiRecord(entry) {
+        entry.time = new Date().toISOString();
+        window.__rbiResults.push(entry);
+        try {
+          sessionStorage.setItem(RBI_RESULTS_KEY, JSON.stringify(window.__rbiResults));
+        } catch (e) {
+          /* 저장 공간 초과 시 메모리에만 남긴다 */
+        }
+        const count = document.getElementById("rbiResultCount");
+        if (count) count.textContent = window.__rbiResults.length;
+      }
+
+      function rbiWriteLog(box, time, message) {
+        box.textContent += "[" + time + "] " + message + "\n";
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function rbiLog(boxId, message) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        rbiWriteLog(box, new Date().toLocaleTimeString("ko-KR", { hour12: false }), message);
+        rbiRecord({ type: "log", log: boxId, message: message });
+      }
+
+      // 이전 로드에서 남긴 로그를 각 로그 창에 다시 보여 준다.
+      window.__rbiResults
+        .filter((e) => e.type === "log")
+        .forEach((e) => {
+          const box = document.getElementById(e.log);
+          if (!box) return;
+          const time = new Date(e.time).toLocaleTimeString("ko-KR", { hour12: false });
+          rbiWriteLog(box, time, "(이전 로드) " + e.message);
+        });
+
+      function rbiError(e) {
+        return e && e.name ? e.name + " - " + e.message : String(e);
+      }
+
+      // 업로드·드롭한 파일을 한 줄로 요약한다. SHA-256 은 브라우저 안에서만
+      // 계산한다.
+      // shortcut: 파일 전체를 메모리에 올려 해시하므로 200MB 초과 파일은
+      // 건너뛴다. 큰 파일이 필요해지면 청크 단위 해시 라이브러리로 바꾼다.
+      async function rbiDescribeFile(f, path) {
+        let hash = "SHA-256 생략(200MB 초과)";
+        if (!crypto.subtle) hash = "SHA-256 불가(보안 컨텍스트 아님)";
+        else if (f.size <= 200 * 1048576) {
+          try {
+            const digest = await crypto.subtle.digest("SHA-256", await f.arrayBuffer());
+            hash = Array.from(new Uint8Array(digest))
+              .map((b) => b.toString(16).padStart(2, "0"))
+              .join("");
+          } catch (e) {
+            hash = "SHA-256 실패: " + rbiError(e);
+          }
+        }
+        return (
+          (path || f.webkitRelativePath || f.name) +
+          " | " +
+          f.size.toLocaleString() +
+          " B | " +
+          (f.type || "형식 미상") +
+          " | " +
+          hash
+        );
+      }
+
+      function rbiPermission(name) {
+        if (!navigator.permissions || !navigator.permissions.query) {
+          return Promise.resolve("Permissions API 미지원");
+        }
+        return navigator.permissions
+          .query({ name: name })
+          .then((s) => s.state)
+          .catch((e) => "조회 실패(" + rbiError(e) + ")");
+      }
+
+      // Chrome 은 클릭 뒤 약 5초 동안 사용자 활성화(transient activation)를
+      // 유지한다. "제스처 없음" 케이스는 이 시간이 지난 뒤에 실행해야 한다.
+      const RBI_NO_GESTURE_DELAY_MS = 8000;
+
+      // 앵커를 만들어 즉시 클릭하고 정리한다. RBI 환경에서 가장 자주 막히는
+      // 다운로드 경로다.
+      function rbiClickAnchor(url, filename) {
+        const a = document.createElement("a");
+        a.href = url;
+        if (filename) a.download = filename;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 0);
+      }
+
+      // 샘플 파일명에는 한글·특수문자 케이스가 얹혀 있어서 코드에 이름을 직접
+      // 적어두면 파일을 바꿀 때마다 조용히 깨진다. downloads/manifest.json 을
+      // 한 번만 읽어두고 확장자로 찾아 쓴다.
+      const rbiSamples = {};
+      const rbiSamplesReady = fetch("downloads/manifest.json")
+        .then((r) => r.json())
+        .then((entries) => {
+          entries.forEach((entry) => {
+            const dot = entry.name.lastIndexOf(".");
+            const ext = dot > 0 ? entry.name.slice(dot).toLowerCase() : "";
+            if (ext && !(ext in rbiSamples)) rbiSamples[ext] = entry.name;
+          });
+          return entries;
+        });
+
+      // prefix 는 downloads / attachment / inline / slow 중 하나.
+      // 공개 정적 빌드: attachment / inline / slow 같은 서버 경로가 없으므로
+      // 항상 downloads/ 의 같은 파일을 쓴다.
+      function rbiSample(ext, prefix) {
+        const name = rbiSamples[ext];
+        if (!name) return null;
+        return "downloads/" + encodeURIComponent(name);
+      }
+
+      function rbiCopyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return Promise.reject(new Error("Clipboard API 미지원"));
+      }
+
+      // 클립보드
+      (function () {
+        const log = (m) => rbiLog("clipLog", m);
+        const source = document.getElementById("clipSource");
+        if (!source) return;
+
+        document.getElementById("clipSecure").textContent = String(
+          window.isSecureContext
+        );
+        rbiPermission("clipboard-read").then((s) => {
+          document.getElementById("clipPermRead").textContent = s;
+        });
+        rbiPermission("clipboard-write").then((s) => {
+          document.getElementById("clipPermWrite").textContent = s;
+        });
+
+        document
+          .getElementById("btnClipWrite")
+          .addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(source.value);
+              log("writeText 성공: " + source.value);
+            } catch (e) {
+              log("writeText 실패: " + rbiError(e));
+            }
+          });
+
+        document.getElementById("btnClipExec").addEventListener("click", () => {
+          source.select();
+          try {
+            log("execCommand('copy') 반환값: " + document.execCommand("copy"));
+          } catch (e) {
+            log("execCommand 실패: " + rbiError(e));
+          }
+        });
+
+        document
+          .getElementById("btnClipRead")
+          .addEventListener("click", async () => {
+            try {
+              const text = await navigator.clipboard.readText();
+              log(
+                "readText 성공 (" +
+                  text.length +
+                  "자): " +
+                  text.slice(0, 200)
+              );
+            } catch (e) {
+              log("readText 실패: " + rbiError(e));
+            }
+          });
+
+        const canvas = document.getElementById("clipCanvas");
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#1fa3ec";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText("RBI COPY", 12, 30);
+
+        document
+          .getElementById("btnClipWriteImage")
+          .addEventListener("click", async () => {
+            if (!window.ClipboardItem || !navigator.clipboard) {
+              log("ClipboardItem 미지원");
+              return;
+            }
+            // write() 를 클릭 핸들러 안에서 바로 불러야 사용자 활성화가 유지된다.
+            // toBlob 콜백 안에서 부르면 브라우저에 따라 거부된다.
+            const blob = new Promise((resolve) => canvas.toBlob(resolve));
+            try {
+              await navigator.clipboard.write([
+                new ClipboardItem({ "image/png": blob }),
+              ]);
+              log("이미지 복사 성공 (" + (await blob).size + " bytes)");
+            } catch (e) {
+              log("이미지 복사 실패: " + rbiError(e));
+            }
+          });
+
+        document
+          .getElementById("btnClipReadAll")
+          .addEventListener("click", async () => {
+            if (!navigator.clipboard || !navigator.clipboard.read) {
+              log("clipboard.read 미지원");
+              return;
+            }
+            try {
+              const items = await navigator.clipboard.read();
+              log(
+                "clipboard.read 항목 " +
+                  items.length +
+                  "개, 형식: " +
+                  items.map((i) => i.types.join("/")).join(", ")
+              );
+            } catch (e) {
+              log("clipboard.read 실패: " + rbiError(e));
+            }
+          });
+
+        async function writeRich(label, items) {
+          if (!window.ClipboardItem || !navigator.clipboard) {
+            log("ClipboardItem 미지원");
+            return;
+          }
+          try {
+            const data = {};
+            Object.keys(items).forEach((type) => {
+              data[type] = new Blob([items[type]], { type: type });
+            });
+            await navigator.clipboard.write([new ClipboardItem(data)]);
+            log(label + " 복사 성공 (" + Object.keys(items).join(", ") + ")");
+          } catch (e) {
+            log(label + " 복사 실패: " + rbiError(e));
+          }
+        }
+
+        document.getElementById("btnClipHtml").addEventListener("click", () =>
+          writeRich("서식", {
+            "text/html":
+              "<table border='1'><tr><th>이름</th><th>금액</th></tr>" +
+              "<tr><td><b>홍길동</b></td><td>1,000</td></tr></table>",
+            "text/plain": "이름\t금액\r\n홍길동\t1,000",
+          })
+        );
+
+        document.getElementById("btnClipLarge").addEventListener("click", () => {
+          const line = "RBI 대용량 클립보드 테스트 0123456789 ABCDEFGHIJ\r\n";
+          const text = line.repeat(Math.ceil(1048576 / line.length));
+          writeRich("대용량 텍스트(" + text.length.toLocaleString() + "자)", {
+            "text/plain": text,
+          });
+        });
+
+        document.getElementById("btnClipEmoji").addEventListener("click", () =>
+          writeRich("이모지·CRLF", {
+            "text/plain": "첫 줄 😀👍🇰🇷\r\n둘째 줄 한글 漢字\r\n셋째 줄 끝",
+          })
+        );
+
+        ["copy", "cut", "paste"].forEach((type) => {
+          document.addEventListener(type, (e) => {
+            const dt = e.clipboardData;
+            let detail = "";
+            if (type === "paste" && dt) {
+              const text = dt.getData("text/plain");
+              const html = dt.getData("text/html");
+              detail =
+                ", text/plain " +
+                text.length.toLocaleString() +
+                "자: " +
+                JSON.stringify(text.slice(0, 50)) +
+                ", text/html " +
+                (html ? html.length.toLocaleString() + "자" : "없음") +
+                ", 파일 " +
+                (Array.from(dt.files)
+                  .map((f) => f.name + "(" + f.type + ", " + f.size + " B)")
+                  .join(", ") || "없음");
+            }
+            log(
+              type +
+                " 이벤트 — 형식: " +
+                (dt ? Array.from(dt.types).join(", ") || "(없음)" : "clipboardData 없음") +
+                ", 대상: " +
+                (e.target.id || e.target.tagName) +
+                detail
+            );
+          });
+        });
+      })();
+
+      // 비밀번호 입력 포커스 후 Ctrl+C 복사
+      (function () {
+        const article = document.getElementById("rbi__clipboard-after-password");
+        if (!article) return;
+        document.addEventListener("copy", (e) => {
+          const active = document.activeElement;
+          if (!article.contains(e.target) && !article.contains(active)) return;
+          rbiLog(
+            "clipPwLog",
+            "copy 이벤트 — activeElement: " +
+              active.tagName +
+              (active.type ? "[type=" + active.type + "]" : "") +
+              ", 선택: " +
+              String(window.getSelection()).slice(0, 60)
+          );
+        });
+      })();
+
+      // 파일 다운로드 케이스
+      (function () {
+        const log = (m) => rbiLog("dlLog", m);
+        const tbody = document.querySelector("#downloadTable tbody");
+        if (!tbody) return;
+
+        const LARGE_FILE = "contents/video/12773042_3840_2160_24fps.mp4";
+        const LARGE_1GB = "generated/large-1gb.bin";
+        const urlList = document.getElementById("downloadUrlList");
+        const abs = (path) => new URL(path, location.href).href;
+
+        function cell(tr, content) {
+          const td = document.createElement("td");
+          if (typeof content === "string") td.textContent = content;
+          else if (content) td.appendChild(content);
+          tr.appendChild(td);
+          return td;
+        }
+
+        // 서버가 요청 경로의 인코딩을 그대로 filename* 에 넣는다. RFC 5987 은
+        // ' ( ) * 를 허용하지 않으므로 encodeURIComponent 가 남기는 이 문자들도
+        // 인코딩한다.
+        function rfc5987(name) {
+          return encodeURIComponent(name).replace(
+            /['()*]/g,
+            (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase()
+          );
+        }
+
+        function fileLink(href, text, opts) {
+          const a = document.createElement("a");
+          a.href = href;
+          a.textContent = text;
+          if (opts && opts.download) a.setAttribute("download", "");
+          if (opts && opts.blank) {
+            a.target = "_blank";
+            a.rel = "noopener";
+          }
+          return a;
+        }
+
+        // 파일 목록은 downloads/manifest.json 한 곳에서만 관리한다
+        // (tools/make-download-samples.ps1 이 파일들과 함께 생성한다).
+        // 파일명에 & # % 같은 문자가 섞여 있어 innerHTML 대신 DOM API 로 셀을
+        // 만들고, 경로는 encodeURIComponent 로 인코딩한다.
+        function buildTable(entries) {
+          const names = [];
+          entries.forEach((entry) => {
+            const tr = document.createElement("tr");
+            const name = entry.name;
+            const path = encodeURIComponent(name);
+            names.push(name);
+
+            cell(tr, name).className = "fname";
+            const sizeCell = cell(tr, "…");
+            cell(tr, fileLink("downloads/" + path, "클릭"));
+            cell(
+              tr,
+              fileLink("downloads/" + path, "download", { download: true })
+            );
+            cell(tr, fileLink("downloads/" + path, "새 창", { blank: true }));
+            // 공개 정적 빌드: Content-Disposition 헤더는 서버가 붙여야 하므로
+            // 강제 attachment / inline / 헤더 파일명 열은 링크 대신 안내만 표시한다.
+            ["강제", "inline", "헤더 파일명"].forEach(() => {
+              const na = document.createElement("span");
+              na.className = "static-na";
+              na.textContent = "미지원";
+              na.title = "정적 호스팅(GitHub Pages) 미지원 — 서버 환경 필요";
+              cell(tr, na);
+            });
+            cell(tr, entry.note || "");
+            tbody.appendChild(tr);
+
+            fetch("downloads/" + path, { method: "HEAD" })
+              .then((r) => {
+                const len = r.headers.get("content-length");
+                sizeCell.textContent = r.ok
+                  ? len === null
+                    ? "?"
+                    : Number(len).toLocaleString() + " B"
+                  : "HTTP " + r.status;
+              })
+              .catch(() => {
+                sizeCell.textContent = "조회 실패";
+              });
+          });
+
+          urlList.value = []
+            .concat(
+              names.map((n) => abs("downloads/" + encodeURIComponent(n))),
+              [abs(LARGE_FILE)]
+            )
+            .join("\n");
+          log("파일 목록 " + names.length + "건 로드");
+        }
+
+        rbiSamplesReady
+          .then(buildTable)
+          .catch((e) => log("manifest.json 로드 실패: " + rbiError(e)));
+
+        function sampleUrl(ext, prefix) {
+          const url = rbiSample(ext, prefix);
+          if (!url) log(ext + " 샘플을 찾지 못했습니다 (manifest.json 확인 필요)");
+          return url;
+        }
+
+        document
+          .getElementById("btnCopyUrlList")
+          .addEventListener("click", () => {
+            rbiCopyText(urlList.value)
+              .then(() => log("URL 목록 복사 성공"))
+              .catch((e) => {
+                urlList.select();
+                log(
+                  "Clipboard API 복사 실패(" +
+                    rbiError(e) +
+                    ") → 텍스트를 선택했으니 Ctrl+C 로 복사하세요"
+                );
+              });
+          });
+
+        let streamAbort = null;
+
+        // nginx 가 이 고정 이름을 xlsx 샘플에 연결하고 같은 이름을 filename* 로 준다.
+        const POST_EXPORT_URL = "post/" + encodeURIComponent("보고서-내보내기.xlsx");
+        const handlers = {
+          btnDlAnchor: () => {
+            const url = sampleUrl(".zip");
+            if (!url) return;
+            rbiClickAnchor(url, "anchor-download.zip");
+            log("a[download] 동적 클릭");
+          },
+          btnDlBlob: () => {
+            const blob = new Blob(
+              ["Blob 으로 생성한 파일입니다.\n생성 시각: " + new Date().toISOString()],
+              { type: "text/plain;charset=utf-8" }
+            );
+            const url = URL.createObjectURL(blob);
+            rbiClickAnchor(url, "blob-download.txt");
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            log("Blob URL 다운로드 (" + blob.size + " bytes)");
+          },
+          btnDlData: () => {
+            rbiClickAnchor(
+              "data:text/plain;charset=utf-8," +
+                encodeURIComponent("data: URL 로 만든 파일입니다."),
+              "data-url-download.txt"
+            );
+            log("data: URL 다운로드");
+          },
+          btnDlFetch: async () => {
+            try {
+              const src = sampleUrl(".xlsx");
+              if (!src) return;
+              const res = await fetch(src);
+              const blob = await res.blob();
+              const url = URL.createObjectURL(blob);
+              rbiClickAnchor(url, "fetched.xlsx");
+              setTimeout(() => URL.revokeObjectURL(url), 10000);
+              log("fetch → blob 다운로드 (" + blob.size + " bytes)");
+            } catch (e) {
+              log("fetch 다운로드 실패: " + rbiError(e));
+            }
+          },
+          btnDlLocation: () => {
+            const url = sampleUrl(".exe");
+            if (!url) return;
+            log("location.href 로 " + decodeURIComponent(url) + " 이동");
+            location.href = url;
+          },
+          btnDlIframe: () => {
+            const url = sampleUrl(".msi");
+            if (!url) return;
+            const iframe = document.createElement("iframe");
+            iframe.hidden = true;
+            iframe.src = url;
+            document.body.appendChild(iframe);
+            setTimeout(() => iframe.remove(), 30000);
+            log("숨겨진 iframe 으로 " + decodeURIComponent(url) + " 요청");
+          },
+          btnDlWindowOpen: () => {
+            const url = sampleUrl(".zip");
+            if (!url) return;
+            const w = window.open(url, "_blank");
+            log(
+              w
+                ? "window.open 으로 새 창 다운로드 시작"
+                : "window.open 이 차단되어 null 반환"
+            );
+          },
+          btnDlFormBlank: () => {
+            const url = sampleUrl(".pdf");
+            if (!url) return;
+            const form = document.createElement("form");
+            form.method = "GET";
+            form.action = url;
+            form.target = "_blank";
+            document.body.appendChild(form);
+            form.submit();
+            setTimeout(() => form.remove(), 0);
+            log("form GET submit (target=_blank) 으로 다운로드");
+          },
+          btnDlDelayed: () => {
+            const url = sampleUrl(".zip");
+            if (!url) return;
+            log("8초 후 사용자 활성화가 만료된 상태로 다운로드를 시도합니다");
+            setTimeout(() => {
+              rbiClickAnchor(url, "delayed.zip");
+              log("지연 다운로드 실행됨 (차단 여부를 브라우저에서 확인)");
+            }, RBI_NO_GESTURE_DELAY_MS);
+          },
+          btnDlMulti: () => {
+            // download 속성을 주지 않아 서버가 정한 이름으로 저장된다.
+            let count = 0;
+            [".txt", ".csv", ".json", ".zip", ".pdf"].forEach((ext) => {
+              const url = sampleUrl(ext);
+              if (!url) return;
+              // 공개 정적 빌드: 서버의 attachment 헤더가 없으므로 download 속성으로
+              // 저장을 강제해, txt·pdf 가 현재 창에서 열리며 페이지를 벗어나지 않게 한다.
+              setTimeout(() => rbiClickAnchor(url, decodeURIComponent(url.split("/").pop())), count * 300);
+              count += 1;
+            });
+            log(count + "개 파일 연속 다운로드 요청");
+          },
+          btnDlKoreanName: () => {
+            const url = sampleUrl(".zip");
+            if (!url) return;
+            rbiClickAnchor(url, "한글 파일 이름 테스트 (1).zip");
+            log("한글·공백 포함 파일명으로 저장 시도");
+          },
+          btnDlLarge: () => {
+            rbiClickAnchor(LARGE_FILE, "large-video.mp4");
+            log("대용량 파일 다운로드 시작");
+          },
+          btnDlSlow: () => {
+            const url = sampleUrl(".bin");
+            if (!url) return;
+            rbiClickAnchor(url, "slow-download.bin");
+            log("downloads/sample.bin 다운로드 시작 (정적 호스팅에는 속도 제한 경로가 없음)");
+          },
+          btnDlLarge1G: () => {
+            rbiClickAnchor(LARGE_1GB, "large-1gb.bin");
+            log("1GB 다운로드 시작");
+          },
+          btnDlStream: async () => {
+            const out = document.getElementById("dlProgress");
+            const url = document.getElementById("dlStreamTarget").value;
+            if (streamAbort) streamAbort.abort();
+            streamAbort = new AbortController();
+            const started = performance.now();
+            try {
+              const res = await fetch(url, {
+                cache: "no-store",
+                signal: streamAbort.signal,
+              });
+              if (!res.body) {
+                log("ReadableStream 미지원");
+                return;
+              }
+              const total = Number(res.headers.get("content-length")) || 0;
+              const reader = res.body.getReader();
+              let received = 0;
+              for (;;) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                received += value.length;
+                const seconds = (performance.now() - started) / 1000;
+                out.textContent =
+                  (total ? Math.round((received / total) * 100) + "% / " : "") +
+                  (received / 1048576).toFixed(1) +
+                  "MB / " +
+                  (seconds > 0 ? received / seconds / 1048576 : 0).toFixed(1) +
+                  "MB/s";
+              }
+              const elapsed = (performance.now() - started) / 1000;
+              const mbps = elapsed > 0 ? received / elapsed / 1048576 : 0;
+              log(
+                "스트리밍 수신 완료: " +
+                  received.toLocaleString() +
+                  " bytes, " +
+                  elapsed.toFixed(1) +
+                  "초, " +
+                  mbps.toFixed(1) +
+                  "MB/s" +
+                  // slow/ 는 64KB/s 로 제한된 경로라 기준 비교에서 뺀다.
+                  (url.startsWith("slow/")
+                    ? ""
+                    : " (잠정 기준 5MB/s " + (mbps >= 5 ? "이상" : "미만") + ")")
+              );
+            } catch (e) {
+              log(
+                e.name === "AbortError"
+                  ? "스트리밍 중단됨"
+                  : "스트리밍 실패: " + rbiError(e)
+              );
+            } finally {
+              streamAbort = null;
+            }
+          },
+          btnDlPostForm: () => {
+            const url = POST_EXPORT_URL;
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = url;
+            const field = document.createElement("input");
+            field.type = "hidden";
+            field.name = "format";
+            field.value = "xlsx";
+            form.appendChild(field);
+            document.body.appendChild(form);
+            form.submit();
+            setTimeout(() => form.remove(), 0);
+            log("form POST submit 으로 " + decodeURIComponent(url) + " 요청");
+          },
+          btnDlPostFetch: async () => {
+            const url = POST_EXPORT_URL;
+            try {
+              const res = await fetch(url, {
+                method: "POST",
+                body: new URLSearchParams({ format: "xlsx" }),
+              });
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              const blob = await res.blob();
+              const objectUrl = URL.createObjectURL(blob);
+              rbiClickAnchor(objectUrl, "post-export.xlsx");
+              setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+              log("fetch POST → blob 다운로드 (" + blob.size + " bytes)");
+            } catch (e) {
+              log("fetch POST 다운로드 실패: " + rbiError(e));
+            }
+          },
+          btnDlStreamAbort: () => {
+            if (streamAbort) {
+              streamAbort.abort();
+              log("스트리밍 중단 요청");
+            } else {
+              log("진행 중인 스트리밍이 없습니다");
+            }
+          },
+        };
+
+        Object.keys(handlers).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("click", handlers[id]);
+        });
+      })();
+
+      // 새 창 / 팝업
+      (function () {
+        const log = (m) => rbiLog("popupLog", m);
+        const countEl = document.getElementById("popupCount");
+        if (!countEl) return;
+        const blockedEl = document.getElementById("popupBlocked");
+        const popups = [];
+
+        function refreshCount() {
+          countEl.textContent = String(
+            popups.filter((w) => w && !w.closed).length
+          );
+        }
+
+        function track(win, label) {
+          if (!win) {
+            blockedEl.textContent = "차단됨";
+            log(label + " → null 반환 (팝업 차단)");
+            return null;
+          }
+          blockedEl.textContent = "허용";
+          popups.push(win);
+          refreshCount();
+          log(label + " → 열림");
+          return win;
+        }
+
+        setInterval(refreshCount, 1000);
+
+        // target=_blank 링크와 같은 경량 페이지를 연다. opener 와 referrer 가
+        // 화면에 표시되어 열기 방식별 결과를 바로 비교할 수 있다.
+        const POPUP_PAGE = "contents/popup-target.html";
+        rbiSamplesReady
+          .then(() => {
+            const ctxLink = document.getElementById("ctxLink");
+            if (ctxLink) ctxLink.href = rbiSample(".pdf") || ctxLink.href;
+          })
+          .catch((e) => log("manifest.json 로드 실패: " + rbiError(e)));
+
+        document
+          .getElementById("btnPopupBasic")
+          .addEventListener("click", () =>
+            track(window.open(POPUP_PAGE), "window.open 기본")
+          );
+
+        document
+          .getElementById("btnPopupSized")
+          .addEventListener("click", () =>
+            track(
+              window.open(
+                POPUP_PAGE,
+                "",
+                "width=600,height=400,left=200,top=120,resizable=yes"
+              ),
+              "크기·위치 지정 팝업"
+            )
+          );
+
+        document
+          .getElementById("btnPopupNoopener")
+          .addEventListener("click", () => {
+            const w = window.open(POPUP_PAGE, "", "noopener");
+            log(
+              "noopener 팝업 요청 — 반환값: " +
+                (w === null ? "null (정상, opener 접근 불가)" : "window 객체")
+            );
+          });
+
+        document
+          .getElementById("btnPopupNamed")
+          .addEventListener("click", () =>
+            track(
+              window.open(POPUP_PAGE, "namedPopup"),
+              "이름 있는 팝업(namedPopup)"
+            )
+          );
+
+        document.getElementById("btnPopupBlank").addEventListener("click", () => {
+          const w = track(
+            window.open("", "", "width=480,height=300"),
+            "about:blank 팝업"
+          );
+          if (!w) return;
+          w.document.write(
+            "<!DOCTYPE html><meta charset='utf-8'><title>document.write 팝업</title>" +
+              "<body style='font-family:sans-serif'><h3>document.write 로 생성된 팝업</h3>" +
+              "<p>생성 시각: " +
+              new Date().toLocaleString("ko-KR") +
+              "</p></body>"
+          );
+          w.document.close();
+        });
+
+        document.getElementById("btnPopupMulti").addEventListener("click", () => {
+          for (let i = 1; i <= 3; i++) {
+            track(
+              window.open(POPUP_PAGE, "multi" + i, "width=400,height=300"),
+              "다중 팝업 " + i
+            );
+          }
+        });
+
+        document
+          .getElementById("btnPopupNoGesture")
+          .addEventListener("click", () => {
+            log("8초 후 사용자 활성화가 만료된 상태로 팝업을 엽니다");
+            setTimeout(
+              () => track(window.open(POPUP_PAGE), "제스처 없는 팝업"),
+              RBI_NO_GESTURE_DELAY_MS
+            );
+          });
+
+        document
+          .getElementById("btnPopupCloseAll")
+          .addEventListener("click", () => {
+            let closed = 0;
+            popups.forEach((w) => {
+              if (w && !w.closed) {
+                w.close();
+                closed++;
+              }
+            });
+            popups.length = 0;
+            refreshCount();
+            log(closed + "개 팝업 닫기 요청");
+          });
+
+        let msgPopup = null;
+        document
+          .getElementById("btnPopupPostMessage")
+          .addEventListener("click", () => {
+            if (!msgPopup || msgPopup.closed) {
+              msgPopup = track(
+                window.open("", "msgPopup", "width=460,height=280"),
+                "postMessage 팝업"
+              );
+              if (!msgPopup) return;
+              msgPopup.document.write(
+                "<!DOCTYPE html><meta charset='utf-8'><title>postMessage 팝업</title>" +
+                  "<body style='font-family:sans-serif'><h3>부모로부터 받은 메시지</h3><ul id='list'></ul>" +
+                  "<script>window.addEventListener('message',function(e){" +
+                  "var li=document.createElement('li');li.textContent=e.origin+' → '+e.data;" +
+                  "document.getElementById('list').appendChild(li);" +
+                  "if(e.source){e.source.postMessage('팝업 응답: '+e.data,e.origin);}" +
+                  "});<\/script></body>"
+              );
+              msgPopup.document.close();
+            }
+            const message = "부모에서 보낸 메시지 " + new Date().toLocaleTimeString("ko-KR");
+            msgPopup.postMessage(message, location.origin);
+            log("postMessage 전송: " + message);
+          });
+
+        document
+          .getElementById("btnPopupOpenerWrite")
+          .addEventListener("click", () => {
+            const w = track(
+              window.open("", "openerTest", "width=460,height=240"),
+              "opener 접근 팝업"
+            );
+            if (!w) return;
+            w.document.write(
+              "<!DOCTYPE html><meta charset='utf-8'><title>opener 접근</title>" +
+                "<body style='font-family:sans-serif'><h3>부모 창 DOM 수정 시도</h3><pre id='r'></pre>" +
+                "<script>try{window.opener.document.getElementById('popupOpenerTarget')" +
+                ".textContent='팝업이 수정했습니다 '+new Date().toLocaleTimeString();" +
+                "document.getElementById('r').textContent='성공';}catch(e){" +
+                "document.getElementById('r').textContent='실패: '+e.name+' '+e.message;}<\/script></body>"
+            );
+            w.document.close();
+          });
+
+        window.addEventListener("message", (e) => {
+          log("message 수신 (" + e.origin + "): " + e.data);
+        });
+      })();
+
+      // 컨텍스트 메뉴 / 드래그앤드롭
+      (function () {
+        const log = (m) => rbiLog("ctxLog", m);
+        const menu = document.getElementById("customMenu");
+        if (!menu) return;
+
+        ["ctxDefault", "ctxImage", "ctxLink"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("contextmenu", () => {
+            log("기본 컨텍스트 메뉴 요청 — 대상: " + id);
+          });
+        });
+
+        document
+          .getElementById("ctxBlocked")
+          .addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            log("contextmenu preventDefault — 기본 메뉴 차단");
+          });
+
+        document
+          .getElementById("ctxCustom")
+          .addEventListener("contextmenu", (e) => {
+            e.preventDefault();
+            menu.style.left = e.pageX + "px";
+            menu.style.top = e.pageY + "px";
+            menu.style.display = "block";
+            log("커스텀 메뉴 표시 (" + e.pageX + ", " + e.pageY + ")");
+          });
+
+        document.addEventListener("click", () => {
+          menu.style.display = "none";
+        });
+
+        menu.addEventListener("click", (e) => {
+          const action = e.target.dataset && e.target.dataset.action;
+          if (!action) return;
+          if (action === "copy") {
+            const text = String(window.getSelection());
+            rbiCopyText(text || "(선택된 텍스트 없음)")
+              .then(() => log("커스텀 메뉴: 복사 성공 — " + text.slice(0, 80)))
+              .catch((err) => log("커스텀 메뉴: 복사 실패 " + rbiError(err)));
+          } else if (action === "download") {
+            rbiClickAnchor(
+              rbiSample(".zip") || "downloads/",
+              "context-menu.zip"
+            );
+            log("커스텀 메뉴: 다운로드 실행");
+          } else if (action === "popup") {
+            const w = window.open(rbiSample(".html") || "downloads/", "_blank");
+            log("커스텀 메뉴: 새 창 " + (w ? "열림" : "차단됨"));
+          } else if (action === "print") {
+            log("커스텀 메뉴: 인쇄 창 호출");
+            window.print();
+          }
+        });
+
+        document.querySelectorAll(".draggable").forEach((el) => {
+          el.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", el.dataset.payload);
+            e.dataTransfer.effectAllowed = "copy";
+            log("dragstart — " + el.dataset.payload);
+          });
+          el.addEventListener("dragend", () => log("dragend — " + el.dataset.payload));
+        });
+
+        const zone = document.getElementById("dropzone");
+        const result = document.getElementById("dropResult");
+
+        ["dragenter", "dragover"].forEach((type) => {
+          zone.addEventListener(type, (e) => {
+            e.preventDefault();
+            zone.classList.add("over");
+          });
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+
+        // 폴더를 드롭하면 dt.files 에는 크기 0 인 항목 하나만 온다. 하위 파일은
+        // webkitGetAsEntry 로 디렉터리를 따라 들어가야 얻을 수 있다.
+        async function collectEntry(entry, prefix, out) {
+          if (entry.isFile) {
+            const file = await new Promise((ok, fail) => entry.file(ok, fail));
+            out.push({ file, path: prefix + file.name });
+            return;
+          }
+          const reader = entry.createReader();
+          for (;;) {
+            // readEntries 는 한 번에 최대 100개 정도만 돌려주므로 빌 때까지 반복한다.
+            const batch = await new Promise((ok, fail) => reader.readEntries(ok, fail));
+            if (!batch.length) break;
+            for (const child of batch) {
+              await collectEntry(child, prefix + entry.name + "/", out);
+            }
+          }
+        }
+
+        zone.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          zone.classList.remove("over");
+          const dt = e.dataTransfer;
+          log(
+            "drop — 형식: " +
+              (Array.from(dt.types).join(", ") || "(없음)") +
+              ", 파일 " +
+              dt.files.length +
+              "개"
+          );
+          const text = dt.getData("text/plain");
+          // 드롭 이벤트가 끝나면 items 를 읽을 수 없으므로 await 전에 엔트리를 꺼낸다.
+          const entries = Array.from(dt.items || [])
+            .map((item) => item.webkitGetAsEntry && item.webkitGetAsEntry())
+            .filter(Boolean);
+          const found = [];
+          try {
+            for (const entry of entries) await collectEntry(entry, "", found);
+          } catch (err) {
+            log("폴더 읽기 실패: " + rbiError(err));
+          }
+          const lines = [];
+          for (const { file, path } of found) {
+            lines.push(await rbiDescribeFile(file, path));
+          }
+          if (text) lines.push("텍스트: " + text);
+          result.textContent = lines.length ? lines.join("\n") : "(내용 없음)";
+          if (found.length) log("드롭한 파일 " + found.length + "개 (폴더 포함) 확인");
+        });
+      })();
+
+      // 카메라 · 마이크 / WebRTC
+      (function () {
+        const log = (m) => rbiLog("mediaLog", m);
+        const preview = document.getElementById("mediaPreview");
+        if (!preview) return;
+        const playback = document.getElementById("mediaPlayback");
+        const levelEl = document.getElementById("mediaLevel");
+        const levelText = document.getElementById("mediaLevelText");
+        const canvas = document.getElementById("mediaCanvas");
+        const rtcState = document.getElementById("rtcState");
+
+        document.getElementById("mediaSupport").textContent =
+          navigator.mediaDevices && navigator.mediaDevices.getUserMedia
+            ? "지원"
+            : "미지원 (보안 컨텍스트 여부 확인 필요)";
+        rbiPermission("camera").then((s) => {
+          document.getElementById("mediaPermCam").textContent = s;
+        });
+        rbiPermission("microphone").then((s) => {
+          document.getElementById("mediaPermMic").textContent = s;
+        });
+
+        let stream = null;
+        let recorder = null;
+        let chunks = [];
+        let recordedUrl = null;
+        let audioCtx = null;
+        let levelTimer = null;
+        let pcA = null;
+        let pcB = null;
+
+        function stopLevelMeter() {
+          if (levelTimer) clearInterval(levelTimer);
+          levelTimer = null;
+          if (audioCtx) audioCtx.close();
+          audioCtx = null;
+          levelEl.value = 0;
+          levelText.textContent = "0";
+        }
+
+        function startLevelMeter() {
+          if (!stream || !stream.getAudioTracks().length) return;
+          const Ctor = window.AudioContext || window.webkitAudioContext;
+          if (!Ctor) return;
+          audioCtx = new Ctor();
+          const analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          audioCtx.createMediaStreamSource(stream).connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          levelTimer = setInterval(() => {
+            analyser.getByteTimeDomainData(data);
+            let peak = 0;
+            for (let i = 0; i < data.length; i++) {
+              peak = Math.max(peak, Math.abs(data[i] - 128));
+            }
+            const v = Math.round((peak / 128) * 100);
+            levelEl.value = v;
+            levelText.textContent = String(v);
+          }, 100);
+        }
+
+        function stopStream() {
+          stopLevelMeter();
+          if (recorder && recorder.state !== "inactive") recorder.stop();
+          if (stream) {
+            stream.getTracks().forEach((t) => t.stop());
+            log("스트림 정지");
+          }
+          stream = null;
+          preview.srcObject = null;
+        }
+
+        async function attach(constraints, label, useDisplay) {
+          stopStream();
+          try {
+            stream = useDisplay
+              ? await navigator.mediaDevices.getDisplayMedia(constraints)
+              : await navigator.mediaDevices.getUserMedia(constraints);
+            preview.srcObject = stream;
+            log(
+              label +
+                " 성공 — 트랙: " +
+                stream
+                  .getTracks()
+                  .map((t) => t.kind + "(" + t.label + ")")
+                  .join(", ")
+            );
+            const v = stream.getVideoTracks()[0];
+            if (v && v.getSettings) {
+              const s = v.getSettings();
+              log(
+                "비디오 설정: " +
+                  s.width +
+                  "x" +
+                  s.height +
+                  " @" +
+                  (s.frameRate ? s.frameRate.toFixed(1) : "?") +
+                  "fps"
+              );
+            }
+            startLevelMeter();
+          } catch (e) {
+            log(label + " 실패: " + rbiError(e));
+          }
+        }
+
+        document.getElementById("btnMediaCam").addEventListener("click", () => {
+          const [w, h] = document.getElementById("mediaRes").value.split("x");
+          attach(
+            { video: { width: { ideal: +w }, height: { ideal: +h } }, audio: true },
+            "카메라+마이크",
+            false
+          );
+        });
+
+        document
+          .getElementById("btnMediaMic")
+          .addEventListener("click", () =>
+            attach({ audio: true, video: false }, "마이크", false)
+          );
+
+        document
+          .getElementById("btnMediaScreen")
+          .addEventListener("click", () =>
+            attach({ video: true, audio: true }, "화면 공유", true)
+          );
+
+        document
+          .getElementById("btnMediaStop")
+          .addEventListener("click", stopStream);
+
+        document
+          .getElementById("btnMediaDevices")
+          .addEventListener("click", async () => {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+              log("enumerateDevices 미지원");
+              return;
+            }
+            try {
+              const devices = await navigator.mediaDevices.enumerateDevices();
+              log("디바이스 " + devices.length + "개");
+              devices.forEach((d) =>
+                log(
+                  "  " +
+                    d.kind +
+                    ": " +
+                    (d.label || "(라벨 없음 — 권한 미허용)") +
+                    " [" +
+                    d.deviceId.slice(0, 12) +
+                    "]"
+                )
+              );
+            } catch (e) {
+              log("디바이스 조회 실패: " + rbiError(e));
+            }
+          });
+
+        document
+          .getElementById("btnMediaSnapshot")
+          .addEventListener("click", () => {
+            if (!stream || !stream.getVideoTracks().length) {
+              log("스냅샷 실패: 비디오 스트림이 없습니다");
+              return;
+            }
+            canvas.width = preview.videoWidth || 320;
+            canvas.height = preview.videoHeight || 240;
+            canvas.getContext("2d").drawImage(preview, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => {
+              const url = URL.createObjectURL(blob);
+              rbiClickAnchor(url, "snapshot.png");
+              setTimeout(() => URL.revokeObjectURL(url), 10000);
+              log("스냅샷 저장 (" + blob.size + " bytes)");
+            });
+          });
+
+        document
+          .getElementById("btnMediaRecord")
+          .addEventListener("click", () => {
+            if (!window.MediaRecorder) {
+              log("MediaRecorder 미지원");
+              return;
+            }
+            if (!stream) {
+              log("녹화 실패: 먼저 스트림을 시작하세요");
+              return;
+            }
+            chunks = [];
+            try {
+              recorder = new MediaRecorder(stream);
+            } catch (e) {
+              log("MediaRecorder 생성 실패: " + rbiError(e));
+              return;
+            }
+            recorder.ondataavailable = (e) => {
+              if (e.data.size) chunks.push(e.data);
+            };
+            recorder.onstop = () => {
+              const blob = new Blob(chunks, { type: recorder.mimeType });
+              if (recordedUrl) URL.revokeObjectURL(recordedUrl);
+              recordedUrl = URL.createObjectURL(blob);
+              playback.srcObject = null;
+              playback.src = recordedUrl;
+              log(
+                "녹화 완료 — " +
+                  blob.size.toLocaleString() +
+                  " bytes, " +
+                  recorder.mimeType
+              );
+            };
+            recorder.start();
+            log("녹화 시작 (" + recorder.mimeType + ")");
+          });
+
+        document
+          .getElementById("btnMediaRecordStop")
+          .addEventListener("click", () => {
+            if (recorder && recorder.state !== "inactive") {
+              recorder.stop();
+            } else {
+              log("녹화 중이 아닙니다");
+            }
+          });
+
+        document
+          .getElementById("btnMediaRecordSave")
+          .addEventListener("click", () => {
+            if (!recordedUrl) {
+              log("저장할 녹화 파일이 없습니다");
+              return;
+            }
+            rbiClickAnchor(recordedUrl, "recording.webm");
+            log("녹화 파일 다운로드");
+          });
+
+        document
+          .getElementById("btnRtcLoopback")
+          .addEventListener("click", async () => {
+            if (!window.RTCPeerConnection) {
+              log("RTCPeerConnection 미지원");
+              return;
+            }
+            // 다시 누르면 이전 연결을 먼저 닫는다.
+            [pcA, pcB].forEach((pc) => pc && pc.close());
+            try {
+              pcA = new RTCPeerConnection();
+              pcB = new RTCPeerConnection();
+              pcA.onicecandidate = (e) =>
+                e.candidate && pcB.addIceCandidate(e.candidate);
+              pcB.onicecandidate = (e) =>
+                e.candidate && pcA.addIceCandidate(e.candidate);
+              pcA.onconnectionstatechange = () => {
+                rtcState.textContent = pcA.connectionState;
+                log("루프백 연결 상태: " + pcA.connectionState);
+              };
+              pcB.ontrack = (e) => {
+                playback.src = "";
+                playback.srcObject = e.streams[0];
+                log("루프백 트랙 수신: " + e.track.kind);
+              };
+              if (!stream) {
+                stream = await navigator.mediaDevices.getUserMedia({
+                  video: true,
+                  audio: true,
+                });
+                preview.srcObject = stream;
+              }
+              stream.getTracks().forEach((t) => pcA.addTrack(t, stream));
+              const offer = await pcA.createOffer();
+              await pcA.setLocalDescription(offer);
+              await pcB.setRemoteDescription(offer);
+              const answer = await pcB.createAnswer();
+              await pcB.setLocalDescription(answer);
+              await pcA.setRemoteDescription(answer);
+              log("offer/answer 교환 완료");
+            } catch (e) {
+              log("루프백 실패: " + rbiError(e));
+            }
+          });
+
+        document.getElementById("btnRtcClose").addEventListener("click", () => {
+          [pcA, pcB].forEach((pc) => pc && pc.close());
+          pcA = pcB = null;
+          rtcState.textContent = "closed";
+          log("루프백 종료");
+        });
+      })();
+
+      // 렌더링 성능
+      (function () {
+        const log = (m) => rbiLog("perfLog", m);
+        const canvas = document.getElementById("perfCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const fpsEl = document.getElementById("perfFps");
+        const worstEl = document.getElementById("perfWorst");
+        const shapesEl = document.getElementById("perfShapes");
+        const domTarget = document.getElementById("perfDomTarget");
+
+        let shapes = [];
+        let raf = null;
+        let last = 0;
+        let frames = 0;
+        let elapsed = 0;
+        let worst = 0;
+
+        function build(n) {
+          shapes = [];
+          for (let i = 0; i < n; i++) {
+            shapes.push({
+              x: Math.random() * canvas.width,
+              y: Math.random() * canvas.height,
+              r: 2 + Math.random() * 6,
+              vx: (Math.random() * 2 - 1) * 2,
+              vy: (Math.random() * 2 - 1) * 2,
+              color: "hsl(" + Math.floor(Math.random() * 360) + ", 90%, 55%)",
+            });
+          }
+          shapesEl.textContent = String(n);
+        }
+
+        function frame(ts) {
+          if (last) {
+            const dt = ts - last;
+            elapsed += dt;
+            frames++;
+            if (dt > worst) {
+              worst = dt;
+              worstEl.textContent = worst.toFixed(1);
+            }
+            if (elapsed >= 500) {
+              fpsEl.textContent = ((frames * 1000) / elapsed).toFixed(1);
+              elapsed = 0;
+              frames = 0;
+            }
+          }
+          last = ts;
+
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (const s of shapes) {
+            s.x += s.vx;
+            s.y += s.vy;
+            if (s.x - s.r < 0 || s.x + s.r > canvas.width) s.vx *= -1;
+            if (s.y - s.r < 0 || s.y + s.r > canvas.height) s.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.color;
+            ctx.fill();
+          }
+          raf = requestAnimationFrame(frame);
+        }
+
+        document.getElementById("btnPerfStart").addEventListener("click", () => {
+          if (raf) cancelAnimationFrame(raf);
+          build(parseInt(document.getElementById("perfShapeCount").value, 10) || 0);
+          last = 0;
+          frames = 0;
+          elapsed = 0;
+          worst = 0;
+          raf = requestAnimationFrame(frame);
+          log("애니메이션 시작 — 도형 " + shapes.length + "개");
+        });
+
+        document.getElementById("btnPerfStop").addEventListener("click", () => {
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+          log("애니메이션 정지");
+        });
+
+        document.getElementById("btnPerfDom").addEventListener("click", () => {
+          const n = parseInt(document.getElementById("perfDomCount").value, 10) || 0;
+          const t0 = performance.now();
+          const frag = document.createDocumentFragment();
+          for (let i = 0; i < n; i++) {
+            const div = document.createElement("div");
+            div.textContent = "노드 " + (i + 1) + " — 렌더링 부하 측정용 텍스트";
+            frag.appendChild(div);
+          }
+          domTarget.textContent = "";
+          domTarget.appendChild(frag);
+          const built = performance.now() - t0;
+          // 레이아웃까지 포함한 시간을 재기 위해 강제로 리플로우를 유발한다.
+          void domTarget.offsetHeight;
+          const total = performance.now() - t0;
+          document.getElementById("perfDomTime").textContent =
+            "생성 " + built.toFixed(1) + "ms / 레이아웃 포함 " + total.toFixed(1) + "ms";
+          log(
+            n + "개 노드 생성 — " + built.toFixed(1) + "ms, 레이아웃 포함 " + total.toFixed(1) + "ms"
+          );
+        });
+
+        document
+          .getElementById("btnPerfDomClear")
+          .addEventListener("click", () => {
+            domTarget.textContent = "(비움)";
+            document.getElementById("perfDomTime").textContent = "";
+            log("DOM 비움");
+          });
+
+        const perfInput = document.getElementById("perfInput");
+        let lagSum = 0;
+        let lagCount = 0;
+        perfInput.addEventListener("keydown", () => {
+          const t0 = performance.now();
+          requestAnimationFrame(() => {
+            const lag = performance.now() - t0;
+            lagSum += lag;
+            lagCount++;
+            document.getElementById("perfInputLag").textContent =
+              "키 입력 → 다음 프레임: " +
+              lag.toFixed(1) +
+              "ms / 평균 " +
+              (lagSum / lagCount).toFixed(1) +
+              "ms (" +
+              lagCount +
+              "회)";
+          });
+        });
+
+        document.getElementById("btnPerfInfo").addEventListener("click", () => {
+          const nav = performance.getEntriesByType
+            ? performance.getEntriesByType("navigation")[0]
+            : null;
+          if (nav) {
+            log(
+              "navigation — DOM 완료 " +
+                nav.domContentLoadedEventEnd.toFixed(0) +
+                "ms, load 완료 " +
+                nav.loadEventEnd.toFixed(0) +
+                "ms, 전송 " +
+                (nav.transferSize || 0).toLocaleString() +
+                " B"
+            );
+          } else {
+            log("Navigation Timing 정보를 가져올 수 없습니다");
+          }
+          const mem = performance.memory;
+          log(
+            mem
+              ? "JS 힙 — 사용 " +
+                  (mem.usedJSHeapSize / 1048576).toFixed(1) +
+                  "MB / 한도 " +
+                  (mem.jsHeapSizeLimit / 1048576).toFixed(0) +
+                  "MB"
+              : "performance.memory 미지원 (Chromium 계열만 제공)"
+          );
+          log(
+            "화면 — " +
+              screen.width +
+              "x" +
+              screen.height +
+              ", DPR " +
+              window.devicePixelRatio +
+              ", 하드웨어 동시성 " +
+              (navigator.hardwareConcurrency || "?")
+          );
+        });
+
+        document.getElementById("btnPerfThrash").addEventListener("click", () => {
+          const box = document.getElementById("perfScrollBox");
+          const t0 = performance.now();
+          for (let i = 0; i < 100; i++) {
+            box.style.paddingLeft = (i % 10) + "px";
+            void box.offsetWidth;
+          }
+          box.style.paddingLeft = "";
+          log("강제 레이아웃 100회 — " + (performance.now() - t0).toFixed(1) + "ms");
+        });
+      })();
+
+      // 보안 플러그인 (로컬 에이전트 연동)
+      (function () {
+        const log = (m) => rbiLog("secLog", m);
+        const portInput = document.getElementById("secAgentPort");
+        if (!portInput) return;
+        const host = () => "localhost:" + portInput.value;
+        const ms = (t0) => (performance.now() - t0).toFixed(0) + "ms";
+
+        document
+          .getElementById("btnSecPing")
+          .addEventListener("click", async () => {
+            const url = "http://" + host() + "/ping";
+            const t0 = performance.now();
+            try {
+              const res = await fetch(url);
+              log("fetch 성공 " + res.status + " (" + ms(t0) + "): " + (await res.text()));
+            } catch (e) {
+              log("fetch 실패 (" + ms(t0) + "): " + rbiError(e));
+            }
+          });
+
+        document.getElementById("btnSecWs").addEventListener("click", () => {
+          const url = "ws://" + host() + "/ws";
+          const t0 = performance.now();
+          let ws;
+          try {
+            ws = new WebSocket(url);
+          } catch (e) {
+            log("WebSocket 생성 실패: " + rbiError(e));
+            return;
+          }
+          ws.onopen = () => {
+            log("WebSocket 연결 (" + ms(t0) + ")");
+            ws.send("RBI-AGENT-ECHO " + new Date().toISOString());
+          };
+          ws.onmessage = (e) => {
+            log("echo 수신: " + e.data);
+            ws.close();
+          };
+          ws.onerror = () => log("WebSocket 오류 (" + ms(t0) + ")");
+          ws.onclose = (e) => log("WebSocket 종료 code=" + e.code);
+        });
+
+        document.getElementById("btnSecImg").addEventListener("click", () => {
+          const img = new Image();
+          const t0 = performance.now();
+          img.onload = () => log("img 로드 성공 (" + ms(t0) + ")");
+          img.onerror = () => log("img 로드 실패 (" + ms(t0) + ")");
+          img.src = "http://" + host() + "/pixel.gif?" + Date.now();
+        });
+      })();
+
+      // 인쇄
+      (function () {
+        const log = (m) => rbiLog("printLog", m);
+        const btn = document.getElementById("btnPrint");
+        if (!btn) return;
+
+        let beforeprintCount = 0;
+        window.addEventListener("beforeprint", () => {
+          beforeprintCount += 1;
+          log("beforeprint 발생");
+        });
+        window.addEventListener("afterprint", () =>
+          log("afterprint 발생 — 인쇄 창이 닫혔습니다")
+        );
+
+        // window.print() 는 인쇄 창이 닫힐 때까지 블로킹되므로, 호출 전후 로그
+        // 사이의 간격으로 인쇄 창이 실제로 떴는지 짐작할 수 있다.
+        function callPrint() {
+          if (typeof window.print !== "function") {
+            log("window.print 가 함수가 아닙니다 — 차단된 것으로 보입니다");
+            return;
+          }
+          const seen = beforeprintCount;
+          log("window.print() 호출");
+          const t0 = performance.now();
+          try {
+            window.print();
+          } catch (e) {
+            log("window.print() 예외: " + rbiError(e));
+            return;
+          }
+          log("window.print() 반환 (" + (performance.now() - t0).toFixed(0) + "ms)");
+
+          // Chromium 은 인쇄를 아무 경고 없이 버리는 경우가 둘 있다. 페이지에
+          // PDF 플러그인이 있으면 인쇄 대상 프레임을 그 플러그인 프레임으로
+          // 잘못 고르고(crbug 406127877), 프레임 트리가 아직 로딩 중이어도
+          // 무시한다. 둘 중 어느 쪽인지 바로 알 수 있게 남긴다.
+          setTimeout(() => {
+            if (beforeprintCount > seen) return;
+            const pdfs = Array.from(
+              document.querySelectorAll(
+                'embed[type="application/pdf"], object[type="application/pdf"],' +
+                  'embed[src$=".pdf" i], object[data$=".pdf" i]'
+              )
+            ).map((p) => p.getAttribute("src") || p.getAttribute("data") || "(경로 없음)");
+            const frames = Array.from(document.querySelectorAll("iframe")).map(
+              (f) => {
+                let state = "접근 불가(sandbox/교차 출처)";
+                try {
+                  state = f.contentDocument
+                    ? f.contentDocument.readyState
+                    : "contentDocument 없음";
+                } catch (e) {
+                  /* opaque origin */
+                }
+                return (f.getAttribute("src") || "(src 없음)") + "=" + state;
+              }
+            );
+            log(
+              "beforeprint 가 발생하지 않았습니다 — 브라우저가 인쇄를 무시했습니다. " +
+                "문서 상태: " +
+                document.readyState +
+                ", 임베드된 PDF " +
+                pdfs.length +
+                "개" +
+                (pdfs.length ? " [" + pdfs.join(", ") + "]" : "") +
+                ", iframe " +
+                frames.length +
+                "개" +
+                (frames.length ? " [" + frames.join(", ") + "]" : "")
+            );
+            if (pdfs.length) {
+              log(
+                "임베드된 PDF 가 원인일 가능성이 높습니다. Chromium 은 PDF 가 " +
+                  "임베드된 페이지에서 window.print() 를 무시합니다 — " +
+                  "https://issues.chromium.org/issues/406127877 " +
+                  "(브라우저 버그라 페이지에서 고칠 수 없습니다)"
+              );
+            }
+          }, 800);
+        }
+
+        btn.addEventListener("click", callPrint);
+        document
+          .getElementById("btnPrintDelayed")
+          .addEventListener("click", () => {
+            log("8초 후 사용자 활성화가 만료된 상태로 인쇄를 시도합니다");
+            setTimeout(callPrint, RBI_NO_GESTURE_DELAY_MS);
+          });
+      })();
+
+      // 결과 수집: 클릭 기록, 항목별 판정, JSON 내보내기
+      (function () {
+        const count = document.getElementById("rbiResultCount");
+        count.textContent = window.__rbiResults.length;
+
+        // 테스트 영역의 버튼·링크 클릭을 기록한다. 케이스 id 는 요소 id 를 쓰고,
+        // id 가 없으면 화면 문구를 쓴다.
+        document.addEventListener(
+          "click",
+          (e) => {
+            const el = e.target.closest("button, a");
+            if (!el || !el.closest("#rbi, #printerTest, #embedded, #forms")) return;
+            if (el.closest("#rbiResults")) return;
+            const article = el.closest("article, section, fieldset");
+            rbiRecord({
+              type: "click",
+              case: el.id || el.textContent.trim().slice(0, 60),
+              article: article ? article.id : "",
+            });
+          },
+          true
+        );
+
+        // RBI 항목마다 판정 칸을 붙인다. 마지막 판정이 화면에 다시 채워진다.
+        const lastVerdict = {};
+        window.__rbiResults
+          .filter((e) => e.type === "verdict")
+          .forEach((e) => (lastVerdict[e.article] = e));
+        document.querySelectorAll("#rbi > article, #printerTest").forEach((article) => {
+          const p = document.createElement("p");
+          p.className = "verdict";
+          p.innerHTML =
+            "판정: <select><option value=''>미판정</option><option>PASS</option>" +
+            "<option>FAIL</option><option>해당 없음</option></select> " +
+            "메모: <input type='text' size='40'>";
+          const select = p.querySelector("select");
+          const memo = p.querySelector("input");
+          const saved = lastVerdict[article.id];
+          if (saved) {
+            select.value = saved.verdict;
+            memo.value = saved.memo;
+          }
+          const save = () =>
+            rbiRecord({
+              type: "verdict",
+              article: article.id,
+              verdict: select.value,
+              memo: memo.value,
+            });
+          select.addEventListener("change", save);
+          memo.addEventListener("change", save);
+          const footer = article.querySelector(":scope > footer");
+          article.insertBefore(p, footer);
+        });
+
+        document.getElementById("btnRbiResultsSave").addEventListener("click", () => {
+          const report = {
+            page: location.href,
+            userAgent: navigator.userAgent,
+            exportedAt: new Date().toISOString(),
+            results: window.__rbiResults,
+          };
+          const url = URL.createObjectURL(
+            new Blob([JSON.stringify(report, null, 2)], { type: "application/json" })
+          );
+          rbiClickAnchor(url, "rbi-results-" + Date.now() + ".json");
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+        });
+
+        document.getElementById("btnRbiResultsClear").addEventListener("click", () => {
+          if (!confirm("수집한 결과를 모두 지울까요?")) return;
+          window.__rbiResults.length = 0;
+          sessionStorage.removeItem(RBI_RESULTS_KEY);
+          count.textContent = "0";
+          document.querySelectorAll(".log").forEach((box) => (box.textContent = ""));
+          document.querySelectorAll(".verdict select").forEach((s) => (s.value = ""));
+          document.querySelectorAll(".verdict input").forEach((i) => (i.value = ""));
+        });
+      })();
+
+      // 한글 IME 조합 입력
+      (function () {
+        const log = (m) => rbiLog("imeLog", m);
+        const valueEl = document.getElementById("imeValue");
+        ["imeInput", "imeTextarea"].forEach((id) => {
+          const el = document.getElementById(id);
+          ["compositionstart", "compositionupdate", "compositionend"].forEach(
+            (type) =>
+              el.addEventListener(type, (e) =>
+                log(id + " " + type + " data=" + JSON.stringify(e.data))
+              )
+          );
+          el.addEventListener("keydown", (e) =>
+            log(
+              id +
+                " keydown key=" +
+                JSON.stringify(e.key) +
+                " keyCode=" +
+                e.keyCode +
+                " isComposing=" +
+                e.isComposing
+            )
+          );
+          el.addEventListener("input", (e) => {
+            log(
+              id +
+                " input inputType=" +
+                e.inputType +
+                " isComposing=" +
+                e.isComposing +
+                " data=" +
+                JSON.stringify(e.data)
+            );
+            valueEl.textContent = JSON.stringify(el.value);
+          });
+        });
+        document.getElementById("btnImeClear").addEventListener("click", () => {
+          document.getElementById("imeInput").value = "";
+          document.getElementById("imeTextarea").value = "";
+          document.getElementById("imeLog").textContent = "";
+          valueEl.textContent = "-";
+        });
+      })();
+
+      // 키보드 단축키 로거
+      (function () {
+        const log = (m) => rbiLog("keyLog", m);
+        const target = document.getElementById("keyTarget");
+        const wholeDoc = document.getElementById("keyWholeDoc");
+        function describe(e) {
+          const mods = ["ctrl", "shift", "alt", "meta"]
+            .filter((m) => e[m + "Key"])
+            .join("+");
+          return (
+            e.type +
+            " " +
+            (mods ? mods + "+" : "") +
+            e.key +
+            " (code=" +
+            e.code +
+            ")"
+          );
+        }
+        ["keydown", "keyup"].forEach((type) =>
+          // capture 단계에서 받아 다른 핸들러보다 먼저 기록한다.
+          window.addEventListener(
+            type,
+            (e) => {
+              if (wholeDoc.checked || target.contains(e.target)) log(describe(e));
+            },
+            true
+          )
+        );
+      })();
+
+      // JS 대화상자 · beforeunload
+      (function () {
+        const log = (m) => rbiLog("dlgLog", m);
+        const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
+        on("btnDlgAlert", () => {
+          alert("RBI alert 테스트입니다. 한글/English/123");
+          log("alert 닫힘");
+        });
+        on("btnDlgAlertLong", () => {
+          alert("긴 문구 테스트 ".repeat(40) + "\n\n끝까지 보이면 정상입니다.");
+          log("긴 alert 닫힘");
+        });
+        on("btnDlgConfirm", () => {
+          log("confirm 반환값: " + confirm("확인을 누르면 true, 취소를 누르면 false 입니다."));
+        });
+        on("btnDlgPrompt", () => {
+          const r = prompt("이름을 입력하세요 (한글 입력 확인)", "홍길동");
+          log("prompt 반환값: " + (r === null ? "null (취소)" : JSON.stringify(r)));
+        });
+
+        function onBeforeUnload(e) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+        document.getElementById("dlgBeforeUnload").addEventListener("change", (e) => {
+          if (e.target.checked) {
+            window.addEventListener("beforeunload", onBeforeUnload);
+            log("beforeunload 핸들러 등록");
+          } else {
+            window.removeEventListener("beforeunload", onBeforeUnload);
+            log("beforeunload 핸들러 해제");
+          }
+        });
+      })();
+
+      // 사이트 이동 · History API
+      (function () {
+        const log = (m) => rbiLog("navLog", m);
+        const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
+        let step = 0;
+        const now = () => " 현재 주소: " + location.href;
+
+        on("btnNavCustom", () => {
+          const url = document.getElementById("navCustomUrl").value.trim();
+          if (!/^https?:\/\//i.test(url)) {
+            log("http:// 또는 https:// 로 시작하는 주소를 입력하세요");
+            return;
+          }
+          const w = window.open(url, "_blank");
+          log("직접 입력 주소로 이동: " + url + (w ? "" : " (팝업 차단됨)"));
+        });
+        on("btnNavPush", () => {
+          step += 1;
+          history.pushState({ step }, "", "?rbi-history=" + step + location.hash);
+          log("pushState step=" + step + now());
+        });
+        on("btnNavReplace", () => {
+          history.replaceState({ step, replaced: true }, "", "?rbi-history=replaced-" + step + location.hash);
+          log("replaceState" + now());
+        });
+        on("btnNavHash", () => {
+          // 해시를 바꾸면 그 앵커로 스크롤되므로 이 항목의 id 를 쓴다.
+          location.hash = location.hash === "#rbi__navigation" ? "#navLog" : "#rbi__navigation";
+          log("해시 변경" + now());
+        });
+        on("btnNavBack", () => {
+          log("history.back() 호출");
+          history.back();
+        });
+        on("btnNavForward", () => {
+          log("history.forward() 호출");
+          history.forward();
+        });
+        window.addEventListener("popstate", (e) =>
+          log("popstate state=" + JSON.stringify(e.state) + now())
+        );
+        window.addEventListener("hashchange", () => log("hashchange" + now()));
+      })();
+    </script>
+  </body>
+</html>
