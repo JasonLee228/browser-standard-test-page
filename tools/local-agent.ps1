@@ -3,7 +3,7 @@
 # 국내 보안 플러그인(키보드보안, 인증서, DRM 에이전트 등)은 대부분 로컬 PC 에
 # 상주하며 페이지 JS 가 http://localhost:<port> 나 ws://localhost:<port> 로
 # 접속하는 방식이다. 이 스크립트가 그 에이전트 역할을 해서 index.html 의
-# #rbi__security-plugin 항목이 접속을 시도할 대상을 만든다.
+# #bst__security-plugin 항목이 접속을 시도할 대상을 만든다.
 #
 #   GET /ping       JSON 응답 (CORS 허용)
 #   GET /pixel.gif  1x1 GIF (CORS 와 무관한 접속 확인용)

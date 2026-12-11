@@ -5,9 +5,8 @@
 - 저장소: [JasonLee228/browser-standard-test-page](https://github.com/JasonLee228/browser-standard-test-page)
 - 페이지: <https://jasonlee228.github.io/browser-standard-test-page/>
 
-브라우저와 원격 브라우저 격리(RBI, Remote Browser Isolation) 환경에서 HTML 페이지의
-표준 동작과 정책(클립보드, 키보드, 우클릭, 인쇄, 다운로드, 업로드, 팝업, 사이트 이동
-등)을 확인하기 위한 테스트 페이지입니다.
+여러 브라우저 환경에서 HTML 페이지의 표준 동작과 보안 정책(클립보드, 키보드, 우클릭,
+인쇄, 다운로드, 업로드, 팝업, 사이트 이동 등)을 확인하기 위한 테스트 페이지입니다.
 
 원본 [mainmethod0126/html-test-page](https://github.com/mainmethod0126/html-test-page)
 (Copyright (c) 2024 WooSub Shin (mainmethod0126), MIT License)를 바탕으로 동작

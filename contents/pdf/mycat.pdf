@@ -9,10 +9,10 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
 endobj
 4 0 obj
-<< /Length 111 >>
+<< /Length 119 >>
 stream
 BT /F1 24 Tf 72 720 Td (mycat.pdf sample) Tj ET
-BT /F1 12 Tf 72 690 Td (RBI HTML test page - sample PDF) Tj ET
+BT /F1 12 Tf 72 690 Td (Browser Standard Test Page - sample PDF) Tj ET
 endstream
 endobj
 5 0 obj
@@ -25,9 +25,9 @@ xref
 0000000058 00000 n 
 0000000115 00000 n 
 0000000241 00000 n 
-0000000402 00000 n 
+0000000410 00000 n 
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-472
+480
 %%EOF

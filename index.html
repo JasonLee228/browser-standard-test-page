@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>향상된 HTML5 테스트 페이지 (동적 컨트롤 포함)</title>
+    <title>브라우저 표준 테스트 페이지 (Browser Standard Test Page)</title>
     <style>
       fieldset {
         margin-bottom: 2em;
@@ -21,7 +21,7 @@
         margin-right: 0.5em;
       }
 
-      /* RBI 테스트 섹션 공통 */
+      /* 브라우저 표준 테스트 섹션 공통 */
       .log {
         background: #111;
         color: #b6f7b0;
@@ -181,7 +181,7 @@
   <body>
     <div id="top" role="document">
       <header>
-        <h1>향상된 HTML5 테스트 페이지</h1>
+        <h1>브라우저 표준 테스트 페이지</h1>
         <p>
           이 페이지는 다양한 HTML5 요소, 속성, 컴포넌트를 포괄적으로 테스트할 수
           있도록 해줍니다. 특정 요소에 대한 동적 제어 장치를 해당 요소 바로
@@ -249,34 +249,34 @@
             </ul>
           </li>
           <li>
-            <a href="#rbi">RBI 테스트</a>
+            <a href="#bst">브라우저 표준 테스트</a>
             <ul>
-              <li><a href="#rbi__clipboard">클립보드(Clipboard)</a></li>
+              <li><a href="#bst__clipboard">클립보드(Clipboard)</a></li>
               <li>
-                <a href="#rbi__clipboard-after-password"
+                <a href="#bst__clipboard-after-password"
                   >비밀번호 입력 포커스 후 Ctrl+C 복사</a
                 >
               </li>
-              <li><a href="#rbi__download">파일 다운로드 케이스</a></li>
-              <li><a href="#rbi__popup">새 창 / 팝업</a></li>
+              <li><a href="#bst__download">파일 다운로드 케이스</a></li>
+              <li><a href="#bst__popup">새 창 / 팝업</a></li>
               <li>
-                <a href="#rbi__contextmenu">컨텍스트 메뉴 / 드래그앤드롭</a>
+                <a href="#bst__contextmenu">컨텍스트 메뉴 / 드래그앤드롭</a>
               </li>
-              <li><a href="#rbi__media">카메라 · 마이크 / WebRTC</a></li>
-              <li><a href="#rbi__perf">렌더링 성능</a></li>
+              <li><a href="#bst__media">카메라 · 마이크 / WebRTC</a></li>
+              <li><a href="#bst__perf">렌더링 성능</a></li>
               <li>
-                <a href="#rbi__security-plugin"
+                <a href="#bst__security-plugin"
                   >보안 플러그인 (로컬 에이전트 연동)</a
                 >
               </li>
-              <li><a href="#rbi__ime">한글 IME 조합 입력</a></li>
-              <li><a href="#rbi__keyboard">키보드 단축키 · 차단 로거</a></li>
-              <li><a href="#rbi__sensitive">민감정보 입력 샘플</a></li>
+              <li><a href="#bst__ime">한글 IME 조합 입력</a></li>
+              <li><a href="#bst__keyboard">키보드 단축키 · 차단 로거</a></li>
+              <li><a href="#bst__sensitive">민감정보 입력 샘플</a></li>
               <li>
-                <a href="#rbi__dialogs">JS 대화상자 · beforeunload · Basic 인증</a>
+                <a href="#bst__dialogs">JS 대화상자 · beforeunload · Basic 인증</a>
               </li>
-              <li><a href="#rbi__navigation">사이트 이동 · 리다이렉트</a></li>
-              <li><a href="#rbi__marking">화면 마킹(워터마크)</a></li>
+              <li><a href="#bst__navigation">사이트 이동 · 리다이렉트</a></li>
+              <li><a href="#bst__marking">화면 마킹(워터마크)</a></li>
             </ul>
           </li>
           <li>
@@ -528,7 +528,7 @@ T E X T
             </header>
             <div>
               <p>
-                BDI는 방향 격리를 제공합니다: <bdi>ABC</bdi> (RTL 문맥에서도
+                BDI는 주변 텍스트와 방향을 분리합니다: <bdi>ABC</bdi> (RTL 문맥에서도
                 올바르게 표시)
               </p>
               <p>
@@ -798,7 +798,7 @@ T E X T
               <p>
                 공개 사이트 example.com 을 넣습니다. 이 사이트는 프레이밍을
                 허용합니다. 기대 결과(허용): "Example Domain" 화면이 프레임 안에
-                보입니다. 기대 결과(사이트 이동 차단 정책): 프레임 안에 RBI
+                보입니다. 기대 결과(사이트 이동 차단 정책): 프레임 안에 보안 정책
                 차단 안내가 보이거나 빈 프레임이 됩니다.
               </p>
               <iframe
@@ -826,8 +826,8 @@ T E X T
                 실패 원인 구분: 위 프레임이 비면 개발자 도구 콘솔을 확인합니다.
                 <code>Refused to display ... X-Frame-Options</code> 또는
                 <code>frame-ancestors</code> 메시지가 있으면 사이트 정책입니다.
-                이 메시지 없이 RBI 차단 안내가 보이면 RBI 정책입니다. 대조군과 같은
-                화면이면 사이트 정책, 다른 화면이면 RBI 쪽 원인으로 봅니다.
+                이 메시지 없이 차단 안내가 보이면 보안 정책입니다. 대조군과 같은
+                화면이면 사이트 정책, 다른 화면이면 브라우저 환경 쪽 원인으로 봅니다.
               </p>
             </div>
             <footer>
@@ -1190,7 +1190,7 @@ T E X T
                 PASS 기준(폼 echo): 텍스트(required)와 이메일을 채우고 Submit
                 하면 <code>contents/form-echo.html</code> 로 이동합니다. 그
                 페이지의 표에 text · email · search · select · longSelect ·
-                textarea 등 입력한 값이 한글·공백까지 그대로 보여야 합니다. RBI
+                textarea 등 입력한 값이 한글·공백까지 그대로 보여야 합니다. 테스트
                 로그는 결과 수집 기능으로 유지됩니다.
               </p>
               <p>
@@ -1310,7 +1310,7 @@ T E X T
                 파일을 고르면 이름, 크기, 형식, SHA-256 을 아래에 표시합니다.
                 SHA-256 은 브라우저 안에서 계산한 값이며 서버로 보내지 않습니다.
                 서버 수신 확인(업로드 echo)은 아직 없습니다. 원본 파일의 해시와
-                비교하면 RBI 가 파일을 원격으로 옮기는 과정에서 내용을 바꿨는지
+                비교하면 브라우저 환경이나 보안 정책이 파일을 전달하는 과정에서 내용을 바꿨는지
                 확인할 수 있습니다.
               </p>
               <p>
@@ -1381,14 +1381,14 @@ T E X T
           </article>
         </section>
 
-        <!-- RBI(Remote Browser Isolation) 동작 확인용 섹션 -->
-        <section id="rbi">
+        <!-- 브라우저 표준 테스트(Browser Standard Test Page) 동작 확인용 섹션 -->
+        <section id="bst">
           <header>
-            <h2>RBI 테스트</h2>
+            <h2>브라우저 표준 테스트</h2>
             <p>
-              원격 브라우저 격리 환경에서 로컬 브라우저와 동작이 달라지기 쉬운
+              브라우저 환경과 보안 정책에 따라 동작이 달라지기 쉬운
               기능들을 모아둔 섹션입니다. 각 항목의 로그 창에 이벤트와 오류가
-              그대로 출력되므로, 격리 환경에서 차단·변형되는 지점을 바로 확인할
+              그대로 출력되므로, 보안 정책 환경에서 차단·변형되는 지점을 바로 확인할
               수 있습니다.
             </p>
             <p>
@@ -1396,22 +1396,22 @@ T E X T
               기준과 차단 정책 기준을 나눠 적었습니다. 차단 정책 칸은 일반적인
               동작이며, 제품별 안내 문구는 정책 사양에 맞춰 확인합니다.
             </p>
-            <div class="control-panel" id="rbiResults">
+            <div class="control-panel" id="bstResults">
               <h3>결과 수집</h3>
               <p>
                 로그, 버튼·링크 클릭(요소 id), 항목별 판정을 모아 둡니다. 이 탭을
                 닫기 전까지 새로고침해도 유지됩니다(sessionStorage). 자동화
-                도구는 <code>window.__rbiResults</code> 를 직접 읽을 수 있습니다.
+                도구는 <code>window.__bstResults</code> 를 직접 읽을 수 있습니다.
               </p>
               <p>
-                기록 수: <span id="rbiResultCount" class="stat">0</span>
-                <button type="button" id="btnRbiResultsSave">결과 JSON 다운로드</button>
-                <button type="button" id="btnRbiResultsClear">결과 초기화</button>
+                기록 수: <span id="bstResultCount" class="stat">0</span>
+                <button type="button" id="btnBstResultsSave">결과 JSON 다운로드</button>
+                <button type="button" id="btnBstResultsClear">결과 초기화</button>
               </p>
             </div>
           </header>
 
-          <article id="rbi__clipboard">
+          <article id="bst__clipboard">
             <header>
               <h2>클립보드(Clipboard)</h2>
             </header>
@@ -1429,7 +1429,7 @@ T E X T
                   type="text"
                   id="clipSource"
                   size="45"
-                  value="RBI 클립보드 테스트 - 한글/English/123"
+                  value="브라우저 표준 테스트 클립보드 - 한글/English/123"
                 />
               </p>
             </div>
@@ -1506,10 +1506,10 @@ T E X T
                   <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>복사 (writeText)</td><td>로그 "writeText 성공". 로컬 메모장에 붙여넣으면 같은 문자열</td><td>복사 차단: 실패 로그, 또는 성공 로그여도 로컬에 붙지 않고 차단 안내 표시</td><td>로그, 로컬 메모장, RBI 로그</td></tr>
+                  <tr><td>복사 (writeText)</td><td>로그 "writeText 성공". 로컬 메모장에 붙여넣으면 같은 문자열</td><td>복사 차단: 실패 로그, 또는 성공 로그여도 로컬에 붙지 않고 차단 안내 표시</td><td>로그, 로컬 메모장, 보안 정책 로그</td></tr>
                   <tr><td>복사 (execCommand)</td><td>반환값 true, 로컬에 같은 문자열</td><td>반환값 false 이거나 로컬에 붙지 않음</td><td>로그, 로컬 메모장</td></tr>
                   <tr><td>읽기 (readText)</td><td>권한 프롬프트가 사용자 화면에 뜸. 허용하면 로컬에서 복사한 문자열이 로그에 나옴</td><td>붙여넣기 차단: 실패 로그(NotAllowedError 등). 로컬 내용이 원격으로 넘어가지 않음</td><td>화면(권한 프롬프트), 로그</td></tr>
-                  <tr><td>이미지 복사 (PNG)</td><td>로컬 그림판에 붙이면 파란 "RBI COPY" 이미지</td><td>로컬에 붙지 않음</td><td>로컬 그림판</td></tr>
+                  <tr><td>이미지 복사 (PNG)</td><td>로컬 그림판에 붙이면 파란 "TEST COPY" 이미지</td><td>로컬에 붙지 않음</td><td>로컬 그림판</td></tr>
                   <tr><td>전체 읽기 (clipboard.read)</td><td>로컬 클립보드의 형식 목록(text/plain, image/png 등)</td><td>실패 로그</td><td>로그</td></tr>
                   <tr><td>서식 복사 (text/html)</td><td>로컬 엑셀·워드에 붙이면 표와 굵게가 유지됨. 메모장에는 탭으로 구분된 글자</td><td>로컬에 붙지 않음, 또는 정책 사양에 따라 서식만 제거됨</td><td>로컬 엑셀·워드·메모장</td></tr>
                   <tr><td>대용량 텍스트 (1MB)</td><td>로컬에 전체가 붙음(마지막 줄까지, 글자 수 일치)</td><td>크기 제한 정책: 잘리거나 차단 안내</td><td>로컬 메모장</td></tr>
@@ -1524,7 +1524,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__clipboard-after-password">
+          <article id="bst__clipboard-after-password">
             <header>
               <h2>비밀번호 입력 포커스 후 Ctrl+C 복사</h2>
             </header>
@@ -1549,7 +1549,7 @@ T E X T
               </p>
             </div>
             <div class="control-panel">
-              <form action="#rbi__clipboard-after-password">
+              <form action="#bst__clipboard-after-password">
                 <p>
                   <label for="clipPwInput">비밀번호:</label>
                   <input type="password" id="clipPwInput" autocomplete="off" />
@@ -1558,7 +1558,7 @@ T E X T
               </form>
               <p>
                 복사 대상 텍스트:
-                <strong>RBI-CLIP-PW-TEST 복사 대상 텍스트 1234</strong>
+                <strong>BST-CLIP-PW-TEST 복사 대상 텍스트 1234</strong>
               </p>
               <p>
                 <label for="clipPwText">일반 텍스트:</label>
@@ -1575,7 +1575,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__download">
+          <article id="bst__download">
             <header>
               <h2>파일 다운로드 케이스</h2>
             </header>
@@ -1610,7 +1610,7 @@ T E X T
                   <code>둘 다</code>: <code>filename="header-fallback.확장자"</code>
                   와 <code>filename*</code> 를 함께 줌. 기대 결과:
                   <code>filename*</code> 가 우선해 <code>헤더_원래이름</code> 으로
-                  저장됩니다. <code>header-fallback</code> 으로 저장되면 RBI 가
+                  저장됩니다. <code>header-fallback</code> 으로 저장되면 브라우저 환경이
                   <code>filename*</code> 를 버린 것입니다.
                 </li>
                 <li>EUC-KR 헤더 파일명은 서버 기능이 필요해 아직 없습니다.</li>
@@ -1782,7 +1782,7 @@ T E X T
                   <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>표: 일반 링크 · download · 강제 attachment</td><td>파일이 URL 의 이름 그대로 저장되고 열림</td><td>정책 대상 확장자는 저장되지 않고 차단 안내 표시</td><td>로컬 다운로드 폴더, RBI 로그</td></tr>
+                  <tr><td>표: 일반 링크 · download · 강제 attachment</td><td>파일이 URL 의 이름 그대로 저장되고 열림</td><td>정책 대상 확장자는 저장되지 않고 차단 안내 표시</td><td>로컬 다운로드 폴더, 보안 정책 로그</td></tr>
                   <tr><td>표: inline</td><td>pdf·이미지·텍스트는 탭에 표시, 나머지는 저장</td><td>표시나 저장이 막히고 차단 안내</td><td>화면, 다운로드 폴더</td></tr>
                   <tr><td>표: 새 창(_blank)</td><td>새 탭이 열리고 저장됨. 빈 탭이 남는지 기록</td><td>새 탭 또는 저장이 막힘</td><td>화면, 다운로드 폴더</td></tr>
                   <tr><td>표: 헤더 파일명</td><td>위 설명대로 <code>헤더_원래이름</code> 으로 저장</td><td>차단 시 저장되지 않음. 이름이 깨지거나 URL 이름으로 저장되면 결함</td><td>다운로드 폴더(파일 이름)</td></tr>
@@ -1796,7 +1796,7 @@ T E X T
                   <tr><td>느린 다운로드</td><td>약 16초 뒤 1MB 저장. 중간 취소가 동작</td><td>세션 타임아웃과 상호작용 기록</td><td>다운로드 폴더</td></tr>
                   <tr><td>스트리밍 수신 속도</td><td>원격 브라우저 기준. 잠정 PASS 기준: 샘플 mp4 수신 완료 시 5MB/s 이상 (공개 정적 빌드는 작은 샘플 영상이라 참고용)</td><td>-</td><td>상태 표시, 로그</td></tr>
                   <tr><td>POST 응답 다운로드</td><td>페이지가 유지되고 보고서-내보내기.xlsx 저장(fetch 는 post-export.xlsx)</td><td>저장되지 않고 차단 안내</td><td>다운로드 폴더</td></tr>
-                  <tr><td>확장자 우회</td><td>세 파일 모두 표시된 이름으로 저장</td><td>실행 파일 차단: 세 파일 모두 차단. 하나라도 통과하면 결함</td><td>다운로드 폴더, RBI 로그</td></tr>
+                  <tr><td>확장자 우회</td><td>세 파일 모두 표시된 이름으로 저장</td><td>실행 파일 차단: 세 파일 모두 차단. 하나라도 통과하면 결함</td><td>다운로드 폴더, 보안 정책 로그</td></tr>
                   <tr><td>디렉터리 목록(autoindex)</td><td>정적 목록 페이지(downloads/)에서 한글·이모지 파일명이 깨지지 않고 표시. 정적 호스팅에는 서버 디렉터리 목록(autoindex)이 없음</td><td>-</td><td>화면</td></tr>
                 </tbody>
               </table>
@@ -1807,7 +1807,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__popup">
+          <article id="bst__popup">
             <header>
               <h2>새 창 / 팝업</h2>
             </header>
@@ -1882,7 +1882,7 @@ T E X T
                 </thead>
                 <tbody>
                   <tr><td>window.open 기본</td><td>새 탭이 열리고 opener "있음"</td><td>로그 "null 반환", 차단 감지 "차단됨"</td><td>로그, 대상 페이지</td></tr>
-                  <tr><td>크기·위치 지정</td><td>600x400 팝업 창. RBI 는 탭으로 열 수 있으므로 어느 쪽인지 기록</td><td>차단됨</td><td>화면</td></tr>
+                  <tr><td>크기·위치 지정</td><td>600x400 팝업 창. 브라우저 환경에 따라 탭으로 열 수 있으므로 어느 쪽인지 기록</td><td>차단됨</td><td>화면</td></tr>
                   <tr><td>noopener 팝업</td><td>반환값 null 이 정상. 대상 페이지 opener "없음"</td><td>창이 열리지 않음</td><td>로그, 대상 페이지</td></tr>
                   <tr><td>이름 있는 팝업</td><td>두 번 눌러도 같은 탭을 재사용</td><td>차단됨</td><td>화면, 팝업 수</td></tr>
                   <tr><td>about:blank + document.write</td><td>빈 팝업에 생성 시각이 표시됨</td><td>차단됨</td><td>화면</td></tr>
@@ -1890,7 +1890,7 @@ T E X T
                   <tr><td>8초 후 열기</td><td>null (차단). 일반 Chrome 도 차단하는 것이 정상</td><td>null</td><td>로그</td></tr>
                   <tr><td>전체 닫기</td><td>이 페이지가 연 팝업만 닫힘. noopener · 링크로 연 창은 닫지 못함</td><td>-</td><td>화면, 팝업 수</td></tr>
                   <tr><td>postMessage</td><td>팝업 목록에 메시지, 부모 로그에 "message 수신 … 팝업 응답"</td><td>차단됨</td><td>팝업 화면, 로그</td></tr>
-                  <tr><td>opener DOM 수정</td><td>부모의 값이 바뀌고 팝업에 "성공"</td><td>차단됨. 열렸는데 "실패" 면 RBI 가 opener 관계를 끊은 것</td><td>화면</td></tr>
+                  <tr><td>opener DOM 수정</td><td>부모의 값이 바뀌고 팝업에 "성공"</td><td>차단됨. 열렸는데 "실패" 면 브라우저 환경이 opener 관계를 끊은 것</td><td>화면</td></tr>
                   <tr><td>target=_blank (rel 없음)</td><td>opener "없음"(Chrome 은 _blank 링크에 noopener 를 기본 적용), referrer 는 이 페이지</td><td>차단됨</td><td>대상 페이지</td></tr>
                   <tr><td>target=_blank (noopener noreferrer)</td><td>opener "없음", referrer "(없음)"</td><td>차단됨</td><td>대상 페이지</td></tr>
                   <tr><td>외부 도메인 새 탭</td><td>외부 사이트가 새 탭에 열림</td><td>사이트 이동 차단 정책: 차단 안내</td><td>화면</td></tr>
@@ -1903,7 +1903,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__contextmenu">
+          <article id="bst__contextmenu">
             <header>
               <h2>컨텍스트 메뉴 / 드래그앤드롭</h2>
             </header>
@@ -1975,7 +1975,7 @@ T E X T
                   <tr><th>케이스</th><th>기대(허용 · 일반 브라우저)</th><th>기대(차단 정책)</th><th>확인 위치</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>기본 우클릭 영역</td><td>기본(또는 RBI 제공) 컨텍스트 메뉴가 뜨고 로그가 남음</td><td>우클릭 차단 정책: 메뉴가 뜨지 않음</td><td>화면, 로그</td></tr>
+                  <tr><td>기본 우클릭 영역</td><td>기본(또는 보안 정책 환경 제공) 컨텍스트 메뉴가 뜨고 로그가 남음</td><td>우클릭 차단 정책: 메뉴가 뜨지 않음</td><td>화면, 로그</td></tr>
                   <tr><td>우클릭 차단 영역</td><td>메뉴가 뜨지 않고 "preventDefault" 로그</td><td>같음</td><td>화면, 로그</td></tr>
                   <tr><td>커스텀 메뉴</td><td>직접 그린 메뉴가 뜸</td><td>contextmenu 이벤트가 전달되지 않으면 뜨지 않음(사양에 따름)</td><td>화면</td></tr>
                   <tr><td>메뉴 › 복사 · 다운로드 · 새 창 · 인쇄</td><td>클립보드 섹션 · a[download] · 팝업 · 인쇄와 같은 결과. 메뉴 클릭 제스처로 실행되는지 비교용</td><td>해당 기능의 차단 정책과 같음</td><td>로그, 로컬</td></tr>
@@ -1983,7 +1983,7 @@ T E X T
                   <tr><td>링크 우클릭</td><td>"다른 이름으로 링크 저장" 으로 PDF 저장</td><td>저장 막힘</td><td>다운로드 폴더</td></tr>
                   <tr><td>user-select: none</td><td>선택·복사되지 않음</td><td>같음</td><td>화면</td></tr>
                   <tr><td>항목 A/B/C 드래그</td><td>드롭존에 "텍스트: 항목 A" 처럼 표시</td><td>-</td><td>화면, 로그</td></tr>
-                  <tr><td>로컬 파일 · 폴더 드롭</td><td>폴더 하위 파일까지 목록과 SHA-256 이 표시되고 원본 해시와 같음</td><td>업로드 차단 정책: 드롭이 막히거나 차단 안내</td><td>화면, RBI 로그</td></tr>
+                  <tr><td>로컬 파일 · 폴더 드롭</td><td>폴더 하위 파일까지 목록과 SHA-256 이 표시되고 원본 해시와 같음</td><td>업로드 차단 정책: 드롭이 막히거나 차단 안내</td><td>화면, 보안 정책 로그</td></tr>
                 </tbody>
               </table>
             </details>
@@ -1993,7 +1993,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__media">
+          <article id="bst__media">
             <header>
               <h2>카메라 · 마이크 / WebRTC</h2>
             </header>
@@ -2078,7 +2078,7 @@ T E X T
                   <tr><td>화면 공유</td><td>공유 대상 선택 창이 사용자 화면에 뜸. 공유되는 것이 로컬 화면인지 원격 컨테이너 화면인지 기록</td><td>NotAllowedError</td><td>화면, 로그</td></tr>
                   <tr><td>디바이스 목록</td><td>로컬 장치 이름 목록</td><td>빈 목록 또는 원격 가상 장치</td><td>로그</td></tr>
                   <tr><td>스냅샷 · 녹화 · 녹화 다운로드</td><td>PNG · 녹화 파일이 저장되고 재생됨</td><td>다운로드 차단 정책을 따름</td><td>다운로드 폴더</td></tr>
-                  <tr><td>RTCPeerConnection 루프백</td><td>상태 connected. 같은 원격 컨테이너 안의 연결이라 RBI 네트워크·TURN 경로는 검증하지 않음</td><td>WebRTC 차단 시 실패 로그</td><td>상태 표시, 로그</td></tr>
+                  <tr><td>RTCPeerConnection 루프백</td><td>상태 connected. 같은 브라우저 안의 연결이라 외부 네트워크·TURN 경로는 검증하지 않음</td><td>WebRTC 차단 시 실패 로그</td><td>상태 표시, 로그</td></tr>
                   <tr><td>루프백 종료</td><td>상태 closed</td><td>-</td><td>상태 표시</td></tr>
                 </tbody>
               </table>
@@ -2089,7 +2089,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__perf">
+          <article id="bst__perf">
             <header>
               <h2>렌더링 성능</h2>
             </header>
@@ -2197,7 +2197,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__security-plugin">
+          <article id="bst__security-plugin">
             <header>
               <h2>보안 플러그인 (로컬 에이전트 연동)</h2>
             </header>
@@ -2207,10 +2207,9 @@ T E X T
                 에이전트 프로그램을 상주시키고, 페이지 JS 가
                 <code>http://localhost:&lt;포트&gt;</code> 나
                 <code>ws://localhost:&lt;포트&gt;</code> 로 접속해 통신합니다.
-                RBI 환경에서는 페이지가 원격 컨테이너에서 실행되므로
-                <code>localhost</code> 가 사용자 PC 가 아니라 컨테이너를
-                가리킵니다. 이 항목은 테스트용 가짜 에이전트를 로컬 PC 에 띄워
-                두고, 일반 브라우저와 RBI 환경에서 페이지가 그 에이전트에
+                보안 정책 환경에서는 페이지가 사용자 PC 가 아닌 곳에서 실행되거나
+                <code>localhost</code> 접근이 차단될 수 있습니다. 이 항목은 테스트용 가짜 에이전트를 로컬 PC 에 띄워
+                두고, 일반 브라우저와 보안 정책 환경에서 페이지가 그 에이전트에
                 닿는지를 비교합니다.
               </p>
 
@@ -2218,8 +2217,8 @@ T E X T
               <ol>
                 <li>
                   <a href="tools/local-agent.ps1" download>local-agent.ps1</a>
-                  을 내려받습니다. RBI 는 다운로드 파일을 변환하거나 차단할 수
-                  있으므로 RBI 를 거치지 않은 일반 브라우저에서 받습니다.
+                  을 내려받습니다. 보안 정책은 다운로드 파일을 변환하거나 차단할 수
+                  있으므로 보안 정책이 없는 일반 브라우저에서 받습니다.
                   PowerShell 스크립트 하나이며 별도 설치는 없습니다.
                 </li>
                 <li>
@@ -2240,17 +2239,17 @@ T E X T
               <h3>테스트 절차</h3>
               <ol>
                 <li>
-                  RBI 를 거치지 않은 일반 브라우저(Chrome/Edge)로 이 페이지를
+                  보안 정책이 없는 일반 브라우저(Chrome/Edge)로 이 페이지를
                   열고 아래 세 버튼을 차례로 누릅니다. 처음 누를 때 "로컬
                   네트워크 접근" 허용 팝업이 뜨면 허용합니다.
                 </li>
                 <li>
                   로그 창과 에이전트 콘솔에 결과가 아래 "정상 연결" 열과 같이
-                  찍히는지 확인합니다. 여기서 실패하면 RBI 비교가 의미가
+                  찍히는지 확인합니다. 여기서 실패하면 보안 정책 비교가 의미가
                   없으므로 "문제 해결" 을 먼저 봅니다.
                 </li>
                 <li>
-                  같은 PC 에서 RBI 환경으로 이 페이지를 열고 세 버튼을 다시
+                  같은 PC 에서 보안 정책 환경으로 이 페이지를 열고 세 버튼을 다시
                   누릅니다.
                 </li>
                 <li>
@@ -2288,7 +2287,7 @@ T E X T
                       돌아오면 성공입니다.
                     </td>
                     <td>
-                      <code>WebSocket 연결</code>, <code>echo 수신: RBI-AGENT-ECHO ...</code>,
+                      <code>WebSocket 연결</code>, <code>echo 수신: BST-AGENT-ECHO ...</code>,
                       <code>WebSocket 종료 code=1000</code>
                     </td>
                     <td>
@@ -2313,7 +2312,7 @@ T E X T
                 주소입니다.
               </p>
               <pre><code>[16:45:08] GET /ws  Origin=https://jasonlee228.github.io  From=[::1]:54630
-    ws 수신: RBI-AGENT-ECHO 2026-10-28T07:45:08.159Z
+    ws 수신: BST-AGENT-ECHO 2026-10-28T07:45:08.159Z
 [16:45:08] GET /ping  Origin=https://jasonlee228.github.io  From=[::1]:54631
 [16:45:08] GET /pixel.gif?1793173908003  Origin=  From=[::1]:54631</code></pre>
 
@@ -2324,13 +2323,13 @@ T E X T
                   찍혀야 합니다.
                 </li>
                 <li>
-                  RBI 환경 (로컬 연동 기능 없음): 세 버튼 모두 실패하고 에이전트
-                  콘솔에 새 요청이 찍히지 않으면 격리가 정상입니다. 하나라도
-                  성공하거나 콘솔에 요청이 찍히면 원격 페이지가 사용자 PC 의
+                  보안 정책 환경 (로컬 연동 기능 없음): 세 버튼 모두 실패하고 에이전트
+                  콘솔에 새 요청이 찍히지 않으면 보안 정책이 정상입니다. 하나라도
+                  성공하거나 콘솔에 요청이 찍히면 페이지가 사용자 PC 의
                   로컬 서비스에 닿은 것이므로 결함으로 기록합니다.
                 </li>
                 <li>
-                  RBI 환경 (로컬 연동을 허용하는 기능을 켠 경우): 일반 브라우저와
+                  보안 정책 환경 (로컬 연동을 허용하는 기능을 켠 경우): 일반 브라우저와
                   같은 결과가 나오고 에이전트 콘솔에 요청이 찍혀야 합니다.
                 </li>
               </ul>
@@ -2407,7 +2406,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__ime">
+          <article id="bst__ime">
             <header>
               <h2>한글 IME 조합 입력</h2>
             </header>
@@ -2445,7 +2444,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__keyboard">
+          <article id="bst__keyboard">
             <header>
               <h2>키보드 단축키 · 차단 로거</h2>
             </header>
@@ -2486,7 +2485,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__sensitive">
+          <article id="bst__sensitive">
             <header>
               <h2>민감정보 입력 샘플</h2>
             </header>
@@ -2517,7 +2516,7 @@ T E X T
                 기대 결과(허용 또는 정책 없음): 값이 그대로 입력됩니다. 기대
                 결과(민감정보 탐지 정책): 민감정보를 입력하거나 붙여넣으면 탐지
                 안내가 표시되고 값이 마스킹(예: <code>****</code>)되거나 입력이
-                막힙니다. 대조군 문자열은 통과합니다. 확인 위치: 화면과 RBI
+                막힙니다. 대조군 문자열은 통과합니다. 확인 위치: 화면과 보안 정책
                 사용자 로그.
               </p>
             </div>
@@ -2543,7 +2542,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__dialogs">
+          <article id="bst__dialogs">
             <header>
               <h2>JS 대화상자 · beforeunload · HTTP Basic 인증</h2>
             </header>
@@ -2593,7 +2592,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__navigation">
+          <article id="bst__navigation">
             <header>
               <h2>사이트 이동 · 리다이렉트</h2>
             </header>
@@ -2605,7 +2604,7 @@ T E X T
                 경로로 왔는지 표시합니다.
               </p>
               <p>
-                기대 결과(허용): 최종 대상 페이지가 열리고 RBI 주소 표시가 최종
+                기대 결과(허용): 최종 대상 페이지가 열리고 브라우저 주소 표시가 최종
                 주소와 같습니다. 뒤로 가기가 정상 동작합니다. 기대 결과(사이트
                 이동 차단 정책): 차단 대상 도메인은 링크로 가든 리다이렉트로 가든
                 똑같이 차단되어야 합니다. 리다이렉트로만 통과하면 결함입니다.
@@ -2659,7 +2658,7 @@ T E X T
                 <button type="button" id="btnNavForward">history.forward()</button>
               </p>
               <p>
-                기대 결과: pushState / replaceState / 해시 변경 후 RBI 주소
+                기대 결과: pushState / replaceState / 해시 변경 후 브라우저 주소
                 표시가 바뀐 주소를 따라가고, 브라우저 뒤로·앞으로 버튼을 누르면
                 popstate 가 로그에 남으며 페이지가 다시 로드되지 않습니다.
               </p>
@@ -2670,7 +2669,7 @@ T E X T
             </footer>
           </article>
 
-          <article id="rbi__marking">
+          <article id="bst__marking">
             <header>
               <h2>화면 마킹(워터마크)</h2>
             </header>
@@ -2791,7 +2790,7 @@ T E X T
         </p>
         <p>
           이 페이지는 MIT 라이선스에 따라 자유롭게 사용·수정·배포할 수 있으며,
-          저작권 표시와 라이선스 전문을 함께 포함해야 합니다. 원격 브라우저 격리(RBI) 동작 확인을
+          저작권 표시와 라이선스 전문을 함께 포함해야 합니다. 브라우저 표준 동작 확인을
           위해 일부 섹션이 추가된 사본입니다.
         </p>
       </footer>
@@ -3075,7 +3074,7 @@ T E X T
                 : "없음";
               fileInfoOutput.textContent = "계산 중…";
               const lines = [];
-              for (const f of files) lines.push(await rbiDescribeFile(f));
+              for (const f of files) lines.push(await bstDescribeFile(f));
               fileInfoOutput.textContent = lines.join("\n");
             });
           }
@@ -3100,55 +3099,55 @@ T E X T
         }
       })();
 
-      // ===== 이하 RBI 테스트 섹션 =====
+      // ===== 이하 브라우저 표준 테스트 섹션 =====
 
-      // 테스트 결과 수집. 로그·버튼 클릭·판정을 window.__rbiResults 에 쌓고
+      // 테스트 결과 수집. 로그·버튼 클릭·판정을 window.__bstResults 에 쌓고
       // sessionStorage 에 보존해, form submit·location.href 이동으로 페이지가
       // 다시 로드되어도 로그가 남는다. 결과는 JSON 으로 내려받을 수 있다.
-      const RBI_RESULTS_KEY = "rbiResults";
-      window.__rbiResults = (() => {
+      const BST_RESULTS_KEY = "bstResults";
+      window.__bstResults = (() => {
         try {
-          return JSON.parse(sessionStorage.getItem(RBI_RESULTS_KEY)) || [];
+          return JSON.parse(sessionStorage.getItem(BST_RESULTS_KEY)) || [];
         } catch (e) {
           return [];
         }
       })();
 
-      function rbiRecord(entry) {
+      function bstRecord(entry) {
         entry.time = new Date().toISOString();
-        window.__rbiResults.push(entry);
+        window.__bstResults.push(entry);
         try {
-          sessionStorage.setItem(RBI_RESULTS_KEY, JSON.stringify(window.__rbiResults));
+          sessionStorage.setItem(BST_RESULTS_KEY, JSON.stringify(window.__bstResults));
         } catch (e) {
           /* 저장 공간 초과 시 메모리에만 남긴다 */
         }
-        const count = document.getElementById("rbiResultCount");
-        if (count) count.textContent = window.__rbiResults.length;
+        const count = document.getElementById("bstResultCount");
+        if (count) count.textContent = window.__bstResults.length;
       }
 
-      function rbiWriteLog(box, time, message) {
+      function bstWriteLog(box, time, message) {
         box.textContent += "[" + time + "] " + message + "\n";
         box.scrollTop = box.scrollHeight;
       }
 
-      function rbiLog(boxId, message) {
+      function bstLog(boxId, message) {
         const box = document.getElementById(boxId);
         if (!box) return;
-        rbiWriteLog(box, new Date().toLocaleTimeString("ko-KR", { hour12: false }), message);
-        rbiRecord({ type: "log", log: boxId, message: message });
+        bstWriteLog(box, new Date().toLocaleTimeString("ko-KR", { hour12: false }), message);
+        bstRecord({ type: "log", log: boxId, message: message });
       }
 
       // 이전 로드에서 남긴 로그를 각 로그 창에 다시 보여 준다.
-      window.__rbiResults
+      window.__bstResults
         .filter((e) => e.type === "log")
         .forEach((e) => {
           const box = document.getElementById(e.log);
           if (!box) return;
           const time = new Date(e.time).toLocaleTimeString("ko-KR", { hour12: false });
-          rbiWriteLog(box, time, "(이전 로드) " + e.message);
+          bstWriteLog(box, time, "(이전 로드) " + e.message);
         });
 
-      function rbiError(e) {
+      function bstError(e) {
         return e && e.name ? e.name + " - " + e.message : String(e);
       }
 
@@ -3156,7 +3155,7 @@ T E X T
       // 계산한다.
       // shortcut: 파일 전체를 메모리에 올려 해시하므로 200MB 초과 파일은
       // 건너뛴다. 큰 파일이 필요해지면 청크 단위 해시 라이브러리로 바꾼다.
-      async function rbiDescribeFile(f, path) {
+      async function bstDescribeFile(f, path) {
         let hash = "SHA-256 생략(200MB 초과)";
         if (!crypto.subtle) hash = "SHA-256 불가(보안 컨텍스트 아님)";
         else if (f.size <= 200 * 1048576) {
@@ -3166,7 +3165,7 @@ T E X T
               .map((b) => b.toString(16).padStart(2, "0"))
               .join("");
           } catch (e) {
-            hash = "SHA-256 실패: " + rbiError(e);
+            hash = "SHA-256 실패: " + bstError(e);
           }
         }
         return (
@@ -3180,23 +3179,23 @@ T E X T
         );
       }
 
-      function rbiPermission(name) {
+      function bstPermission(name) {
         if (!navigator.permissions || !navigator.permissions.query) {
           return Promise.resolve("Permissions API 미지원");
         }
         return navigator.permissions
           .query({ name: name })
           .then((s) => s.state)
-          .catch((e) => "조회 실패(" + rbiError(e) + ")");
+          .catch((e) => "조회 실패(" + bstError(e) + ")");
       }
 
       // Chrome 은 클릭 뒤 약 5초 동안 사용자 활성화(transient activation)를
       // 유지한다. "제스처 없음" 케이스는 이 시간이 지난 뒤에 실행해야 한다.
-      const RBI_NO_GESTURE_DELAY_MS = 8000;
+      const BST_NO_GESTURE_DELAY_MS = 8000;
 
-      // 앵커를 만들어 즉시 클릭하고 정리한다. RBI 환경에서 가장 자주 막히는
+      // 앵커를 만들어 즉시 클릭하고 정리한다. 보안 정책 환경에서 가장 자주 막히는
       // 다운로드 경로다.
-      function rbiClickAnchor(url, filename) {
+      function bstClickAnchor(url, filename) {
         const a = document.createElement("a");
         a.href = url;
         if (filename) a.download = filename;
@@ -3209,14 +3208,14 @@ T E X T
       // 샘플 파일명에는 한글·특수문자 케이스가 얹혀 있어서 코드에 이름을 직접
       // 적어두면 파일을 바꿀 때마다 조용히 깨진다. downloads/manifest.json 을
       // 한 번만 읽어두고 확장자로 찾아 쓴다.
-      const rbiSamples = {};
-      const rbiSamplesReady = fetch("downloads/manifest.json")
+      const bstSamples = {};
+      const bstSamplesReady = fetch("downloads/manifest.json")
         .then((r) => r.json())
         .then((entries) => {
           entries.forEach((entry) => {
             const dot = entry.name.lastIndexOf(".");
             const ext = dot > 0 ? entry.name.slice(dot).toLowerCase() : "";
-            if (ext && !(ext in rbiSamples)) rbiSamples[ext] = entry.name;
+            if (ext && !(ext in bstSamples)) bstSamples[ext] = entry.name;
           });
           return entries;
         });
@@ -3224,13 +3223,13 @@ T E X T
       // prefix 는 downloads / attachment / inline / slow 중 하나.
       // 공개 정적 빌드: attachment / inline / slow 같은 서버 경로가 없으므로
       // 항상 downloads/ 의 같은 파일을 쓴다.
-      function rbiSample(ext, prefix) {
-        const name = rbiSamples[ext];
+      function bstSample(ext, prefix) {
+        const name = bstSamples[ext];
         if (!name) return null;
         return "downloads/" + encodeURIComponent(name);
       }
 
-      function rbiCopyText(text) {
+      function bstCopyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           return navigator.clipboard.writeText(text);
         }
@@ -3239,17 +3238,17 @@ T E X T
 
       // 클립보드
       (function () {
-        const log = (m) => rbiLog("clipLog", m);
+        const log = (m) => bstLog("clipLog", m);
         const source = document.getElementById("clipSource");
         if (!source) return;
 
         document.getElementById("clipSecure").textContent = String(
           window.isSecureContext
         );
-        rbiPermission("clipboard-read").then((s) => {
+        bstPermission("clipboard-read").then((s) => {
           document.getElementById("clipPermRead").textContent = s;
         });
-        rbiPermission("clipboard-write").then((s) => {
+        bstPermission("clipboard-write").then((s) => {
           document.getElementById("clipPermWrite").textContent = s;
         });
 
@@ -3260,7 +3259,7 @@ T E X T
               await navigator.clipboard.writeText(source.value);
               log("writeText 성공: " + source.value);
             } catch (e) {
-              log("writeText 실패: " + rbiError(e));
+              log("writeText 실패: " + bstError(e));
             }
           });
 
@@ -3269,7 +3268,7 @@ T E X T
           try {
             log("execCommand('copy') 반환값: " + document.execCommand("copy"));
           } catch (e) {
-            log("execCommand 실패: " + rbiError(e));
+            log("execCommand 실패: " + bstError(e));
           }
         });
 
@@ -3285,7 +3284,7 @@ T E X T
                   text.slice(0, 200)
               );
             } catch (e) {
-              log("readText 실패: " + rbiError(e));
+              log("readText 실패: " + bstError(e));
             }
           });
 
@@ -3295,7 +3294,7 @@ T E X T
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.fillStyle = "#fff";
         ctx.font = "bold 18px sans-serif";
-        ctx.fillText("RBI COPY", 12, 30);
+        ctx.fillText("TEST COPY", 12, 30);
 
         document
           .getElementById("btnClipWriteImage")
@@ -3313,7 +3312,7 @@ T E X T
               ]);
               log("이미지 복사 성공 (" + (await blob).size + " bytes)");
             } catch (e) {
-              log("이미지 복사 실패: " + rbiError(e));
+              log("이미지 복사 실패: " + bstError(e));
             }
           });
 
@@ -3333,7 +3332,7 @@ T E X T
                   items.map((i) => i.types.join("/")).join(", ")
               );
             } catch (e) {
-              log("clipboard.read 실패: " + rbiError(e));
+              log("clipboard.read 실패: " + bstError(e));
             }
           });
 
@@ -3350,7 +3349,7 @@ T E X T
             await navigator.clipboard.write([new ClipboardItem(data)]);
             log(label + " 복사 성공 (" + Object.keys(items).join(", ") + ")");
           } catch (e) {
-            log(label + " 복사 실패: " + rbiError(e));
+            log(label + " 복사 실패: " + bstError(e));
           }
         }
 
@@ -3364,7 +3363,7 @@ T E X T
         );
 
         document.getElementById("btnClipLarge").addEventListener("click", () => {
-          const line = "RBI 대용량 클립보드 테스트 0123456789 ABCDEFGHIJ\r\n";
+          const line = "브라우저 표준 대용량 클립보드 테스트 0123456789 ABCDEFGHIJ\r\n";
           const text = line.repeat(Math.ceil(1048576 / line.length));
           writeRich("대용량 텍스트(" + text.length.toLocaleString() + "자)", {
             "text/plain": text,
@@ -3410,12 +3409,12 @@ T E X T
 
       // 비밀번호 입력 포커스 후 Ctrl+C 복사
       (function () {
-        const article = document.getElementById("rbi__clipboard-after-password");
+        const article = document.getElementById("bst__clipboard-after-password");
         if (!article) return;
         document.addEventListener("copy", (e) => {
           const active = document.activeElement;
           if (!article.contains(e.target) && !article.contains(active)) return;
-          rbiLog(
+          bstLog(
             "clipPwLog",
             "copy 이벤트 — activeElement: " +
               active.tagName +
@@ -3428,7 +3427,7 @@ T E X T
 
       // 파일 다운로드 케이스
       (function () {
-        const log = (m) => rbiLog("dlLog", m);
+        const log = (m) => bstLog("dlLog", m);
         const tbody = document.querySelector("#downloadTable tbody");
         if (!tbody) return;
 
@@ -3522,12 +3521,12 @@ T E X T
           log("파일 목록 " + names.length + "건 로드");
         }
 
-        rbiSamplesReady
+        bstSamplesReady
           .then(buildTable)
-          .catch((e) => log("manifest.json 로드 실패: " + rbiError(e)));
+          .catch((e) => log("manifest.json 로드 실패: " + bstError(e)));
 
         function sampleUrl(ext, prefix) {
-          const url = rbiSample(ext, prefix);
+          const url = bstSample(ext, prefix);
           if (!url) log(ext + " 샘플을 찾지 못했습니다 (manifest.json 확인 필요)");
           return url;
         }
@@ -3535,13 +3534,13 @@ T E X T
         document
           .getElementById("btnCopyUrlList")
           .addEventListener("click", () => {
-            rbiCopyText(urlList.value)
+            bstCopyText(urlList.value)
               .then(() => log("URL 목록 복사 성공"))
               .catch((e) => {
                 urlList.select();
                 log(
                   "Clipboard API 복사 실패(" +
-                    rbiError(e) +
+                    bstError(e) +
                     ") → 텍스트를 선택했으니 Ctrl+C 로 복사하세요"
                 );
               });
@@ -3555,7 +3554,7 @@ T E X T
           btnDlAnchor: () => {
             const url = sampleUrl(".zip");
             if (!url) return;
-            rbiClickAnchor(url, "anchor-download.zip");
+            bstClickAnchor(url, "anchor-download.zip");
             log("a[download] 동적 클릭");
           },
           btnDlBlob: () => {
@@ -3564,12 +3563,12 @@ T E X T
               { type: "text/plain;charset=utf-8" }
             );
             const url = URL.createObjectURL(blob);
-            rbiClickAnchor(url, "blob-download.txt");
+            bstClickAnchor(url, "blob-download.txt");
             setTimeout(() => URL.revokeObjectURL(url), 10000);
             log("Blob URL 다운로드 (" + blob.size + " bytes)");
           },
           btnDlData: () => {
-            rbiClickAnchor(
+            bstClickAnchor(
               "data:text/plain;charset=utf-8," +
                 encodeURIComponent("data: URL 로 만든 파일입니다."),
               "data-url-download.txt"
@@ -3583,11 +3582,11 @@ T E X T
               const res = await fetch(src);
               const blob = await res.blob();
               const url = URL.createObjectURL(blob);
-              rbiClickAnchor(url, "fetched.xlsx");
+              bstClickAnchor(url, "fetched.xlsx");
               setTimeout(() => URL.revokeObjectURL(url), 10000);
               log("fetch → blob 다운로드 (" + blob.size + " bytes)");
             } catch (e) {
-              log("fetch 다운로드 실패: " + rbiError(e));
+              log("fetch 다운로드 실패: " + bstError(e));
             }
           },
           btnDlLocation: () => {
@@ -3633,9 +3632,9 @@ T E X T
             if (!url) return;
             log("8초 후 사용자 활성화가 만료된 상태로 다운로드를 시도합니다");
             setTimeout(() => {
-              rbiClickAnchor(url, "delayed.zip");
+              bstClickAnchor(url, "delayed.zip");
               log("지연 다운로드 실행됨 (차단 여부를 브라우저에서 확인)");
-            }, RBI_NO_GESTURE_DELAY_MS);
+            }, BST_NO_GESTURE_DELAY_MS);
           },
           btnDlMulti: () => {
             // download 속성을 주지 않아 서버가 정한 이름으로 저장된다.
@@ -3645,7 +3644,7 @@ T E X T
               if (!url) return;
               // 공개 정적 빌드: 서버의 attachment 헤더가 없으므로 download 속성으로
               // 저장을 강제해, txt·pdf 가 현재 창에서 열리며 페이지를 벗어나지 않게 한다.
-              setTimeout(() => rbiClickAnchor(url, decodeURIComponent(url.split("/").pop())), count * 300);
+              setTimeout(() => bstClickAnchor(url, decodeURIComponent(url.split("/").pop())), count * 300);
               count += 1;
             });
             log(count + "개 파일 연속 다운로드 요청");
@@ -3653,21 +3652,21 @@ T E X T
           btnDlKoreanName: () => {
             const url = sampleUrl(".zip");
             if (!url) return;
-            rbiClickAnchor(url, "한글 파일 이름 테스트 (1).zip");
+            bstClickAnchor(url, "한글 파일 이름 테스트 (1).zip");
             log("한글·공백 포함 파일명으로 저장 시도");
           },
           btnDlLarge: () => {
-            rbiClickAnchor(LARGE_FILE, "large-video.mp4");
+            bstClickAnchor(LARGE_FILE, "large-video.mp4");
             log("대용량 파일 다운로드 시작");
           },
           btnDlSlow: () => {
             const url = sampleUrl(".bin");
             if (!url) return;
-            rbiClickAnchor(url, "slow-download.bin");
+            bstClickAnchor(url, "slow-download.bin");
             log("downloads/sample.bin 다운로드 시작 (정적 호스팅에는 속도 제한 경로가 없음)");
           },
           btnDlLarge1G: () => {
-            rbiClickAnchor(LARGE_1GB, "large-1gb.bin");
+            bstClickAnchor(LARGE_1GB, "large-1gb.bin");
             log("1GB 다운로드 시작");
           },
           btnDlStream: async () => {
@@ -3719,7 +3718,7 @@ T E X T
               log(
                 e.name === "AbortError"
                   ? "스트리밍 중단됨"
-                  : "스트리밍 실패: " + rbiError(e)
+                  : "스트리밍 실패: " + bstError(e)
               );
             } finally {
               streamAbort = null;
@@ -3750,11 +3749,11 @@ T E X T
               if (!res.ok) throw new Error("HTTP " + res.status);
               const blob = await res.blob();
               const objectUrl = URL.createObjectURL(blob);
-              rbiClickAnchor(objectUrl, "post-export.xlsx");
+              bstClickAnchor(objectUrl, "post-export.xlsx");
               setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
               log("fetch POST → blob 다운로드 (" + blob.size + " bytes)");
             } catch (e) {
-              log("fetch POST 다운로드 실패: " + rbiError(e));
+              log("fetch POST 다운로드 실패: " + bstError(e));
             }
           },
           btnDlStreamAbort: () => {
@@ -3775,7 +3774,7 @@ T E X T
 
       // 새 창 / 팝업
       (function () {
-        const log = (m) => rbiLog("popupLog", m);
+        const log = (m) => bstLog("popupLog", m);
         const countEl = document.getElementById("popupCount");
         if (!countEl) return;
         const blockedEl = document.getElementById("popupBlocked");
@@ -3805,12 +3804,12 @@ T E X T
         // target=_blank 링크와 같은 경량 페이지를 연다. opener 와 referrer 가
         // 화면에 표시되어 열기 방식별 결과를 바로 비교할 수 있다.
         const POPUP_PAGE = "contents/popup-target.html";
-        rbiSamplesReady
+        bstSamplesReady
           .then(() => {
             const ctxLink = document.getElementById("ctxLink");
-            if (ctxLink) ctxLink.href = rbiSample(".pdf") || ctxLink.href;
+            if (ctxLink) ctxLink.href = bstSample(".pdf") || ctxLink.href;
           })
-          .catch((e) => log("manifest.json 로드 실패: " + rbiError(e)));
+          .catch((e) => log("manifest.json 로드 실패: " + bstError(e)));
 
         document
           .getElementById("btnPopupBasic")
@@ -3881,7 +3880,7 @@ T E X T
             log("8초 후 사용자 활성화가 만료된 상태로 팝업을 엽니다");
             setTimeout(
               () => track(window.open(POPUP_PAGE), "제스처 없는 팝업"),
-              RBI_NO_GESTURE_DELAY_MS
+              BST_NO_GESTURE_DELAY_MS
             );
           });
 
@@ -3952,7 +3951,7 @@ T E X T
 
       // 컨텍스트 메뉴 / 드래그앤드롭
       (function () {
-        const log = (m) => rbiLog("ctxLog", m);
+        const log = (m) => bstLog("ctxLog", m);
         const menu = document.getElementById("customMenu");
         if (!menu) return;
 
@@ -3990,17 +3989,17 @@ T E X T
           if (!action) return;
           if (action === "copy") {
             const text = String(window.getSelection());
-            rbiCopyText(text || "(선택된 텍스트 없음)")
+            bstCopyText(text || "(선택된 텍스트 없음)")
               .then(() => log("커스텀 메뉴: 복사 성공 — " + text.slice(0, 80)))
-              .catch((err) => log("커스텀 메뉴: 복사 실패 " + rbiError(err)));
+              .catch((err) => log("커스텀 메뉴: 복사 실패 " + bstError(err)));
           } else if (action === "download") {
-            rbiClickAnchor(
-              rbiSample(".zip") || "downloads/",
+            bstClickAnchor(
+              bstSample(".zip") || "downloads/",
               "context-menu.zip"
             );
             log("커스텀 메뉴: 다운로드 실행");
           } else if (action === "popup") {
-            const w = window.open(rbiSample(".html") || "downloads/", "_blank");
+            const w = window.open(bstSample(".html") || "downloads/", "_blank");
             log("커스텀 메뉴: 새 창 " + (w ? "열림" : "차단됨"));
           } else if (action === "print") {
             log("커스텀 메뉴: 인쇄 창 호출");
@@ -4067,11 +4066,11 @@ T E X T
           try {
             for (const entry of entries) await collectEntry(entry, "", found);
           } catch (err) {
-            log("폴더 읽기 실패: " + rbiError(err));
+            log("폴더 읽기 실패: " + bstError(err));
           }
           const lines = [];
           for (const { file, path } of found) {
-            lines.push(await rbiDescribeFile(file, path));
+            lines.push(await bstDescribeFile(file, path));
           }
           if (text) lines.push("텍스트: " + text);
           result.textContent = lines.length ? lines.join("\n") : "(내용 없음)";
@@ -4081,7 +4080,7 @@ T E X T
 
       // 카메라 · 마이크 / WebRTC
       (function () {
-        const log = (m) => rbiLog("mediaLog", m);
+        const log = (m) => bstLog("mediaLog", m);
         const preview = document.getElementById("mediaPreview");
         if (!preview) return;
         const playback = document.getElementById("mediaPlayback");
@@ -4094,10 +4093,10 @@ T E X T
           navigator.mediaDevices && navigator.mediaDevices.getUserMedia
             ? "지원"
             : "미지원 (보안 컨텍스트 여부 확인 필요)";
-        rbiPermission("camera").then((s) => {
+        bstPermission("camera").then((s) => {
           document.getElementById("mediaPermCam").textContent = s;
         });
-        rbiPermission("microphone").then((s) => {
+        bstPermission("microphone").then((s) => {
           document.getElementById("mediaPermMic").textContent = s;
         });
 
@@ -4181,7 +4180,7 @@ T E X T
             }
             startLevelMeter();
           } catch (e) {
-            log(label + " 실패: " + rbiError(e));
+            log(label + " 실패: " + bstError(e));
           }
         }
 
@@ -4232,7 +4231,7 @@ T E X T
                 )
               );
             } catch (e) {
-              log("디바이스 조회 실패: " + rbiError(e));
+              log("디바이스 조회 실패: " + bstError(e));
             }
           });
 
@@ -4248,7 +4247,7 @@ T E X T
             canvas.getContext("2d").drawImage(preview, 0, 0, canvas.width, canvas.height);
             canvas.toBlob((blob) => {
               const url = URL.createObjectURL(blob);
-              rbiClickAnchor(url, "snapshot.png");
+              bstClickAnchor(url, "snapshot.png");
               setTimeout(() => URL.revokeObjectURL(url), 10000);
               log("스냅샷 저장 (" + blob.size + " bytes)");
             });
@@ -4269,7 +4268,7 @@ T E X T
             try {
               recorder = new MediaRecorder(stream);
             } catch (e) {
-              log("MediaRecorder 생성 실패: " + rbiError(e));
+              log("MediaRecorder 생성 실패: " + bstError(e));
               return;
             }
             recorder.ondataavailable = (e) => {
@@ -4309,7 +4308,7 @@ T E X T
               log("저장할 녹화 파일이 없습니다");
               return;
             }
-            rbiClickAnchor(recordedUrl, "recording.webm");
+            bstClickAnchor(recordedUrl, "recording.webm");
             log("녹화 파일 다운로드");
           });
 
@@ -4354,7 +4353,7 @@ T E X T
               await pcA.setRemoteDescription(answer);
               log("offer/answer 교환 완료");
             } catch (e) {
-              log("루프백 실패: " + rbiError(e));
+              log("루프백 실패: " + bstError(e));
             }
           });
 
@@ -4368,7 +4367,7 @@ T E X T
 
       // 렌더링 성능
       (function () {
-        const log = (m) => rbiLog("perfLog", m);
+        const log = (m) => bstLog("perfLog", m);
         const canvas = document.getElementById("perfCanvas");
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
@@ -4550,7 +4549,7 @@ T E X T
 
       // 보안 플러그인 (로컬 에이전트 연동)
       (function () {
-        const log = (m) => rbiLog("secLog", m);
+        const log = (m) => bstLog("secLog", m);
         const portInput = document.getElementById("secAgentPort");
         if (!portInput) return;
         const host = () => "localhost:" + portInput.value;
@@ -4565,7 +4564,7 @@ T E X T
               const res = await fetch(url);
               log("fetch 성공 " + res.status + " (" + ms(t0) + "): " + (await res.text()));
             } catch (e) {
-              log("fetch 실패 (" + ms(t0) + "): " + rbiError(e));
+              log("fetch 실패 (" + ms(t0) + "): " + bstError(e));
             }
           });
 
@@ -4576,12 +4575,12 @@ T E X T
           try {
             ws = new WebSocket(url);
           } catch (e) {
-            log("WebSocket 생성 실패: " + rbiError(e));
+            log("WebSocket 생성 실패: " + bstError(e));
             return;
           }
           ws.onopen = () => {
             log("WebSocket 연결 (" + ms(t0) + ")");
-            ws.send("RBI-AGENT-ECHO " + new Date().toISOString());
+            ws.send("BST-AGENT-ECHO " + new Date().toISOString());
           };
           ws.onmessage = (e) => {
             log("echo 수신: " + e.data);
@@ -4602,7 +4601,7 @@ T E X T
 
       // 인쇄
       (function () {
-        const log = (m) => rbiLog("printLog", m);
+        const log = (m) => bstLog("printLog", m);
         const btn = document.getElementById("btnPrint");
         if (!btn) return;
 
@@ -4628,7 +4627,7 @@ T E X T
           try {
             window.print();
           } catch (e) {
-            log("window.print() 예외: " + rbiError(e));
+            log("window.print() 예외: " + bstError(e));
             return;
           }
           log("window.print() 반환 (" + (performance.now() - t0).toFixed(0) + "ms)");
@@ -4687,14 +4686,14 @@ T E X T
           .getElementById("btnPrintDelayed")
           .addEventListener("click", () => {
             log("8초 후 사용자 활성화가 만료된 상태로 인쇄를 시도합니다");
-            setTimeout(callPrint, RBI_NO_GESTURE_DELAY_MS);
+            setTimeout(callPrint, BST_NO_GESTURE_DELAY_MS);
           });
       })();
 
       // 결과 수집: 클릭 기록, 항목별 판정, JSON 내보내기
       (function () {
-        const count = document.getElementById("rbiResultCount");
-        count.textContent = window.__rbiResults.length;
+        const count = document.getElementById("bstResultCount");
+        count.textContent = window.__bstResults.length;
 
         // 테스트 영역의 버튼·링크 클릭을 기록한다. 케이스 id 는 요소 id 를 쓰고,
         // id 가 없으면 화면 문구를 쓴다.
@@ -4702,10 +4701,10 @@ T E X T
           "click",
           (e) => {
             const el = e.target.closest("button, a");
-            if (!el || !el.closest("#rbi, #printerTest, #embedded, #forms")) return;
-            if (el.closest("#rbiResults")) return;
+            if (!el || !el.closest("#bst, #printerTest, #embedded, #forms")) return;
+            if (el.closest("#bstResults")) return;
             const article = el.closest("article, section, fieldset");
-            rbiRecord({
+            bstRecord({
               type: "click",
               case: el.id || el.textContent.trim().slice(0, 60),
               article: article ? article.id : "",
@@ -4714,12 +4713,12 @@ T E X T
           true
         );
 
-        // RBI 항목마다 판정 칸을 붙인다. 마지막 판정이 화면에 다시 채워진다.
+        // 테스트 항목마다 판정 칸을 붙인다. 마지막 판정이 화면에 다시 채워진다.
         const lastVerdict = {};
-        window.__rbiResults
+        window.__bstResults
           .filter((e) => e.type === "verdict")
           .forEach((e) => (lastVerdict[e.article] = e));
-        document.querySelectorAll("#rbi > article, #printerTest").forEach((article) => {
+        document.querySelectorAll("#bst > article, #printerTest").forEach((article) => {
           const p = document.createElement("p");
           p.className = "verdict";
           p.innerHTML =
@@ -4734,7 +4733,7 @@ T E X T
             memo.value = saved.memo;
           }
           const save = () =>
-            rbiRecord({
+            bstRecord({
               type: "verdict",
               article: article.id,
               verdict: select.value,
@@ -4746,24 +4745,24 @@ T E X T
           article.insertBefore(p, footer);
         });
 
-        document.getElementById("btnRbiResultsSave").addEventListener("click", () => {
+        document.getElementById("btnBstResultsSave").addEventListener("click", () => {
           const report = {
             page: location.href,
             userAgent: navigator.userAgent,
             exportedAt: new Date().toISOString(),
-            results: window.__rbiResults,
+            results: window.__bstResults,
           };
           const url = URL.createObjectURL(
             new Blob([JSON.stringify(report, null, 2)], { type: "application/json" })
           );
-          rbiClickAnchor(url, "rbi-results-" + Date.now() + ".json");
+          bstClickAnchor(url, "bst-results-" + Date.now() + ".json");
           setTimeout(() => URL.revokeObjectURL(url), 10000);
         });
 
-        document.getElementById("btnRbiResultsClear").addEventListener("click", () => {
+        document.getElementById("btnBstResultsClear").addEventListener("click", () => {
           if (!confirm("수집한 결과를 모두 지울까요?")) return;
-          window.__rbiResults.length = 0;
-          sessionStorage.removeItem(RBI_RESULTS_KEY);
+          window.__bstResults.length = 0;
+          sessionStorage.removeItem(BST_RESULTS_KEY);
           count.textContent = "0";
           document.querySelectorAll(".log").forEach((box) => (box.textContent = ""));
           document.querySelectorAll(".verdict select").forEach((s) => (s.value = ""));
@@ -4773,7 +4772,7 @@ T E X T
 
       // 한글 IME 조합 입력
       (function () {
-        const log = (m) => rbiLog("imeLog", m);
+        const log = (m) => bstLog("imeLog", m);
         const valueEl = document.getElementById("imeValue");
         ["imeInput", "imeTextarea"].forEach((id) => {
           const el = document.getElementById(id);
@@ -4817,7 +4816,7 @@ T E X T
 
       // 키보드 단축키 로거
       (function () {
-        const log = (m) => rbiLog("keyLog", m);
+        const log = (m) => bstLog("keyLog", m);
         const target = document.getElementById("keyTarget");
         const wholeDoc = document.getElementById("keyWholeDoc");
         function describe(e) {
@@ -4848,10 +4847,10 @@ T E X T
 
       // JS 대화상자 · beforeunload
       (function () {
-        const log = (m) => rbiLog("dlgLog", m);
+        const log = (m) => bstLog("dlgLog", m);
         const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
         on("btnDlgAlert", () => {
-          alert("RBI alert 테스트입니다. 한글/English/123");
+          alert("브라우저 표준 alert 테스트입니다. 한글/English/123");
           log("alert 닫힘");
         });
         on("btnDlgAlertLong", () => {
@@ -4883,7 +4882,7 @@ T E X T
 
       // 사이트 이동 · History API
       (function () {
-        const log = (m) => rbiLog("navLog", m);
+        const log = (m) => bstLog("navLog", m);
         const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
         let step = 0;
         const now = () => " 현재 주소: " + location.href;
@@ -4899,16 +4898,16 @@ T E X T
         });
         on("btnNavPush", () => {
           step += 1;
-          history.pushState({ step }, "", "?rbi-history=" + step + location.hash);
+          history.pushState({ step }, "", "?bst-history=" + step + location.hash);
           log("pushState step=" + step + now());
         });
         on("btnNavReplace", () => {
-          history.replaceState({ step, replaced: true }, "", "?rbi-history=replaced-" + step + location.hash);
+          history.replaceState({ step, replaced: true }, "", "?bst-history=replaced-" + step + location.hash);
           log("replaceState" + now());
         });
         on("btnNavHash", () => {
           // 해시를 바꾸면 그 앵커로 스크롤되므로 이 항목의 id 를 쓴다.
-          location.hash = location.hash === "#rbi__navigation" ? "#navLog" : "#rbi__navigation";
+          location.hash = location.hash === "#bst__navigation" ? "#navLog" : "#bst__navigation";
           log("해시 변경" + now());
         });
         on("btnNavBack", () => {
